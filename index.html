@@ -1837,7 +1837,7 @@ function loadState() {
 }
 async function loadServerState() {
   try {
-    const r = await fetch(IS_SERVER ? '/api/data' : './public-state.json?version=20261130', { cache: 'no-store' });
+    const r = await fetch(IS_SERVER ? '/api/data' : './public-state.json?version=20261130-2', { cache: 'no-store' });
     const data = await r.json();
     SERVER_REPORTE_HORAS = data.reporteHoras || null;
     if (data.ganttRows) {
