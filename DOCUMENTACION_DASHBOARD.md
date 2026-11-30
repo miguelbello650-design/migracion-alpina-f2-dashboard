@@ -662,3 +662,4 @@ Pruebas Python:
 - Las horas adicionales se distribuyen dentro de Desarrollo y desplazan secuencialmente las fechas posteriores del Gantt.
 ## Corrección de etiquetas en Gantt (2026-12-02)
 - Se corrigió la fase **Diseño** en los tres Gantt de migración para conservar la ñ.
+- En los tres Gantt de **Migración a Python** se eliminó la referencia a Outlook de la tarea de lectura de correo; se conserva únicamente Gmail.
