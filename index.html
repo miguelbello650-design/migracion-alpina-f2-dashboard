@@ -845,7 +845,7 @@
   <div id="reporte-container" style="padding:24px 40px"></div>
 </div>
 
-<script src="reporte-horas.js?v=20261130-4"></script>
+<script src="reporte-horas.js?v=20261201-1"></script>
 <script>
 function formatHours(value) {
   return Number(value || 0).toFixed(1).replace(/\.0$/, '');
@@ -2038,7 +2038,8 @@ function loadState() {
 }
 async function loadServerState() {
   try {
-    const r = await fetch(IS_SERVER ? '/api/data' : './public-state.json?version=20261130-4', { cache: 'no-store' });
+    const publicStateUrl = './public-state.json?version=7f341d6-' + Date.now();
+    const r = await fetch(IS_SERVER ? '/api/data' : publicStateUrl, { cache: 'no-store' });
     const data = await r.json();
     SERVER_REPORTE_HORAS = data.reporteHoras || null;
     if (data.ganttRows) {

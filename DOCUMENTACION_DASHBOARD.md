@@ -653,3 +653,4 @@ Pruebas Python:
 - El responsable de los tres proyectos es **Equipo Orión**.
 - La pestaña **% Avance** separa automáticamente los proyectos en curso de los finalizados; los proyectos al 100% pasan al bloque de finalizados.
 - Se regeneró `public-state.json` desde el API del ambiente local y se actualizó la versión de carga para evitar cache en producción.
+- Se hizo única la URL de carga de `public-state.json` en cada apertura para evitar que el navegador conserve una versión anterior del estado público.
