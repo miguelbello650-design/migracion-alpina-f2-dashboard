@@ -1394,3 +1394,5 @@ Pruebas UAT queda programada únicamente para el 20 de agosto, con 8 horas y 1 d
 ## Actividades adicionales de La Monita 2.0 Bajas (2026-11-30)
 - Se agregaron **Creacion de PDD La Monita 2.0 Bajas** y **Sesion de Levantamiento La Monita 2.0 Bajas**, con 1 hora cada una en noviembre.
 - Se actualizo el calculo central del reporte para incluir ambas actividades en los totales mensuales; noviembre refleja 2.0 horas adicionales.
+## Ajuste de detalle FELI - FASE 2 (2026-11-30)
+- Se actualizo el punto de la tarjeta de **FELI - FASE 2** de **Inclusión del flujo para crear materiales HALL** a **Inclusión del flujo para crear materiales HALLB**.
