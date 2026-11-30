@@ -1923,6 +1923,1036 @@
         "fixedEndIdx": 87,
         "hourAdjustments": {}
       }
+    ],
+    "novapython": [
+      {
+        "phase": "Analisis",
+        "task": "Analisis del PDD, entendimiento del proceso y validacion de reglas de negocio",
+        "resp": "2NV",
+        "hours": 2.4,
+        "days": 0.3,
+        "fixedIdx": 202,
+        "fixedEndIdx": 202,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Analisis",
+        "task": "Elaboracion del plan de trabajo, presentacion y Kick Off",
+        "resp": "2NV",
+        "hours": 3.5,
+        "days": 0.4375,
+        "fixedIdx": 202,
+        "fixedEndIdx": 202,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Diseno",
+        "task": "Revision y validacion de los artefactos que generan los agentes (BPMN, SDD, TC, HU)",
+        "resp": "2NV",
+        "hours": 1.7,
+        "days": 0.2125,
+        "fixedIdx": 202,
+        "fixedEndIdx": 202,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Núcleo común: Estructura base, Config.xlsx/.env, credenciales (keyring) y carpetas",
+        "resp": "2NV",
+        "hours": 1.5,
+        "days": 0.1875,
+        "fixedIdx": 202,
+        "fixedEndIdx": 203,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Núcleo común: Manejo de errores BRE/SE, reintentos y error crítico",
+        "resp": "2NV",
+        "hours": 1.5,
+        "days": 0.1875,
+        "fixedIdx": 203,
+        "fixedEndIdx": 203,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Núcleo común: Logger y ACI manager (bitácora y registro de control)",
+        "resp": "2NV",
+        "hours": 1,
+        "days": 0.125,
+        "fixedIdx": 203,
+        "fixedEndIdx": 203,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Núcleo común: Lectura de correo y descarga de adjuntos (Graph/Outlook y Gmail)",
+        "resp": "2NV",
+        "hours": 1.5,
+        "days": 0.1875,
+        "fixedIdx": 203,
+        "fixedEndIdx": 203,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Núcleo común: Notificador de correo con plantillas por tipo",
+        "resp": "2NV",
+        "hours": 1.5,
+        "days": 0.1875,
+        "fixedIdx": 203,
+        "fixedEndIdx": 203,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Núcleo común: Cliente SAP GUI: lanzador, login con reintentos, esperas, extracción de texto, captura de error",
+        "resp": "2NV",
+        "hours": 4,
+        "days": 0.5,
+        "fixedIdx": 203,
+        "fixedEndIdx": 204,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "HU02 Lectura de correos: filtro por criterios, sin reprocesar, respuesta si no hay adjunto",
+        "resp": "2NV",
+        "hours": 0.5,
+        "days": 0.0625,
+        "fixedIdx": 204,
+        "fixedEndIdx": 204,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "HU03 Aprobación y descarga de adjuntos: aprobador, respuesta, estados",
+        "resp": "2NV",
+        "hours": 2,
+        "days": 0.25,
+        "fixedIdx": 204,
+        "fixedEndIdx": 204,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "HU04 Validación de estructura del Excel de notas (agrupación por nota, SKU/familia)",
+        "resp": "2NV",
+        "hours": 1,
+        "days": 0.125,
+        "fixedIdx": 204,
+        "fixedEndIdx": 204,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Homologación de familia y concepto de descuento (10 scripts VBS de descuentos)",
+        "resp": "2NV",
+        "hours": 1.5,
+        "days": 0.1875,
+        "fixedIdx": 204,
+        "fixedEndIdx": 204,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "HU05 Orquestación de la cola de notas",
+        "resp": "2NV",
+        "hours": 1.5,
+        "days": 0.1875,
+        "fixedIdx": 204,
+        "fixedEndIdx": 205,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "HU06 Orquestación de la creación y ruteo SKU / familia",
+        "resp": "2NV",
+        "hours": 2,
+        "days": 0.25,
+        "fixedIdx": 205,
+        "fixedEndIdx": 205,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Adaptación del núcleo: Config, plantillas de notificación, rutas",
+        "resp": "2NV",
+        "hours": 1,
+        "days": 0.125,
+        "fixedIdx": 205,
+        "fixedEndIdx": 205,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Excepciones de negocio (hoja «Excepciones» de Reglas de Negocio)",
+        "resp": "2NV",
+        "hours": 2,
+        "days": 0.25,
+        "fixedIdx": 205,
+        "fixedEndIdx": 205,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "HU06 Crear nota por SKU en VA01",
+        "resp": "2NV",
+        "hours": 4,
+        "days": 0.5,
+        "fixedIdx": 205,
+        "fixedEndIdx": 207,
+        "hourAdjustments": {},
+        "skipIndices": [
+          206
+        ],
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "HU06 Crear nota por familia en VA02",
+        "resp": "2NV",
+        "hours": 4,
+        "days": 0.5,
+        "fixedIdx": 207,
+        "fixedEndIdx": 207,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "HU06 Crear nota por familia en ZSD_NC_VALOR",
+        "resp": "2NV",
+        "hours": 4,
+        "days": 0.5,
+        "fixedIdx": 207,
+        "fixedEndIdx": 208,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "HU06 Facturación en VF01 y bloqueo de factura",
+        "resp": "2NV",
+        "hours": 2,
+        "days": 0.25,
+        "fixedIdx": 208,
+        "fixedEndIdx": 208,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "HU07 Cierre operativo y resumen",
+        "resp": "2NV",
+        "hours": 1,
+        "days": 0.125,
+        "fixedIdx": 208,
+        "fixedEndIdx": 208,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Pruebas",
+        "task": "Pruebas unitarias por HU",
+        "resp": "2NV",
+        "hours": 4.3,
+        "days": 0.5375,
+        "fixedIdx": 208,
+        "fixedEndIdx": 209,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Pruebas",
+        "task": "Pruebas funcionales con el Cliente y ajustes",
+        "resp": "2NV",
+        "hours": 5.1,
+        "days": 0.6375,
+        "fixedIdx": 209,
+        "fixedEndIdx": 209,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Pruebas",
+        "task": "Pruebas unitarias del núcleo común (6 módulos)",
+        "resp": "2NV",
+        "hours": 4.3,
+        "days": 0.5375,
+        "fixedIdx": 209,
+        "fixedEndIdx": 210,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Despliegue",
+        "task": "Paso a produccion",
+        "resp": "2NV",
+        "hours": 2.7,
+        "days": 0.3375,
+        "fixedIdx": 210,
+        "fixedEndIdx": 210,
+        "hourAdjustments": {},
+        "milestone": true,
+        "inProgress": true
+      },
+      {
+        "phase": "Despliegue",
+        "task": "Estabilizacion",
+        "resp": "2NV",
+        "hours": 7,
+        "days": 0.875,
+        "fixedIdx": 210,
+        "fixedEndIdx": 211,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Entrega",
+        "task": "Presentacion final",
+        "resp": "2NV",
+        "hours": 2.7,
+        "days": 0.3375,
+        "fixedIdx": 211,
+        "fixedEndIdx": 211,
+        "hourAdjustments": {},
+        "inProgress": true
+      }
+    ],
+    "felipython": [
+      {
+        "phase": "Analisis",
+        "task": "Analisis del PDD, entendimiento del proceso y validacion de reglas de negocio",
+        "resp": "2NV",
+        "hours": 2.4,
+        "days": 0.3,
+        "fixedIdx": 202,
+        "fixedEndIdx": 202,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Analisis",
+        "task": "Elaboracion del plan de trabajo, presentacion y Kick Off",
+        "resp": "2NV",
+        "hours": 3.5,
+        "days": 0.4375,
+        "fixedIdx": 202,
+        "fixedEndIdx": 202,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Diseno",
+        "task": "Revision y validacion de los artefactos que generan los agentes (BPMN, SDD, TC, HU)",
+        "resp": "2NV",
+        "hours": 1.7,
+        "days": 0.2125,
+        "fixedIdx": 202,
+        "fixedEndIdx": 202,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "HU1 Identificar el caso en Gmail y extraer la solicitud",
+        "resp": "2NV",
+        "hours": 0.5,
+        "days": 0.0625,
+        "fixedIdx": 202,
+        "fixedEndIdx": 203,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Extracción del correo del solicitante",
+        "resp": "2NV",
+        "hours": 0.5,
+        "days": 0.0625,
+        "fixedIdx": 203,
+        "fixedEndIdx": 203,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Login SAP NWBC (web)",
+        "resp": "2NV",
+        "hours": 2,
+        "days": 0.25,
+        "fixedIdx": 203,
+        "fixedEndIdx": 203,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Transacción NWBC: filtros por fecha, iframes y descarga del Excel",
+        "resp": "2NV",
+        "hours": 4,
+        "days": 0.5,
+        "fixedIdx": 203,
+        "fixedEndIdx": 203,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Preparar y validar el Excel de la solicitud",
+        "resp": "2NV",
+        "hours": 1.5,
+        "days": 0.1875,
+        "fixedIdx": 203,
+        "fixedEndIdx": 204,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Diccionario de reglas FELI",
+        "resp": "2NV",
+        "hours": 1,
+        "days": 0.125,
+        "fixedIdx": 204,
+        "fixedEndIdx": 204,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Verificar si el material existe (MM03 / MM60)",
+        "resp": "2NV",
+        "hours": 0.5,
+        "days": 0.0625,
+        "fixedIdx": 204,
+        "fixedEndIdx": 204,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "HU3 Crear material en MM01 por tipo y vistas",
+        "resp": "2NV",
+        "hours": 2,
+        "days": 0.25,
+        "fixedIdx": 204,
+        "fixedEndIdx": 204,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "HU4 Transacción MBC1",
+        "resp": "2NV",
+        "hours": 0.5,
+        "days": 0.0625,
+        "fixedIdx": 204,
+        "fixedEndIdx": 204,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "HU5 Extender a almacenes en MMSC",
+        "resp": "2NV",
+        "hours": 1,
+        "days": 0.125,
+        "fixedIdx": 204,
+        "fixedEndIdx": 204,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "HU6 Extender el material por centros en MM01",
+        "resp": "2NV",
+        "hours": 2,
+        "days": 0.25,
+        "fixedIdx": 204,
+        "fixedEndIdx": 204,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Cargar costos y formato de actualización de costos",
+        "resp": "2NV",
+        "hours": 1.5,
+        "days": 0.1875,
+        "fixedIdx": 204,
+        "fixedEndIdx": 205,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Envío de costos y liberación por correo",
+        "resp": "2NV",
+        "hours": 1.5,
+        "days": 0.1875,
+        "fixedIdx": 205,
+        "fixedEndIdx": 205,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Trazabilidad y carga del ACI",
+        "resp": "2NV",
+        "hours": 1.5,
+        "days": 0.1875,
+        "fixedIdx": 205,
+        "fixedEndIdx": 205,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "HU7 Registro de control ACI",
+        "resp": "2NV",
+        "hours": 1.5,
+        "days": 0.1875,
+        "fixedIdx": 205,
+        "fixedEndIdx": 205,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Estado Temp: crear, consultar, actualizar y eliminar",
+        "resp": "2NV",
+        "hours": 1.5,
+        "days": 0.1875,
+        "fixedIdx": 205,
+        "fixedEndIdx": 205,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Cierre de solicitud y final",
+        "resp": "2NV",
+        "hours": 1.5,
+        "days": 0.1875,
+        "fixedIdx": 205,
+        "fixedEndIdx": 207,
+        "hourAdjustments": {},
+        "skipIndices": [
+          206
+        ],
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Notificaciones y plantillas de correo",
+        "resp": "2NV",
+        "hours": 0.5,
+        "days": 0.0625,
+        "fixedIdx": 207,
+        "fixedEndIdx": 207,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Núcleo: Configuracion.xlsx, Notificaciones.xlsx y listas",
+        "resp": "2NV",
+        "hours": 1.5,
+        "days": 0.1875,
+        "fixedIdx": 207,
+        "fixedEndIdx": 207,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Orquestación Main_FELI",
+        "resp": "2NV",
+        "hours": 4.5,
+        "days": 0.5625,
+        "fixedIdx": 207,
+        "fixedEndIdx": 207,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Reglas de negocio y excepciones",
+        "resp": "2NV",
+        "hours": 3,
+        "days": 0.375,
+        "fixedIdx": 207,
+        "fixedEndIdx": 208,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Pruebas",
+        "task": "Pruebas unitarias por HU",
+        "resp": "2NV",
+        "hours": 5,
+        "days": 0.625,
+        "fixedIdx": 208,
+        "fixedEndIdx": 208,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Pruebas",
+        "task": "Pruebas funcionales con el Cliente y ajustes",
+        "resp": "2NV",
+        "hours": 5.1,
+        "days": 0.6375,
+        "fixedIdx": 208,
+        "fixedEndIdx": 209,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Despliegue",
+        "task": "Paso a produccion",
+        "resp": "2NV",
+        "hours": 2.7,
+        "days": 0.3375,
+        "fixedIdx": 209,
+        "fixedEndIdx": 209,
+        "hourAdjustments": {},
+        "milestone": true,
+        "inProgress": true
+      },
+      {
+        "phase": "Despliegue",
+        "task": "Estabilizacion",
+        "resp": "2NV",
+        "hours": 7,
+        "days": 0.875,
+        "fixedIdx": 209,
+        "fixedEndIdx": 210,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Entrega",
+        "task": "Presentacion final",
+        "resp": "2NV",
+        "hours": 2.7,
+        "days": 0.3375,
+        "fixedIdx": 210,
+        "fixedEndIdx": 211,
+        "hourAdjustments": {},
+        "inProgress": true
+      }
+    ],
+    "lamonitapython": [
+      {
+        "phase": "Analisis",
+        "task": "Analisis del PDD, entendimiento del proceso y validacion de reglas de negocio",
+        "resp": "2NV",
+        "hours": 2.4,
+        "days": 0.3,
+        "fixedIdx": 202,
+        "fixedEndIdx": 202,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Analisis",
+        "task": "Elaboracion del plan de trabajo, presentacion y Kick Off",
+        "resp": "2NV",
+        "hours": 3.5,
+        "days": 0.4375,
+        "fixedIdx": 202,
+        "fixedEndIdx": 202,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Diseno",
+        "task": "Revision y validacion de los artefactos que generan los agentes (BPMN, SDD, TC, HU)",
+        "resp": "2NV",
+        "hours": 1.7,
+        "days": 0.2125,
+        "fixedIdx": 202,
+        "fixedEndIdx": 202,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "HU02 Validar ambiente y carpetas por canal",
+        "resp": "2NV",
+        "hours": 0.5,
+        "days": 0.0625,
+        "fixedIdx": 202,
+        "fixedEndIdx": 203,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "HU03 Validar archivo PDF/Excel: tipo, cliente y rebote de modificaciones",
+        "resp": "2NV",
+        "hours": 1,
+        "days": 0.125,
+        "fixedIdx": 203,
+        "fixedEndIdx": 203,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "HU03 Respuestas por correo: sin adjunto, formato, firma en base64, cadena de Atlantic",
+        "resp": "2NV",
+        "hours": 0.5,
+        "days": 0.0625,
+        "fixedIdx": 203,
+        "fixedEndIdx": 203,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "HU04 Validar estructura del Excel de pedido",
+        "resp": "2NV",
+        "hours": 1.5,
+        "days": 0.1875,
+        "fixedIdx": 203,
+        "fixedEndIdx": 203,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "HU05 Extraer datos del Excel (extract_xlsx_data y get_params)",
+        "resp": "2NV",
+        "hours": 1,
+        "days": 0.125,
+        "fixedIdx": 203,
+        "fixedEndIdx": 203,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Homologación de clientes y SKU",
+        "resp": "2NV",
+        "hours": 0.5,
+        "days": 0.0625,
+        "fixedIdx": 203,
+        "fixedEndIdx": 203,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Formato PDF · Globoshop",
+        "resp": "2NV",
+        "hours": 0.5,
+        "days": 0.0625,
+        "fixedIdx": 203,
+        "fixedEndIdx": 203,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Formato PDF · Roma SA",
+        "resp": "2NV",
+        "hours": 0.5,
+        "days": 0.0625,
+        "fixedIdx": 203,
+        "fixedEndIdx": 203,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Formato PDF · Medic Colombia",
+        "resp": "2NV",
+        "hours": 0.5,
+        "days": 0.0625,
+        "fixedIdx": 203,
+        "fixedEndIdx": 203,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Formato PDF · Viologika Pharma",
+        "resp": "2NV",
+        "hours": 0.5,
+        "days": 0.0625,
+        "fixedIdx": 203,
+        "fixedEndIdx": 203,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Formato PDF · Distribuidora Pasteur",
+        "resp": "2NV",
+        "hours": 0.5,
+        "days": 0.0625,
+        "fixedIdx": 203,
+        "fixedEndIdx": 203,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Formato PDF · Multidrogas de Colombia",
+        "resp": "2NV",
+        "hours": 0.5,
+        "days": 0.0625,
+        "fixedIdx": 203,
+        "fixedEndIdx": 203,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Formato PDF · Drosan",
+        "resp": "2NV",
+        "hours": 0.5,
+        "days": 0.0625,
+        "fixedIdx": 203,
+        "fixedEndIdx": 204,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Formato PDF · Arcos Dorados",
+        "resp": "2NV",
+        "hours": 0.5,
+        "days": 0.0625,
+        "fixedIdx": 204,
+        "fixedEndIdx": 204,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Formato PDF · Alsea",
+        "resp": "2NV",
+        "hours": 0.5,
+        "days": 0.0625,
+        "fixedIdx": 204,
+        "fixedEndIdx": 204,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Formato PDF · Little Caesar",
+        "resp": "2NV",
+        "hours": 0.5,
+        "days": 0.0625,
+        "fixedIdx": 204,
+        "fixedEndIdx": 204,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Formato PDF · Alimentos Cárnicos",
+        "resp": "2NV",
+        "hours": 0.5,
+        "days": 0.0625,
+        "fixedIdx": 204,
+        "fixedEndIdx": 204,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Formato PDF · Juan D. Hoyos",
+        "resp": "2NV",
+        "hours": 0.5,
+        "days": 0.0625,
+        "fixedIdx": 204,
+        "fixedEndIdx": 204,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Formato PDF · Inverjenos",
+        "resp": "2NV",
+        "hours": 0.5,
+        "days": 0.0625,
+        "fixedIdx": 204,
+        "fixedEndIdx": 204,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Formato PDF · Don Maiz",
+        "resp": "2NV",
+        "hours": 0.5,
+        "days": 0.0625,
+        "fixedIdx": 204,
+        "fixedEndIdx": 204,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "HU06.1 Crear pedido en VA01",
+        "resp": "2NV",
+        "hours": 4,
+        "days": 0.5,
+        "fixedIdx": 204,
+        "fixedEndIdx": 204,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Correos de confirmación, ejecutivo y bloqueo",
+        "resp": "2NV",
+        "hours": 0.5,
+        "days": 0.0625,
+        "fixedIdx": 204,
+        "fixedEndIdx": 205,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "HU06.2 Cancelar pedido en VA02",
+        "resp": "2NV",
+        "hours": 2,
+        "days": 0.25,
+        "fixedIdx": 205,
+        "fixedEndIdx": 205,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "HU07 Cierre operativo y HU08 Registro ACI",
+        "resp": "2NV",
+        "hours": 1,
+        "days": 0.125,
+        "fixedIdx": 205,
+        "fixedEndIdx": 205,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Núcleo: Config.xlsx, Configuracion.json, canales y maestros",
+        "resp": "2NV",
+        "hours": 1.5,
+        "days": 0.1875,
+        "fixedIdx": 205,
+        "fixedEndIdx": 205,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Orquestación por canal y por pedido, con reintentos",
+        "resp": "2NV",
+        "hours": 2.5,
+        "days": 0.3125,
+        "fixedIdx": 205,
+        "fixedEndIdx": 205,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Desarrollo",
+        "task": "Excepciones de negocio",
+        "resp": "2NV",
+        "hours": 2,
+        "days": 0.25,
+        "fixedIdx": 205,
+        "fixedEndIdx": 207,
+        "hourAdjustments": {},
+        "skipIndices": [
+          206
+        ],
+        "inProgress": true
+      },
+      {
+        "phase": "Pruebas",
+        "task": "Pruebas unitarias por HU",
+        "resp": "2NV",
+        "hours": 5,
+        "days": 0.625,
+        "fixedIdx": 207,
+        "fixedEndIdx": 207,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Pruebas",
+        "task": "Pruebas funcionales con el Cliente y ajustes",
+        "resp": "2NV",
+        "hours": 5.1,
+        "days": 0.6375,
+        "fixedIdx": 207,
+        "fixedEndIdx": 208,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Despliegue",
+        "task": "Paso a produccion",
+        "resp": "2NV",
+        "hours": 2.7,
+        "days": 0.3375,
+        "fixedIdx": 208,
+        "fixedEndIdx": 208,
+        "hourAdjustments": {},
+        "milestone": true,
+        "inProgress": true
+      },
+      {
+        "phase": "Despliegue",
+        "task": "Estabilizacion",
+        "resp": "2NV",
+        "hours": 7,
+        "days": 0.875,
+        "fixedIdx": 208,
+        "fixedEndIdx": 209,
+        "hourAdjustments": {},
+        "inProgress": true
+      },
+      {
+        "phase": "Entrega",
+        "task": "Presentacion final",
+        "resp": "2NV",
+        "hours": 2.7,
+        "days": 0.3375,
+        "fixedIdx": 209,
+        "fixedEndIdx": 209,
+        "hourAdjustments": {},
+        "inProgress": true
+      }
     ]
   },
   "staticMonthly": {
@@ -2239,7 +3269,7 @@
       "color": "#6366f1",
       "staticData": {
         "status": "proximo",
-        "desc": "Inclusión del flujo para crear materiales HALLB<br>Incluir la creación de materiales cuando sea para Ecuador u otro país (Configuración variable)<br>Reemplazo de MDG / Data Hub<br>Lógica para que en el asunto del caso pueda traer números o caracteres especiales<br>Automatización de precios y descuentos para todas las geografías<br>Ajustar lógica de ZROH de almacén 1079 en vez de 1000 ya que al extender el material sale como Almacén No Existe para los ZRHO es diferente<br>Incluir la lógica desde la MM01 vaya sumando cada duración de cada transacción, las guarde y cuando termine (Cierre el caso) coloca el total en el ACI del campo Duración Total_Min Creación<br>Ajustes solicitados el 30 de Noviembre"
+        "desc": "Inclusión del flujo para crear materiales HALL<br>Incluir la creación de materiales cuando sea para Ecuador u otro país (Configuración variable)<br>Reemplazo de MDG / Data Hub<br>Lógica para que en el asunto del caso pueda traer números o caracteres especiales<br>Automatización de precios"
       }
     },
     {
@@ -2544,7 +3574,18 @@
     "11-Dec-26",
     "14-Dec-26",
     "15-Dec-26",
-    "16-Dec-26"
+    "16-Dec-26",
+    "17-Dec-26",
+    "18-Dec-26",
+    "21-Dec-26",
+    "22-Dec-26",
+    "23-Dec-26",
+    "24-Dec-26",
+    "25-Dec-26",
+    "28-Dec-26",
+    "29-Dec-26",
+    "30-Dec-26",
+    "31-Dec-26"
   ],
   "reporteHoras": {
     "contratadas": 4320,
@@ -2752,6 +3793,21 @@
         "completed": 40,
         "inProgress": 0,
         "total": 40
+      },
+      "novapython": {
+        "completed": 0,
+        "inProgress": 0,
+        "total": 0
+      },
+      "felipython": {
+        "completed": 0,
+        "inProgress": 0,
+        "total": 0
+      },
+      "lamonitapython": {
+        "completed": 0,
+        "inProgress": 0,
+        "total": 0
       }
     }
   }

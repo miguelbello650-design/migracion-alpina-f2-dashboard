@@ -3,7 +3,7 @@
   else root.ReporteHoras = factory();
 })(typeof self !== 'undefined' ? self : this, function() {
   const DEFAULT_HORAS_CONTRATADAS = 4320;
-  const BOT_KEYS = ['nova', 'feli', 'robotina', 'googlenova'];
+  const BOT_KEYS = ['nova', 'feli', 'robotina', 'googlenova', 'novapython', 'felipython', 'lamonitapython'];
   const ACTUALIZ_KEYS = ['actualizacion_feli', 'actualizacion_robotina', 'actualizacion_optimus', 'actualizacion_lamonita', 'actualizacion_horasextra'];
   const ACTIVIDAD_KEYS = ['actividad_dudas_feli', 'actividad_dudas_nova', 'actividad_api_robotina', 'actividad_api_success_robotina', 'actividad_ajustes_nova', 'actividad_estimacion', 'actividad_infra', 'actividad_correos_feli', 'actividad_f2_lamonita', 'actividad_entendimiento_lamonita_f2', 'actividad_pdd_lamonita_2_bajas', 'actividad_levantamiento_lamonita_2_bajas', 'actividad_validacion_api_robotina', 'actividad_ciberseguridad_robotina', 'actividad_ssff_robotina', 'actividad_robotina_mesa', 'actividad_gd_robotina', 'actividad_revision_proceso_robotina', 'actividad_revision_usuarios_retail'];
 

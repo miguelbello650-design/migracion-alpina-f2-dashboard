@@ -644,3 +644,12 @@ Pruebas Python:
 - Se actualizo el calculo central del reporte para incluir ambas actividades en los totales mensuales; noviembre refleja 2.0 horas adicionales.
 ## Ajuste de detalle FELI - FASE 2 (2026-11-30)
 - Se actualizo el punto de la tarjeta de **FELI - FASE 2** de **Inclusión del flujo para crear materiales HALL** a **Inclusión del flujo para crear materiales HALLB**.
+
+## Migraciones a Python en proceso (2026-12-02)
+- Se activaron como proyectos en proceso **Migración Nova - Python**, **Migración Feli - Python** y **Migración La Monita - Python**.
+- Se incorporaron sus tarjetas de avance y cronogramas detallados desde los archivos de estimación Excel.
+- Cada actividad conserva sus horas totales visibles y días con dos decimales; la secuencia consume jornadas de máximo 8 horas.
+- Los cronogramas inician el 2 de diciembre de 2026, excluyen fines de semana y festivos, y marcan **Paso a producción** como hito con duración amarilla y bandera.
+- El responsable de los tres proyectos es **Equipo Orión**.
+- La pestaña **% Avance** separa automáticamente los proyectos en curso de los finalizados; los proyectos al 100% pasan al bloque de finalizados.
+- Se regeneró `public-state.json` desde el API del ambiente local y se actualizó la versión de carga para evitar cache en producción.

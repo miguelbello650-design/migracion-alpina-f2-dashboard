@@ -111,7 +111,7 @@ const server = http.createServer((req, res) => {
   // API: GET /api/data/gantt/:bot
   if (req.method === 'GET' && pathname.startsWith('/api/data/gantt/')) {
     const bot = pathname.split('/')[4];
-    if (!['nova','feli','robotina','googlenova'].includes(bot)) {
+    if (!['nova','feli','robotina','googlenova','novapython','felipython','lamonitapython'].includes(bot)) {
       res.writeHead(400); res.end('Bad bot'); return;
     }
     const rows = db.getGanttRows(bot);
@@ -124,7 +124,7 @@ const server = http.createServer((req, res) => {
   if (req.method === 'POST' && pathname === '/api/sync/gantt') {
     readJsonBody(req, res, data => {
       try {
-        const botMap = { nova:'nova', feli:'feli', robotina:'robotina', googlenova:'googlenova' };
+        const botMap = { nova:'nova', feli:'feli', robotina:'robotina', googlenova:'googlenova', novapython:'novapython', felipython:'felipython', lamonitapython:'lamonitapython' };
         Object.keys(data).forEach(bot => {
           const realBot = botMap[bot];
           if (!realBot) return;
@@ -180,8 +180,8 @@ const server = http.createServer((req, res) => {
       try {
         if (data.ganttRows) {
           Object.keys(data.ganttRows).forEach(bot => db.replaceGanttRows(bot, data.ganttRows[bot]));
-        } else if (data.nova || data.feli || data.robotina || data.googlenova) {
-          ['nova','feli','robotina','googlenova'].forEach(bot => {
+        } else if (data.nova || data.feli || data.robotina || data.googlenova || data.novapython || data.felipython || data.lamonitapython) {
+          ['nova','feli','robotina','googlenova','novapython','felipython','lamonitapython'].forEach(bot => {
             if (data[bot]) db.replaceGanttRows(bot, data[bot]);
           });
         }

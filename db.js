@@ -164,13 +164,16 @@ function extractJSLiteral(script, varName) {
 
 function seedFromHtml() {
   const d = init();
-  if (hasData()) return;
+  if (hasData()) {
+    const migrationRows = d.prepare("SELECT COUNT(*) AS c FROM gantt_rows WHERE bot IN ('novapython','felipython','lamonitapython')").get().c;
+    if (migrationRows > 0) return;
+  }
   console.log('Seeding database from index.html...');
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   const s = html.indexOf('<script>'), e = html.indexOf('</script>');
   const script = html.substring(s + 8, e);
 
-  const botMap = { GANTT_ROWS:'nova', GANTT_ROWS_FELI:'feli', GANTT_ROWS_ROBOTINA:'robotina', GANTT_ROWS_GOOGLE_NOVA:'googlenova' };
+  const botMap = { GANTT_ROWS:'nova', GANTT_ROWS_FELI:'feli', GANTT_ROWS_ROBOTINA:'robotina', GANTT_ROWS_GOOGLE_NOVA:'googlenova', GANTT_ROWS_NOVA_PYTHON:'novapython', GANTT_ROWS_FELI_PYTHON:'felipython', GANTT_ROWS_LAMONITA_PYTHON:'lamonitapython' };
   const insRow = d.prepare('INSERT OR REPLACE INTO gantt_rows (bot,sort_idx,phase,task,resp,hours,hoursByIndex,days,fixedIdx,fixedEndIdx,skipIndices,notesIdx,hourAdjustments,milestone,inProgress) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
   Object.keys(botMap).forEach(varName => {
     const rows = extractJSLiteral(script, varName);
@@ -185,6 +188,30 @@ function seedFromHtml() {
     tx();
     console.log('  ' + varName + ': ' + rows.filter(r=>r&&r.task).length + ' rows');
   });
+
+  // Estas filas se generan en el navegador desde etapas y calendario laboral;
+  // se materializan aquí para que el reporte del servidor también las contabilice.
+  const migrationRows = stages => {
+    let cursor = 202;
+    const rows = [];
+    stages.forEach(s => {
+      const start = cursor;
+      let end = start;
+      let remaining = s.days;
+      while (remaining > 1) { end++; if (end === 206) end++; remaining--; }
+      rows.push({ phase:s.phase, task:s.task, resp:'2NV', hours:s.hours, days:s.days, fixedIdx:start, fixedEndIdx:end, skipIndices:Array.from({length:end-start+1}, (_, i) => start+i).filter(i => i === 206), inProgress:true });
+      cursor = end + 1;
+      if (cursor === 206) cursor++;
+    });
+    rows.push({ phase:'Cierre', task:'Salida a Produccion', resp:'2NV - ALPINA', hours:0, days:0, fixedIdx:cursor, fixedEndIdx:cursor, milestone:true, inProgress:true });
+    return rows;
+  };
+  const migrationSeed = {
+    novapython: migrationRows([{phase:'Analisis',task:'Analisis y validacion de reglas de negocio',hours:5.89,days:1},{phase:'Diseño',task:'Revision y validacion de artefactos',hours:1.74,days:1},{phase:'Desarrollo',task:'Desarrollo de funcionalidades NOVA y nucleo comun',hours:37.5,days:5},{phase:'Pruebas',task:'Pruebas unitarias y funcionales con el cliente',hours:13.62,days:2},{phase:'Despliegue',task:'Paso a produccion y estabilizacion',hours:9.74,days:2},{phase:'Entrega',task:'Presentacion final',hours:2.74,days:1}]),
+    felipython: migrationRows([{phase:'Analisis',task:'Analisis y validacion de reglas de negocio',hours:5.89,days:1},{phase:'Diseño',task:'Revision y validacion de artefactos',hours:1.74,days:1},{phase:'Desarrollo',task:'Desarrollo de funcionalidades FELI y nucleo comun',hours:34,days:5},{phase:'Pruebas',task:'Pruebas unitarias y funcionales con el cliente',hours:10.07,days:2},{phase:'Despliegue',task:'Paso a produccion y estabilizacion',hours:9.74,days:2},{phase:'Entrega',task:'Presentacion final',hours:2.74,days:1}]),
+    lamonitapython: migrationRows([{phase:'Analisis',task:'Analisis y validacion de reglas de negocio',hours:5.89,days:1},{phase:'Diseño',task:'Revision y validacion de artefactos',hours:1.74,days:1},{phase:'Desarrollo',task:'Desarrollo de funcionalidades La Monita y nucleo comun',hours:25.5,days:4},{phase:'Pruebas',task:'Pruebas unitarias y funcionales con el cliente',hours:10.07,days:2},{phase:'Despliegue',task:'Paso a produccion y estabilizacion',hours:9.74,days:2},{phase:'Entrega',task:'Presentacion final',hours:2.74,days:1}])
+  };
+  Object.entries(migrationSeed).forEach(([bot, rows]) => rows.forEach((r, i) => insRow.run(bot, i, r.phase, r.task, r.resp, r.hours, null, r.days, r.fixedIdx, r.fixedEndIdx, JSON.stringify(r.skipIndices), '[]', '{}', r.milestone?1:0, 1)));
 
   const stats = extractJSLiteral(script, 'STATIC_MONTHLY');
   if (stats) {
@@ -283,7 +310,7 @@ function replaceGanttRows(bot, rows) {
 function getAllGanttRows() {
   const d = open();
   const rows = d.prepare('SELECT * FROM gantt_rows ORDER BY bot, sort_idx').all();
-  const result = { nova: [], feli: [], robotina: [], googlenova: [] };
+  const result = { nova: [], feli: [], robotina: [], googlenova: [], novapython: [], felipython: [], lamonitapython: [] };
   rows.forEach(r => {
     if (!r.task) return;
     const obj = { phase: r.phase, task: r.task, resp: r.resp, hours: r.hours, days: r.days, fixedIdx: r.fixedIdx, fixedEndIdx: r.fixedEndIdx };
