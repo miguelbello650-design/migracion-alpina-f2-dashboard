@@ -1746,7 +1746,12 @@
           192,
           193,
           194,
-          195
+          195,
+          196,
+          197,
+          198,
+          199,
+          200
         ],
         "inProgress": true
       },
@@ -1790,8 +1795,8 @@
         "resp": "2NV",
         "hours": 2,
         "days": 0.3,
-        "fixedIdx": 196,
-        "fixedEndIdx": 196,
+        "fixedIdx": 201,
+        "fixedEndIdx": 201,
         "hourAdjustments": {}
       },
       {
@@ -1800,8 +1805,8 @@
         "resp": "2NV",
         "hours": 2,
         "days": 0.3,
-        "fixedIdx": 196,
-        "fixedEndIdx": 196,
+        "fixedIdx": 201,
+        "fixedEndIdx": 201,
         "hourAdjustments": {}
       },
       {
@@ -1810,8 +1815,8 @@
         "resp": "2NV - ALPINA",
         "hours": 0,
         "days": 0,
-        "fixedIdx": 197,
-        "fixedEndIdx": 197,
+        "fixedIdx": 202,
+        "fixedEndIdx": 202,
         "hourAdjustments": {},
         "milestone": true
       },
@@ -1821,8 +1826,8 @@
         "resp": "2NV - ALPINA",
         "hours": 40,
         "days": 5,
-        "fixedIdx": 198,
-        "fixedEndIdx": 202,
+        "fixedIdx": 203,
+        "fixedEndIdx": 207,
         "hourAdjustments": {}
       }
     ],
@@ -1950,7 +1955,7 @@
       "2026-8": 151,
       "2026-9": 43.5,
       "2026-10": 37,
-      "2026-11": 18.5
+      "2026-11": 46.5
     },
     "actualizacion_feli": {
       "2025-11": 0,
@@ -2151,6 +2156,12 @@
     },
     "actividad_revision_usuarios_retail": {
       "2026-9": 0.5
+    },
+    "actividad_pdd_lamonita_2_bajas": {
+      "2026-11": 1
+    },
+    "actividad_levantamiento_lamonita_2_bajas": {
+      "2026-11": 1
     }
   },
   "proyectos": [
@@ -2527,20 +2538,26 @@
     "3-Dec-26",
     "4-Dec-26",
     "7-Dec-26",
-    "8-Dec-26"
+    "8-Dec-26",
+    "9-Dec-26",
+    "10-Dec-26",
+    "11-Dec-26",
+    "14-Dec-26",
+    "15-Dec-26",
+    "16-Dec-26"
   ],
   "reporteHoras": {
     "contratadas": 4320,
-    "consumidas": 4502.6,
+    "consumidas": 4532.6,
     "restantes": 0,
     "porcentaje": 100,
-    "desarrollo": 3522.1,
-    "soporte": 980.5,
+    "desarrollo": 3524.1,
+    "soporte": 1008.5,
     "bloques": {
       "Desarrollo": 3391.3,
-      "Soporte": 980.5,
+      "Soporte": 1008.5,
       "Actualización PDD": 39,
-      "Actividades adicionales": 91.8
+      "Actividades adicionales": 93.8
     },
     "mensuales": [
       {
@@ -2642,10 +2659,10 @@
       {
         "month": "2026-11",
         "desarrollo": 16,
-        "soporte": 18.5,
+        "soporte": 46.5,
         "actualizacion": 0,
-        "actividades": 0,
-        "total": 34.5
+        "actividades": 2,
+        "total": 64.5
       }
     ],
     "bots": {
