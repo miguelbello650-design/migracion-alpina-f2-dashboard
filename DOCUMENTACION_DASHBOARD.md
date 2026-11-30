@@ -639,3 +639,6 @@ Pruebas Python:
 ## Actualizacion de tarjetas de migracion a Python (2026-11-24)
 - Se agrego en **Proximos** la tarjeta **Migracion La Monita - Python**, con el detalle: migracion a Python del bot actual.
 - Se retiro el item **Migracion del Bot a Python** de la tarjeta **La Monita Fase 2**.
+## Actividades adicionales de La Monita 2.0 Bajas (2026-11-30)
+- Se agregaron **Creacion de PDD La Monita 2.0 Bajas** y **Sesion de Levantamiento La Monita 2.0 Bajas**, con 1 hora cada una en noviembre.
+- Se actualizo el calculo central del reporte para incluir ambas actividades en los totales mensuales; noviembre refleja 2.0 horas adicionales.

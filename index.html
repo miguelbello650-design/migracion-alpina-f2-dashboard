@@ -2019,7 +2019,7 @@ let PROYECTOS = [
   { key:'lamonitafase2nuevoflujo', name:'Requisiciones Internas - La Monita', icon:'M', responsable:'Johan Sabino', color:'#dc2626', rows: null, staticData:{ status:'proximo', desc:'Incorporación de nuevo flujo, Proceso para la creación de pedidos (bajas) SAP' } },
   { key:'horasextra', name:'HORAS EXTRA', icon:'H', responsable:'Javier Gonzalez', color:'#b45309', rows: null, staticData:{ status:'finalizado', progress:100, startDate:new Date(2025,11,9), productionDate:new Date(2026,1,16), endDate:new Date(2026,1,20), hours:304, desc:'Proyecto finalizado' } },
   { key:'googlenova', name:'Migración Google - BOT NOVA', icon:'N', responsable:'Johan Sabino', color:'#4285F4', rows: null, staticData:{ status:'proximo', desc:'La migración de los bots RPA a Google Cloud Platform contempla el traslado, configuración y validación de las automatizaciones en el nuevo entorno, asegurando sus accesos, dependencias, conectividad, permisos, software base y continuidad operativa.' } },
-  { key:'felifase2', name:'FELI - FASE 2', icon:'F', responsable:'Cristian Bonilla', color:'#6366f1', rows: null, staticData:{ status:'proximo', desc:'Inclusi&oacute;n del flujo para crear materiales HALL<br>Incluir la creaci&oacute;n de materiales cuando sea para Ecuador u otro pa&iacute;s (Configuraci&oacute;n variable)<br>Reemplazo de MDG / Data Hub<br>L&oacute;gica para que en el asunto del caso pueda traer n&uacute;meros o caracteres especiales<br>Automatizaci&oacute;n de precios<br>Ajustar l&oacute;gica de ZROH de almac&eacute;n 1079 en vez de 1000 ya que al extender el material sale como Almac&eacute;n No Existe para los ZRHO es diferente<br>Incluir la l&oacute;gica desde la MM01 vaya sumando cada duraci&oacute;n de cada transacci&oacute;n, las guarde y cuando termine (Cierre el caso) coloca el total en el ACI del campo Duraci&oacute;n Total_Min Creaci&oacute;n' } },
+  { key:'felifase2', name:'FELI - FASE 2', icon:'F', responsable:'Cristian Bonilla', color:'#6366f1', rows: null, staticData:{ status:'proximo', desc:'Inclusi&oacute;n del flujo para crear materiales HALL<br>Incluir la creaci&oacute;n de materiales cuando sea para Ecuador u otro pa&iacute;s (Configuraci&oacute;n variable)<br>Reemplazo de MDG / Data Hub<br>L&oacute;gica para que en el asunto del caso pueda traer n&uacute;meros o caracteres especiales<br>Automatizaci&oacute;n de precios y descuentos para todas las geograf&iacute;as<br>Ajustar l&oacute;gica de ZROH de almac&eacute;n 1079 en vez de 1000 ya que al extender el material sale como Almac&eacute;n No Existe para los ZRHO es diferente<br>Incluir la l&oacute;gica desde la MM01 vaya sumando cada duraci&oacute;n de cada transacci&oacute;n, las guarde y cuando termine (Cierre el caso) coloca el total en el ACI del campo Duraci&oacute;n Total_Min Creaci&oacute;n' } },
   { key:'felipython', name:'Migración Feli - Python', icon:'F', responsable:'Cristian Bonilla', color:'#6366f1', rows: null, staticData:{ status:'proximo', desc:'Migración a Python del bot actual, incorporando las nuevas reglas de negocio según la funcionalidad' } },
   { key:'googlefeli', name:'Migración Google - BOT FELI', icon:'F', responsable:'Cristian Bonilla', color:'#4285F4', rows: null, staticData:{ status:'proximo', desc:'La migración de los bots RPA a Google Cloud Platform contempla el traslado, configuración y validación de las automatizaciones en el nuevo entorno, asegurando sus accesos, dependencias, conectividad, permisos, software base y continuidad operativa.' } },
   { key:'robotinafase2', name:'ROBOTINA - FASE 2', icon:'R', responsable:'Javier Gonzalez', color:'#0891b2', rows: null, staticData:{ status:'proximo', desc:'Generar el "Excel para el Robot" (paso 29 del PDD)<br>Adjuntar dicho archivo en el cierre del ticket (paso 30.3 del PDD)<br>Incluir proceso de Asignación de Cupo<br>Incluir el flujo de actualización de usuario en Susi cuando se encuentra creado (Actualmente el Bot reasigna el caso a la mesa de ayuda)' } },
@@ -2282,6 +2282,8 @@ let STATIC_MONTHLY = {
   actividad_correos_feli: { '2025-11':0, '2025-12':0, '2026-1':0, '2026-2':0, '2026-3':0, '2026-4':0, '2026-5':4.5, '2026-6':0 },
   actividad_f2_lamonita: { '2025-11':0, '2025-12':0, '2026-1':0, '2026-2':0, '2026-3':0, '2026-4':0, '2026-5':0, '2026-6':0, '2026-7':0.5 },
   actividad_entendimiento_lamonita_f2: { '2025-11':0, '2025-12':0, '2026-1':0, '2026-2':0, '2026-3':0, '2026-4':0, '2026-5':0, '2026-6':0, '2026-7':0.5 },
+  actividad_pdd_lamonita_2_bajas: { '2026-11':1 },
+  actividad_levantamiento_lamonita_2_bajas: { '2026-11':1 },
   actividad_validacion_api_robotina: { '2026-8':0.2 },
   actividad_ciberseguridad_robotina: { '2026-8':2.5, '2026-9':1, '2026-10':2 },
   actividad_ssff_robotina: { '2026-8':2 },
@@ -2416,7 +2418,7 @@ function renderReporte() {
   html += '<div class="reporte-block"><h3>Desarrollo</h3>';
   const staticFin = PROYECTOS.filter(p => p.staticData && p.staticData.status === 'finalizado');
   const actualizKeys = ['actualizacion_feli','actualizacion_robotina','actualizacion_optimus','actualizacion_lamonita','actualizacion_horasextra'];
-  const actividadKeys = ['actividad_dudas_feli','actividad_dudas_nova','actividad_api_robotina','actividad_api_success_robotina','actividad_ajustes_nova','actividad_estimacion','actividad_infra','actividad_correos_feli','actividad_f2_lamonita','actividad_entendimiento_lamonita_f2','actividad_validacion_api_robotina','actividad_ciberseguridad_robotina','actividad_ssff_robotina','actividad_robotina_mesa','actividad_gd_robotina','actividad_revision_proceso_robotina','actividad_revision_usuarios_retail'];
+  const actividadKeys = ['actividad_dudas_feli','actividad_dudas_nova','actividad_api_robotina','actividad_api_success_robotina','actividad_ajustes_nova','actividad_estimacion','actividad_infra','actividad_correos_feli','actividad_f2_lamonita','actividad_entendimiento_lamonita_f2','actividad_pdd_lamonita_2_bajas','actividad_levantamiento_lamonita_2_bajas','actividad_validacion_api_robotina','actividad_ciberseguridad_robotina','actividad_ssff_robotina','actividad_robotina_mesa','actividad_gd_robotina','actividad_revision_proceso_robotina','actividad_revision_usuarios_retail'];
   const maxHrs = [...botKeys, ...staticFin.map(p=>p.key), 'soporte', ...actualizKeys, ...actividadKeys].reduce((mx, k) => {
     if (getBotRows(k)) {
       const rows = getBotRows(k);
@@ -2469,7 +2471,7 @@ function renderReporte() {
   ];
   const actualizColors = { actualizacion_feli:'#6366f1', actualizacion_robotina:'#0891b2', actualizacion_optimus:'#7c3aed', actualizacion_lamonita:'#dc2626', actualizacion_horasextra:'#b45309' };
   const actualizLabels = { actualizacion_feli:'FELI', actualizacion_robotina:'ROBOTINA', actualizacion_optimus:'OPTIMUS', actualizacion_lamonita:'LA MONITA', actualizacion_horasextra:'HORAS EXTRA' };
-  const actividadColors = { actividad_dudas_feli:'#a855f7', actividad_dudas_nova:'#3b82f6', actividad_api_robotina:'#14b8a6', actividad_api_success_robotina:'#22c55e', actividad_ajustes_nova:'#0ea5e9', actividad_estimacion:'#f59e0b', actividad_infra:'#ef4444', actividad_correos_feli:'#ec4899', actividad_f2_lamonita:'#dc2626' };
+  const actividadColors = { actividad_dudas_feli:'#a855f7', actividad_dudas_nova:'#3b82f6', actividad_api_robotina:'#14b8a6', actividad_api_success_robotina:'#22c55e', actividad_ajustes_nova:'#0ea5e9', actividad_estimacion:'#f59e0b', actividad_infra:'#ef4444', actividad_correos_feli:'#ec4899', actividad_f2_lamonita:'#dc2626', actividad_pdd_lamonita_2_bajas:'#b45309', actividad_levantamiento_lamonita_2_bajas:'#d97706' };
   const actividadLabels = { actividad_dudas_feli:'Sesión Dudas Feli', actividad_dudas_nova:'Sesión Dudas Nova', actividad_api_robotina:'Sesión API Robotina', actividad_api_success_robotina:'API Succes SAP Robotina', actividad_ajustes_nova:'Ajustes adicionales Nova', actividad_estimacion:'Estimación Nova y Feli', actividad_infra:'Sesión con Infra. Alpina', actividad_correos_feli:'Solución correos Feli', actividad_f2_lamonita:'Sesión F2 La Monita' };
   actividadColors.actividad_entendimiento_lamonita_f2 = '#f59e0b';
   actividadColors.actividad_validacion_api_robotina = '#0ea5e9';
@@ -2480,6 +2482,8 @@ function renderReporte() {
   actividadColors.actividad_revision_proceso_robotina = '#f97316';
   actividadColors.actividad_revision_usuarios_retail = '#2563eb';
   actividadLabels.actividad_entendimiento_lamonita_f2 = 'Sesión de entendimiento La Monita F2';
+  actividadLabels.actividad_pdd_lamonita_2_bajas = 'Creación de PDD La Monita 2.0 Bajas';
+  actividadLabels.actividad_levantamiento_lamonita_2_bajas = 'Sesión de Levantamiento La Monita 2.0 Bajas';
   actividadLabels.actividad_validacion_api_robotina = 'Validación API - Robotina';
   actividadLabels.actividad_ciberseguridad_robotina = 'Revisión Ciberseguridad Robotina';
   actividadLabels.actividad_ssff_robotina = 'Revisión SSFF Robotina';
@@ -2694,10 +2698,12 @@ function exportReporte() {
   const monthNames = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
   const stFin = PROYECTOS.filter(p => p.staticData && p.staticData.status === 'finalizado');
   const actK = ['actualizacion_feli','actualizacion_robotina','actualizacion_optimus','actualizacion_lamonita','actualizacion_horasextra'];
-  const actvK = ['actividad_dudas_feli','actividad_dudas_nova','actividad_api_robotina','actividad_api_success_robotina','actividad_ajustes_nova','actividad_estimacion','actividad_infra','actividad_correos_feli','actividad_f2_lamonita','actividad_entendimiento_lamonita_f2','actividad_validacion_api_robotina','actividad_ciberseguridad_robotina','actividad_ssff_robotina','actividad_robotina_mesa','actividad_gd_robotina','actividad_revision_proceso_robotina','actividad_revision_usuarios_retail'];
+  const actvK = ['actividad_dudas_feli','actividad_dudas_nova','actividad_api_robotina','actividad_api_success_robotina','actividad_ajustes_nova','actividad_estimacion','actividad_infra','actividad_correos_feli','actividad_f2_lamonita','actividad_entendimiento_lamonita_f2','actividad_pdd_lamonita_2_bajas','actividad_levantamiento_lamonita_2_bajas','actividad_validacion_api_robotina','actividad_ciberseguridad_robotina','actividad_ssff_robotina','actividad_robotina_mesa','actividad_gd_robotina','actividad_revision_proceso_robotina','actividad_revision_usuarios_retail'];
   const actualizLabels = { actualizacion_feli:'FELI', actualizacion_robotina:'ROBOTINA', actualizacion_optimus:'OPTIMUS', actualizacion_lamonita:'LA MONITA', actualizacion_horasextra:'HORAS EXTRA' };
   const actividadLabels = { actividad_dudas_feli:'Sesión Dudas Feli', actividad_dudas_nova:'Sesión Dudas Nova', actividad_api_robotina:'Sesión API Robotina', actividad_api_success_robotina:'API Succes SAP Robotina', actividad_ajustes_nova:'Ajustes adicionales Nova', actividad_estimacion:'Estimación Nova y Feli', actividad_infra:'Sesión con Infra. Alpina', actividad_correos_feli:'Solución correos Feli', actividad_f2_lamonita:'Sesión F2 La Monita' };
   actividadLabels.actividad_entendimiento_lamonita_f2 = 'Sesión de entendimiento La Monita F2';
+  actividadLabels.actividad_pdd_lamonita_2_bajas = 'Creación de PDD La Monita 2.0 Bajas';
+  actividadLabels.actividad_levantamiento_lamonita_2_bajas = 'Sesión de Levantamiento La Monita 2.0 Bajas';
   actividadLabels.actividad_validacion_api_robotina = 'Validación API - Robotina';
   actividadLabels.actividad_ciberseguridad_robotina = 'Revisión Ciberseguridad Robotina';
   actividadLabels.actividad_ssff_robotina = 'Revisión SSFF Robotina';
