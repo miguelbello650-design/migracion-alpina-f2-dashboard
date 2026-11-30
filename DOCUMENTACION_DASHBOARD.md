@@ -655,3 +655,10 @@ Pruebas Python:
 - Se regeneró `public-state.json` desde el API del ambiente local y se actualizó la versión de carga para evitar cache en producción.
 - Se hizo única la URL de carga de `public-state.json` en cada apertura para evitar que el navegador conserve una versión anterior del estado público.
 - Se corrigió la carga pública para no ejecutar los ajustes locales de Robotina después de leer `public-state.json`; el ambiente público conserva ahora el reporte recibido del API publicado.
+## Márgenes de contingencia en migraciones a Python (2026-12-02)
+- Se agregaron **10.8 horas** a las tareas de **Desarrollo** de **Migración Nova - Python**, con total actualizado a **82.0 horas**.
+- Se agregaron **8.4 horas** a las tareas de **Desarrollo** de **Migración La Monita - Python**, con total actualizado a **64.1 horas**, conforme al Excel.
+- Se agregaron **9.7 horas** a las tareas de **Desarrollo** de **Migración Feli - Python**, con total actualizado a **73.9 horas**.
+- Las horas adicionales se distribuyen dentro de Desarrollo y desplazan secuencialmente las fechas posteriores del Gantt.
+## Corrección de etiquetas en Gantt (2026-12-02)
+- Se corrigió la fase **Diseño** en los tres Gantt de migración para conservar la ñ.
