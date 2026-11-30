@@ -2239,7 +2239,7 @@
       "color": "#6366f1",
       "staticData": {
         "status": "proximo",
-        "desc": "Inclusión del flujo para crear materiales HALL<br>Incluir la creación de materiales cuando sea para Ecuador u otro país (Configuración variable)<br>Reemplazo de MDG / Data Hub<br>Lógica para que en el asunto del caso pueda traer números o caracteres especiales<br>Automatización de precios"
+        "desc": "Inclusión del flujo para crear materiales HALLB<br>Incluir la creación de materiales cuando sea para Ecuador u otro país (Configuración variable)<br>Reemplazo de MDG / Data Hub<br>Lógica para que en el asunto del caso pueda traer números o caracteres especiales<br>Automatización de precios y descuentos para todas las geografías<br>Ajustar lógica de ZROH de almacén 1079 en vez de 1000 ya que al extender el material sale como Almacén No Existe para los ZRHO es diferente<br>Incluir la lógica desde la MM01 vaya sumando cada duración de cada transacción, las guarde y cuando termine (Cierre el caso) coloca el total en el ACI del campo Duración Total_Min Creación<br>Ajustes solicitados el 30 de Noviembre"
       }
     },
     {
