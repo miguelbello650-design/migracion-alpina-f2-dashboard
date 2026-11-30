@@ -2549,7 +2549,7 @@ function lockedBotHours(key, filter) {
   return null;
 }
 function botHours(key, filter) {
-  if (key === 'robotina' && typeof applyRobotinaLatestOverrides === 'function') applyRobotinaLatestOverrides();
+  if (key === 'robotina' && IS_SERVER && typeof applyRobotinaLatestOverrides === 'function') applyRobotinaLatestOverrides();
   if (key === 'robotina' && SERVER_REPORTE_HORAS?.bots?.robotina) {
     const h = SERVER_REPORTE_HORAS.bots.robotina;
     if (filter === 'all') return { completed: Number(h.completed || 0), inProgress: Number(h.inProgress || 0) };
@@ -3064,7 +3064,7 @@ if (IS_SERVER) {
   document.querySelector('.topbar-right').appendChild(btn);
   loadServerState().then(() => { applyRobotinaLatestOverrides(); saveState(); if (supportDashboard) syncSupportHours(supportActiveTab); renderAll(); });
 } else {
-  loadServerState().then(() => { applyRobotinaLatestOverrides(); renderAll(); }).catch(() => {
+  loadServerState().then(() => { renderAll(); }).catch(() => {
     loadState();
     renderAll();
   });
