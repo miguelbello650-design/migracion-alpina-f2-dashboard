@@ -649,7 +649,7 @@ Pruebas Python:
 - Se activaron como proyectos en proceso **Migración Nova - Python**, **Migración Feli - Python** y **Migración La Monita - Python**.
 - Se incorporaron sus tarjetas de avance y cronogramas detallados desde los archivos de estimación Excel.
 - Cada actividad conserva sus horas totales visibles y días con dos decimales; la secuencia consume jornadas de máximo 8 horas.
-- Los cronogramas inician el 2 de diciembre de 2026, excluyen fines de semana y festivos, y marcan **Paso a producción** como hito con duración amarilla y bandera.
+- Los cronogramas inician el 7 de diciembre de 2026, excluyen fines de semana y festivos, y marcan **Paso a producción** como hito con duración amarilla y bandera.
 - El responsable de los tres proyectos es **Equipo Orión**.
 - La pestaña **% Avance** separa automáticamente los proyectos en curso de los finalizados; los proyectos al 100% pasan al bloque de finalizados.
 - Se regeneró `public-state.json` desde el API del ambiente local y se actualizó la versión de carga para evitar cache en producción.
@@ -663,3 +663,8 @@ Pruebas Python:
 ## Corrección de etiquetas en Gantt (2026-12-02)
 - Se corrigió la fase **Diseño** en los tres Gantt de migración para conservar la ñ.
 - En los tres Gantt de **Migración a Python** se eliminó la referencia a Outlook de la tarea de lectura de correo; se conserva únicamente Gmail.
+## Ajuste de UAT Robotina y desplazamiento de migraciones (2026-12-02)
+- Se agregó una jornada activa de **Pruebas UAT** para Robotina el 1 de diciembre, manteniendo la jornada realizada del 17 de noviembre como un bloque separado.
+- Los días 2, 3 y 4 de diciembre quedan como días perdidos: columna gris, alerta por falta de casos y cero horas.
+- Las actividades posteriores de Robotina se desplazaron al siguiente día laborable.
+- Los tres Gantt de Migración a Python ahora inician el lunes 7 de diciembre de 2026.
