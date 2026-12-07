@@ -674,3 +674,4 @@ Pruebas Python:
 ## Actualización del HTML de soporte desde el ambiente local (2026-12-07)
 - Se incorporó el HTML cargado desde el ambiente local `3000` en `assets/support/dashboard_alpina_2.html`.
 - Se conservaron las actualizaciones de datos y el mes de diciembre en el reporte de soporte.
+- Se actualizó el parámetro de versión del recurso para evitar que el ambiente público reutilice el HTML anterior en caché.
