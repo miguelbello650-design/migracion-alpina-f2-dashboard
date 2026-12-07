@@ -671,3 +671,6 @@ Pruebas Python:
 ## Festivo Robotina: 8 de diciembre de 2026
 - El 8 de diciembre se excluyó del Gantt de Robotina como día festivo de Colombia.
 - No se muestran actividades ni horas en esa columna; las tareas posteriores continúan en la siguiente fecha laborable.
+## Actualización del HTML de soporte desde el ambiente local (2026-12-07)
+- Se incorporó el HTML cargado desde el ambiente local `3000` en `assets/support/dashboard_alpina_2.html`.
+- Se conservaron las actualizaciones de datos y el mes de diciembre en el reporte de soporte.
