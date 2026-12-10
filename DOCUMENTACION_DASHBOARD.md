@@ -694,3 +694,9 @@ Pruebas Python:
 - Se conserva el flujo de Power Automate: el generador lee `/api/data` del dashboard local y escribe `agente/reporte_horas.html` y `agente/asunto_horas.txt`. No cambian las fórmulas, el asunto, los destinatarios ni la frecuencia.
 - Se verificaron cifras, asunto y legibilidad a 390 px con imágenes bloqueadas en Chromium, sin realizar envíos. La comprobación en clientes reales de Outlook y Gmail queda pendiente.
 - La Skill personal `executive-html-email-designer` documenta el flujo de diseño, aprobación y validación; no es una dependencia de ejecución del proyecto.
+
+## Sincronización de visualizaciones con GitHub Pages (2026-12-10)
+
+- El dashboard público incorpora las mejoras del 3000 en las gráficas de consumo, horas mensuales, desarrollo y soporte, incluida la selección de meses y las transiciones lentas.
+- El resumen espera la carga inicial de los datos antes de dibujar las gráficas. Los valores duplicados de soporte no reinician las animaciones.
+- Se actualiza `public-state.json` con la misma estructura publicada y los datos vigentes de `/api/data`. El estado público y el HTML de soporte se solicitan con una nueva versión. Los totales acumulados y por contrato no cambian.

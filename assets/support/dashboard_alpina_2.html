@@ -76,8 +76,9 @@
 
   .charts-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px; }
   .chart-card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:22px; }
-  .chart-title { font-size:13px; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.6px; margin-bottom:18px; }
-  .chart-wrap { height:230px; position:relative; }
+  .chart-title { font-size:14px; font-weight:700; color:var(--text); border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:14px; }
+  .chart-wrap { height:250px; position:relative; }
+  .chart-wrap--detail { height:290px; }
 
   .table-card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; margin-bottom:24px; }
   .table-header { display:flex; align-items:center; justify-content:space-between; padding:18px 22px; border-bottom:1px solid var(--border); }
@@ -702,6 +703,12 @@ function renderTabs(){
 function switchTab(t){ activeTab=t; renderTabs(); renderContent(); }
 
 function chartColors(){ const css=getComputedStyle(document.documentElement); return {grid:css.getPropertyValue('--chart-grid').trim(),tick:css.getPropertyValue('--chart-tick').trim(),card:css.getPropertyValue('--card').trim()}; }
+function chartTooltip(unit, getValue, title) {
+  return {backgroundColor:'#173651',padding:10,displayColors:false,callbacks:{
+    label:context=>getValue(context)+' '+unit,
+    ...(title ? {title} : {})
+  }};
+}
 
 function renderContent(){
   Object.values(charts).forEach(c=>c.destroy()); charts={};
@@ -773,8 +780,8 @@ function renderMes(){
       <div class="kpi-card" style="--kpi-color:var(--abierto);"><div class="kpi-icon">🔥</div><div class="kpi-label">Abiertos</div><div class="kpi-value">${abiertos}</div><div class="kpi-sub">requieren atención</div></div>
     </div>
     <div class="charts-row">
-      <div class="chart-card"><div class="chart-title">🏷 Distribución por Estado</div><div class="chart-wrap"><canvas id="chDonut"></canvas></div></div>
-      <div class="chart-card"><div class="chart-title">📊 Top soportes por horas</div><div class="chart-wrap"><canvas id="chBar"></canvas></div></div>
+      <div class="chart-card"><div class="chart-title" id="support-status-title">Distribución por Estado</div><div class="chart-wrap chart-wrap--detail"><canvas id="chDonut" role="img" aria-labelledby="support-status-title"></canvas></div></div>
+      <div class="chart-card"><div class="chart-title" id="support-ranking-title">Top soportes por horas</div><div class="chart-wrap chart-wrap--detail"><canvas id="chBar" role="img" aria-labelledby="support-ranking-title"></canvas></div></div>
     </div>
     <div class="table-card">
       <div class="table-header"><h3>📄 Detalle de Casos — ${activeTab}</h3><span>${rows.length} registros</span></div>
@@ -814,10 +821,10 @@ function renderMes(){
   const topRows=[...rows].sort((a,b)=>b.horas-a.horas).slice(0,8);
   charts.bar=new Chart(document.getElementById('chBar'),{type:'bar',
     data:{labels:topRows.map(r=>r.nombre.length>16?r.nombre.slice(0,16)+'…':r.nombre),datasets:[{data:topRows.map(r=>r.horas),backgroundColor:'#4f7cff',borderRadius:6,borderSkipped:false}]},
-    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,grid:{color:cc.grid},ticks:{color:cc.tick,font:{size:10}}},y:{grid:{display:false},ticks:{color:cc.tick,font:{size:9}}}}}});
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,interaction:{mode:'index',axis:'y',intersect:false},plugins:{legend:{display:false},tooltip:chartTooltip('h',c=>c.parsed.x,items=>topRows[items[0].dataIndex].nombre)},scales:{x:{beginAtZero:true,border:{display:false},grid:{color:cc.grid},ticks:{color:cc.tick,font:{size:10},callback:value=>value+' h'}},y:{border:{display:false},grid:{display:false},ticks:{color:cc.tick,font:{size:10}}}}}});
   charts.donut=new Chart(document.getElementById('chDonut'),{type:'doughnut',
     data:{labels:Object.keys(estados),datasets:[{data:Object.values(estados),backgroundColor:['#34d399','#38d9b0','#f87171','#60a5fa','#c084fc','#fbbf24','#94a3b8','#4f7cff'],borderColor:cc.card,borderWidth:3,hoverOffset:6}]},
-    options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{position:'right',labels:{color:cc.tick,font:{size:11},padding:10,usePointStyle:true}}}}});
+    options:{responsive:true,maintainAspectRatio:false,cutout:'66%',plugins:{legend:{position:'bottom',labels:{color:cc.tick,font:{size:11},padding:10,usePointStyle:true,generateLabels:chart=>Chart.overrides.doughnut.plugins.legend.labels.generateLabels(chart).map(item=>({...item,text:item.text+' · '+chart.data.datasets[0].data[item.index]}))}},tooltip:chartTooltip('casos',c=>c.parsed)}}});
 }
 
 function renderResumen(){
@@ -840,8 +847,8 @@ function renderResumen(){
       <div class="kpi-card" style="--kpi-color:#c084fc;"><div class="kpi-icon">🤖</div><div class="kpi-label">Bots Soporte</div><div class="kpi-value">${BOTS_SOPORTE}</div><div class="kpi-sub">en gestión 2NV</div></div>
     </div>
     <div class="charts-row">
-      <div class="chart-card"><div class="chart-title">📈 Casos por mes</div><div class="chart-wrap"><canvas id="chMesCasos"></canvas></div></div>
-      <div class="chart-card"><div class="chart-title">⏱ Horas por mes</div><div class="chart-wrap"><canvas id="chMesHoras"></canvas></div></div>
+      <div class="chart-card"><div class="chart-title" id="support-cases-title">Casos por mes</div><div class="chart-wrap"><canvas id="chMesCasos" role="img" aria-labelledby="support-cases-title"></canvas></div></div>
+      <div class="chart-card"><div class="chart-title" id="support-hours-title">Horas por mes</div><div class="chart-wrap"><canvas id="chMesHoras" role="img" aria-labelledby="support-hours-title"></canvas></div></div>
     </div>
     <div class="table-card">
       <div class="table-header"><h3>📄 Consolidado por mes</h3><span>${perMes.filter(m=>m.horas>0).length} meses · ${totalHoras}h (Dic 2025 – Dic 2026)</span></div>
@@ -857,10 +864,10 @@ function renderResumen(){
   const cc=chartColors();
   charts.mc=new Chart(document.getElementById('chMesCasos'),{type:'bar',
     data:{labels:perMes.map(m=>m.mes),datasets:[{data:perMes.map(m=>m.casos),backgroundColor:'#4f7cff',borderRadius:6,borderSkipped:false}]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:cc.grid},ticks:{color:cc.tick}},x:{grid:{display:false},ticks:{color:cc.tick}}}}});
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:chartTooltip('casos',c=>c.parsed.y)},scales:{y:{beginAtZero:true,border:{display:false},grid:{color:cc.grid},ticks:{color:cc.tick,precision:0}},x:{grid:{display:false},ticks:{color:cc.tick,maxRotation:0}}}}});
   charts.mh=new Chart(document.getElementById('chMesHoras'),{type:'line',
     data:{labels:perMes.map(m=>m.mes),datasets:[{data:perMes.map(m=>m.horas),borderColor:'#38d9b0',backgroundColor:'rgba(56,217,176,0.12)',fill:true,tension:0.35,pointBackgroundColor:'#38d9b0',pointRadius:4}]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:cc.grid},ticks:{color:cc.tick}},x:{grid:{display:false},ticks:{color:cc.tick}}}}});
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:chartTooltip('h',c=>c.parsed.y)},scales:{y:{beginAtZero:true,border:{display:false},grid:{color:cc.grid},ticks:{color:cc.tick,callback:value=>value+' h'}},x:{grid:{display:false},ticks:{color:cc.tick,maxRotation:0}}}}});
 }
 
 function renderBots(){
