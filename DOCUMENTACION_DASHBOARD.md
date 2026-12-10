@@ -679,3 +679,6 @@ Pruebas Python:
 - El generador `agente/reporte_horas.py` ahora identifica el contrato vigente y dirige el consumo al **Contrato 2 (1300 h)** una vez agotado el contrato inicial.
 - El correo generado para Power Automate incluye el resumen completo de consumo: contrato activo, contratos definidos, porcentaje, horas restantes, bloques del dashboard y horas por mes.
 - Se actualizó `agente/reporte_horas.html`, que es el HTML consumido por el flujo, con la lectura actual de **247.6 h consumidas**, **1052.4 h restantes** y **19.0%** del Contrato 2.
+## Sincronización del estado público (2026-12-10)
+- Se regeneró la sección `reporteHoras` de `public-state.json` con el resumen actual del API local, incluyendo el Contrato 2 y diciembre de 2026.
+- Se actualizó el identificador de versión de la URL de `public-state.json` para forzar una descarga nueva en GitHub Pages.

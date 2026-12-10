@@ -3592,16 +3592,21 @@
   ],
   "reporteHoras": {
     "contratadas": 4320,
-    "consumidas": 4532.6,
+    "consumidas": 4567.6,
     "restantes": 0,
     "porcentaje": 100,
-    "desarrollo": 3524.1,
-    "soporte": 1008.5,
+    "contratos": [
+      { "numero": 1, "horas": 4320, "consumidas": 4320, "porcentaje": 100, "estado": "Consumido en su totalidad" },
+      { "numero": 2, "horas": 1300, "consumidas": 247.6, "porcentaje": 19, "estado": "Horas hasta diciembre de 2026" },
+      { "numero": 3, "horas": null, "consumidas": null, "porcentaje": null, "estado": "Pendiente" }
+    ],
+    "desarrollo": 3555.6,
+    "soporte": 1012,
     "bloques": {
-      "Desarrollo": 3391.3,
-      "Soporte": 1008.5,
+      "Desarrollo": 3422.3,
+      "Soporte": 1012,
       "Actualización PDD": 39,
-      "Actividades adicionales": 93.8
+      "Actividades adicionales": 94.3
     },
     "mensuales": [
       {
@@ -3707,6 +3712,14 @@
         "actualizacion": 0,
         "actividades": 2,
         "total": 64.5
+      },
+      {
+        "month": "2026-12",
+        "desarrollo": 31,
+        "soporte": 3.5,
+        "actualizacion": 0,
+        "actividades": 0.5,
+        "total": 35
       }
     ],
     "bots": {
@@ -3786,9 +3799,14 @@
             "total": 64
           },
           "2026-11": {
-            "completed": 0,
-            "inProgress": 16,
+            "completed": 16,
+            "inProgress": 0,
             "total": 16
+          },
+          "2026-12": {
+            "completed": 0,
+            "inProgress": 31,
+            "total": 31
           }
         }
       },
