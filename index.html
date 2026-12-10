@@ -699,7 +699,7 @@
             <div class="bot-icon">R</div>
             <div class="bot-name-wrap">
               <h2 class="clickable" onclick="openGantt('tab-gantt-robotina')">ROBOTINA</h2>
-              <div class="bot-responsable">Responsable: Angel Gabriel Sabino</div>
+              <div class="bot-responsable">Responsable: Javier Gonzalez</div>
             </div>
           </div>
           <span class="total-pct">58%</span>
@@ -1076,7 +1076,7 @@ Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task === 'Pruebas UAT'), { hou
 Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Soporte post')), { fixedIdx:135, fixedEndIdx:139 });
 function applyRobotinaLatestOverrides() {
   // Robotina: split UAT around the no-work day on 16-Sep-26 and shift following activities one day.
-  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task === 'Pruebas UAT'), { hours:262.8, days:34, hoursByIndex:Object.fromEntries([[72,7.275],[73,7.275],[74,7.275],[75,7.275],[128,7.275],[129,7.275],[130,7.275],[131,7.275],[132,7.275],[133,7.275],[134,7.275],[135,7.275],[136,8],[137,8],[138,7.5],[139,8],[140,8],[141,8],[142,8],[143,8],[144,8],[145,8],[146,8],[147,8],[158,8],[159,8],[160,8],[161,8],[162,8],[181,8],[191,8],[201,8],[202,8],[203,8]]), fixedIdx:72, fixedEndIdx:209, skipIndices:Array.from({ length:52 }, (_, i) => i + 76).concat([148,149,150,151,152,153,154,155,156,157,163,164,166,167,168,169,170,171,172,173,174,175,176,177,178,179,182,183,184,185,186,187,188,189,204,205,206,207,208,209]), notesIdx:[120,121,122,123,124,142,143,144,145,146,147,148,149,150,151,152,153,163,164,166,167,168,169,170,174,175,176,177,178,179,182,183,184,185,186,187,188,189,192,193,194,195,196,197,198,199,200,204,205,206,207,208,209], inProgress:true });
+  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task === 'Pruebas UAT'), { hours:269.8, days:34.875, hoursByIndex:Object.fromEntries([[72,7.275],[73,7.275],[74,7.275],[75,7.275],[128,7.275],[129,7.275],[130,7.275],[131,7.275],[132,7.275],[133,7.275],[134,7.275],[135,7.275],[136,8],[137,8],[138,7.5],[139,8],[140,8],[141,8],[142,8],[143,8],[144,8],[145,8],[146,8],[147,8],[158,8],[159,8],[160,8],[161,8],[162,8],[181,8],[191,8],[201,8],[202,8],[203,8],[205,2],[207,2],[208,3]]), fixedIdx:72, fixedEndIdx:209, skipIndices:Array.from({ length:52 }, (_, i) => i + 76).concat([148,149,150,151,152,153,154,155,156,157,163,164,166,167,168,169,170,171,172,173,174,175,176,177,178,179,182,183,184,185,186,187,188,189,204,206,209]), notesIdx:[120,121,122,123,124,142,143,144,145,146,147,148,149,150,151,152,153,163,164,166,167,168,169,170,174,175,176,177,178,179,182,183,184,185,186,187,188,189,192,193,194,195,196,197,198,199,200,204,206,209], inProgress:true });
   Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Aprobaci')), { fixedIdx:210, fixedEndIdx:210, notesIdx:[] });
   Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Entrega')), { fixedIdx:210, fixedEndIdx:210 });
   Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.milestone), { fixedIdx:211, fixedEndIdx:211 });
@@ -1109,7 +1109,7 @@ let GANTT_ROWS_GOOGLE_NOVA = [
 ];
 
 // Cronogramas de migracion a Python: jornadas de lunes a viernes y festivos de Colombia excluidos.
-const MIGRATION_START_IDX = 208; // 10-Dec-26
+const MIGRATION_START_IDX = 210; // 14-Dec-26
 const MIGRATION_HOLIDAY_DATES = new Set(['8-Dec-26', '25-Dec-26']);
 function migrationIsWorkday(idx) {
   const d = GANTT_DATES[idx];
@@ -1597,7 +1597,11 @@ function buildGantt(rows, dates, title, grayDays, notes) {
   if (!dates.length) return '<p style="padding:20px;color:#5b6f8c">No hay datos disponibles</p>';
   assignDates(rows, dates);
   const nMap = notes || {};
-  const noteFor = (row, idx) => nMap[row.task + '|' + idx] || nMap[idx];
+  const noteFor = (row, idx) => {
+    // A day with assigned hours is a worked day, so it must not also show a lost-day alert.
+    if (row.hoursByIndex && Number(row.hoursByIndex[idx] || 0) > 0) return '';
+    return nMap[row.task + '|' + idx] || nMap[idx];
+  };
   const totalDays = dates.length;
   const monthLabels = [];
   let curMonth = '';
@@ -1676,7 +1680,8 @@ function buildGantt(rows, dates, title, grayDays, notes) {
       const skipSet = r.skipIndices ? new Set(r.skipIndices) : new Set();
       if (r.hoursByIndex && typeof r.hoursByIndex === 'object') {
         for (let i = r.startIdx; i <= r.endIdx; i++) {
-          if (!Number(r.hoursByIndex[i] || 0)) skipSet.add(i);
+          if (Number(r.hoursByIndex[i] || 0) > 0) skipSet.delete(i);
+          else skipSet.add(i);
         }
       }
       const needsSplit = skipSet && skipSet.size > 0;
@@ -1894,10 +1899,7 @@ function renderGanttRobotina() {
   robotinaNotes[199] = "No se realizan pruebas UAT porque no se cuentan con casos para procesar";
   robotinaNotes[200] = "No se realizan pruebas UAT porque no se cuentan con casos para procesar";
   robotinaNotes[204] = "No se realizan pruebas UAT porque no se cuentan con casos para procesar";
-  robotinaNotes[205] = "No se realizan pruebas UAT porque no se cuentan con casos para procesar";
   robotinaNotes[206] = "No se realizan pruebas UAT porque no se cuentan con casos para procesar";
-  robotinaNotes[207] = "No se realizan pruebas UAT porque no se cuentan con casos para procesar";
-  robotinaNotes[208] = "No se realizan pruebas UAT porque no se cuentan con casos para procesar";
   robotinaNotes[209] = "No se realizan pruebas UAT porque no se cuentan con casos para procesar";
   robotinaNotes["Pruebas UAT|121"] = "Cat\u00e1strofe Nacional, p\u00e9rdida de conectividad y energ\u00eda en donde vive Javier";
   robotinaNotes["Pruebas UAT|122"] = "Cat\u00e1strofe Nacional, p\u00e9rdida de conectividad y energ\u00eda en donde vive Javier";
@@ -2258,7 +2260,7 @@ let PROYECTOS = [
   { key:'nova', name:'NOVA', icon:'N', responsable:'Johan Sabino', color:'#0033a0', rows: null },
   { key:'novapython', name:'Migración Nova - Python', icon:'N', responsable:'Equipo Orión', color:'#0033a0', rows: null },
   { key:'feli', name:'FELI', icon:'F', responsable:'Cristian Bonilla', color:'#6366f1', rows: null },
-  { key:'robotina', name:'ROBOTINA', icon:'R', responsable:'Angel Gabriel Sabino', color:'#0891b2', rows: null },
+  { key:'robotina', name:'ROBOTINA', icon:'R', responsable:'Javier Gonzalez', color:'#0891b2', rows: null },
   { key:'robotinapython', name:'Migración Robotina - Python', icon:'R', responsable:'Angel Gabriel Sabino', color:'#0891b2', rows: null, staticData:{ status:'proximo', desc:'Migración a Python del bot actual' } },
   { key:'optimus', name:'OPTIMUS', icon:'O', responsable:'Cristian Bonilla', color:'#7c3aed', rows: null, staticData:{ status:'finalizado', progress:100, startDate:new Date(2025,10,20), productionDate:new Date(2026,0,2), endDate:new Date(2026,0,9), hours:286, desc:'Proyecto finalizado' } },
   { key:'lamonita', name:'LA MONITA', icon:'M', responsable:'Johan Sabino', color:'#dc2626', rows: null, staticData:{ status:'finalizado', progress:100, startDate:new Date(2025,10,20), productionDate:new Date(2026,0,16), endDate:new Date(2026,0,26), hours:373, desc:'Proyecto finalizado' } },
@@ -2536,6 +2538,7 @@ let STATIC_MONTHLY = {
   actividad_entendimiento_lamonita_f2: { '2025-11':0, '2025-12':0, '2026-1':0, '2026-2':0, '2026-3':0, '2026-4':0, '2026-5':0, '2026-6':0, '2026-7':0.5 },
   actividad_pdd_lamonita_2_bajas: { '2026-11':1 },
   actividad_levantamiento_lamonita_2_bajas: { '2026-11':1 },
+  actividad_revision_ajuste_da_robotina: { '2026-12':0.5 },
   actividad_validacion_api_robotina: { '2026-8':0.2 },
   actividad_ciberseguridad_robotina: { '2026-8':2.5, '2026-9':1, '2026-10':2 },
   actividad_ssff_robotina: { '2026-8':2 },
@@ -2671,7 +2674,7 @@ function renderReporte() {
   html += '<div class="reporte-block"><h3>Desarrollo</h3>';
   const staticFin = PROYECTOS.filter(p => p.staticData && p.staticData.status === 'finalizado');
   const actualizKeys = ['actualizacion_feli','actualizacion_robotina','actualizacion_optimus','actualizacion_lamonita','actualizacion_horasextra'];
-  const actividadKeys = ['actividad_dudas_feli','actividad_dudas_nova','actividad_api_robotina','actividad_api_success_robotina','actividad_ajustes_nova','actividad_estimacion','actividad_infra','actividad_correos_feli','actividad_f2_lamonita','actividad_entendimiento_lamonita_f2','actividad_pdd_lamonita_2_bajas','actividad_levantamiento_lamonita_2_bajas','actividad_validacion_api_robotina','actividad_ciberseguridad_robotina','actividad_ssff_robotina','actividad_robotina_mesa','actividad_gd_robotina','actividad_revision_proceso_robotina','actividad_revision_usuarios_retail'];
+  const actividadKeys = ['actividad_dudas_feli','actividad_dudas_nova','actividad_api_robotina','actividad_api_success_robotina','actividad_ajustes_nova','actividad_estimacion','actividad_infra','actividad_correos_feli','actividad_f2_lamonita','actividad_entendimiento_lamonita_f2','actividad_pdd_lamonita_2_bajas','actividad_levantamiento_lamonita_2_bajas','actividad_revision_ajuste_da_robotina','actividad_validacion_api_robotina','actividad_ciberseguridad_robotina','actividad_ssff_robotina','actividad_robotina_mesa','actividad_gd_robotina','actividad_revision_proceso_robotina','actividad_revision_usuarios_retail'];
   const maxHrs = [...botKeys, ...staticFin.map(p=>p.key), 'soporte', ...actualizKeys, ...actividadKeys].reduce((mx, k) => {
     if (getBotRows(k)) {
       const rows = getBotRows(k);
@@ -2738,6 +2741,8 @@ function renderReporte() {
   actividadLabels.actividad_entendimiento_lamonita_f2 = 'Sesión de entendimiento La Monita F2';
   actividadLabels.actividad_pdd_lamonita_2_bajas = 'Creación de PDD La Monita 2.0 Bajas';
   actividadLabels.actividad_levantamiento_lamonita_2_bajas = 'Sesión de Levantamiento La Monita 2.0 Bajas';
+  actividadColors.actividad_revision_ajuste_da_robotina = '#0f766e';
+  actividadLabels.actividad_revision_ajuste_da_robotina = 'Revisión ajuste DA Robotina';
   actividadLabels.actividad_validacion_api_robotina = 'Validación API - Robotina';
   actividadLabels.actividad_ciberseguridad_robotina = 'Revisión Ciberseguridad Robotina';
   actividadLabels.actividad_ssff_robotina = 'Revisión SSFF Robotina';
@@ -2866,12 +2871,20 @@ function renderReporte() {
   } else { html += '<p style="text-align:center;color:#94a3b8;padding:30px 0;font-size:13px">Sin datos</p>'; }
   html += '</div></div>';
 
-  const horasTotalesContrato = reporteHoras.consumidas;
-  const horasContratadas = reporteHoras.contratadas;
-  const horasRestantes = reporteHoras.restantes;
+  const contratos = reporteHoras.contratos || [
+    { numero: 1, horas: reporteHoras.contratadas, consumidas: reporteHoras.consumidas, porcentaje: reporteHoras.porcentaje, estado: 'Consumido en su totalidad' },
+    { numero: 2, horas: 1300, consumidas: Math.max(0, reporteHoras.consumidas - reporteHoras.contratadas), porcentaje: Math.max(0, Math.min(100, ((reporteHoras.consumidas - reporteHoras.contratadas) / 1300) * 100)), estado: 'Horas hasta diciembre de 2026' },
+    { numero: 3, horas: null, consumidas: null, porcentaje: null, estado: 'Pendiente' }
+  ];
+  const contratoActual = contratos.find(contrato => contrato.horas !== null && contrato.consumidas < contrato.horas) || contratos.find(contrato => contrato.horas !== null) || contratos[contratos.length - 1];
+  const horasTotalesContrato = contratoActual?.consumidas || 0;
+  const horasContratadas = contratoActual?.horas || 0;
+  const horasRestantes = Math.max(0, horasContratadas - horasTotalesContrato);
+  const porcentajeContratoActual = contratoActual?.porcentaje || 0;
+  const contratoActualLabel = contratoActual?.numero ? 'Contrato ' + contratoActual.numero : 'Contrato actual';
   html += '<div class="reporte-contract-chart" style="margin-top:24px;background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);padding:16px"><h3 style="font-size:14px;font-weight:700;color:#1e3a5f;margin:0 0 12px">Horas Contratadas vs Horas Restantes</h3>';
   if (horasContratadas > 0) {
-    const consumidasPct = reporteHoras.porcentaje;
+    const consumidasPct = porcentajeContratoActual;
     const restantesPct = Math.min(100, (horasRestantes / horasContratadas) * 100);
     const cx = 90, cy = 90, r = 70, sw = 28;
     const consumedDeg = Math.min(359.99, (horasTotalesContrato / horasContratadas) * 360);
@@ -2888,17 +2901,23 @@ function renderReporte() {
     html += '<div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">';
     html += '<div style="position:relative;width:200px;height:200px;flex-shrink:0"><svg viewBox="0 0 180 180" style="width:100%;height:100%">'+reportContractMask+'<g mask="url(#report-contract-reveal-mask)">'+donutPath(-90, consumedDeg, '#0033a0')+donutPath(-90 + consumedDeg, remainingDeg, '#10b981')+'</g></svg><div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;font-size:22px;font-weight:800;color:#1e3a5f">'+consumidasPct.toFixed(1)+'%<small style="display:block;font-size:11px;font-weight:400;color:#64748b">consumido</small></div></div>';
     html += '<div style="flex:1;min-width:260px"><div style="height:18px;background:#e2e8f0;border-radius:9px;overflow:hidden;display:flex;margin-bottom:14px"><div title="Horas totales: '+horasTotalesContrato.toFixed(1)+'h" style="height:100%;width:'+consumidasPct+'%;background:#0033a0"></div><div title="Horas restantes: '+horasRestantes.toFixed(1)+'h" style="height:100%;width:'+restantesPct+'%;background:#10b981"></div></div>';
-    html += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;font-size:12px;color:#475569">';
-    html += '<div style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:50%;background:#1e3a5f"></span><span>Contratadas</span><strong style="margin-left:auto;color:#1e293b">'+horasContratadas.toFixed(1)+'h</strong></div>';
-    html += '<div style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:50%;background:#0033a0"></span><span>Totales</span><strong style="margin-left:auto;color:#1e293b">'+horasTotalesContrato.toFixed(1)+'h</strong></div>';
-    html += '<div style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:50%;background:#10b981"></span><span>Restantes</span><strong style="margin-left:auto;color:#1e293b">'+horasRestantes.toFixed(1)+'h</strong></div>';
+    html += '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;font-size:12px;color:#475569">';
+    html += '<div style="display:flex;align-items:center;gap:8px;white-space:nowrap"><span style="width:10px;height:10px;border-radius:50%;background:#1e3a5f"></span><span>'+contratoActualLabel+'</span><strong style="color:#1e293b">'+horasContratadas.toFixed(1)+'h</strong></div>';
+    html += '<div style="display:flex;align-items:center;gap:8px;white-space:nowrap"><span style="width:10px;height:10px;border-radius:50%;background:#0033a0"></span><span>Consumidas</span><strong style="color:#1e293b">'+horasTotalesContrato.toFixed(1)+'h</strong></div>';
+    html += '<div style="display:flex;align-items:center;gap:8px;white-space:nowrap"><span style="width:10px;height:10px;border-radius:50%;background:#10b981"></span><span>Restantes</span><strong style="color:#1e293b">'+horasRestantes.toFixed(1)+'h</strong></div>';
     html += '</div></div></div>';
-    if (horasTotalesContrato > horasContratadas) {
-      html += '<p style="font-size:12px;color:#ef4444;margin:12px 0 0;font-weight:600">Las horas totales superan las horas contratadas por '+(horasTotalesContrato - horasContratadas).toFixed(1)+'h.</p>';
-    }
   } else {
     html += '<p style="font-size:13px;color:#64748b;margin:0">Pendiente definir el valor de horas contratadas en <strong>REPORTE_HORAS_CONTRATADAS</strong>. Horas totales acumuladas actuales: <strong>'+horasTotalesContrato.toFixed(1)+'h</strong>.</p>';
   }
+  html += '<section class="reporte-contracts" style="margin-top:16px"><h3 style="font-size:16px;font-weight:700;color:#1e3a5f;margin:0 0 12px">Consumo por contrato</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">';
+  contratos.forEach(contrato => {
+    const pending = contrato.horas === null;
+    const porcentajeContrato = pending ? 0 : Math.max(0, Math.min(100, contrato.porcentaje || 0));
+    const horasLabel = pending ? 'Pendiente' : contrato.horas.toFixed(1) + ' h';
+    const consumoLabel = pending ? 'Consumo pendiente de definir' : contrato.consumidas.toFixed(1) + ' h consumidas';
+    html += '<article style="border:1px solid #dbe4ef;border-radius:10px;background:#f8fafc;padding:14px 16px"><div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><div><div style="font-size:12px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:.03em">Contrato ' + contrato.numero + '</div><div style="font-size:20px;color:#1e3a5f;font-weight:800;margin-top:4px">' + horasLabel + '</div></div><strong style="font-size:18px;color:#0033a0">' + (pending ? '—' : porcentajeContrato.toFixed(1) + '%') + '</strong></div><div style="height:8px;background:#e2e8f0;border-radius:4px;overflow:hidden;margin:12px 0 9px"><div style="height:100%;width:' + porcentajeContrato + '%;background:#0033a0;border-radius:4px"></div></div><div style="font-size:12px;color:#475569">' + consumoLabel + '</div><div style="font-size:12px;color:#64748b;margin-top:4px">' + contrato.estado + '</div></article>';
+  });
+  html += '</div></section>';
   html += '</div>';
 
   el.innerHTML = html;
@@ -2953,12 +2972,13 @@ function exportReporte() {
   const monthNames = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
   const stFin = PROYECTOS.filter(p => p.staticData && p.staticData.status === 'finalizado');
   const actK = ['actualizacion_feli','actualizacion_robotina','actualizacion_optimus','actualizacion_lamonita','actualizacion_horasextra'];
-  const actvK = ['actividad_dudas_feli','actividad_dudas_nova','actividad_api_robotina','actividad_api_success_robotina','actividad_ajustes_nova','actividad_estimacion','actividad_infra','actividad_correos_feli','actividad_f2_lamonita','actividad_entendimiento_lamonita_f2','actividad_pdd_lamonita_2_bajas','actividad_levantamiento_lamonita_2_bajas','actividad_validacion_api_robotina','actividad_ciberseguridad_robotina','actividad_ssff_robotina','actividad_robotina_mesa','actividad_gd_robotina','actividad_revision_proceso_robotina','actividad_revision_usuarios_retail'];
+  const actvK = ['actividad_dudas_feli','actividad_dudas_nova','actividad_api_robotina','actividad_api_success_robotina','actividad_ajustes_nova','actividad_estimacion','actividad_infra','actividad_correos_feli','actividad_f2_lamonita','actividad_entendimiento_lamonita_f2','actividad_pdd_lamonita_2_bajas','actividad_levantamiento_lamonita_2_bajas','actividad_revision_ajuste_da_robotina','actividad_validacion_api_robotina','actividad_ciberseguridad_robotina','actividad_ssff_robotina','actividad_robotina_mesa','actividad_gd_robotina','actividad_revision_proceso_robotina','actividad_revision_usuarios_retail'];
   const actualizLabels = { actualizacion_feli:'FELI', actualizacion_robotina:'ROBOTINA', actualizacion_optimus:'OPTIMUS', actualizacion_lamonita:'LA MONITA', actualizacion_horasextra:'HORAS EXTRA' };
   const actividadLabels = { actividad_dudas_feli:'Sesión Dudas Feli', actividad_dudas_nova:'Sesión Dudas Nova', actividad_api_robotina:'Sesión API Robotina', actividad_api_success_robotina:'API Succes SAP Robotina', actividad_ajustes_nova:'Ajustes adicionales Nova', actividad_estimacion:'Estimación Nova y Feli', actividad_infra:'Sesión con Infra. Alpina', actividad_correos_feli:'Solución correos Feli', actividad_f2_lamonita:'Sesión F2 La Monita' };
   actividadLabels.actividad_entendimiento_lamonita_f2 = 'Sesión de entendimiento La Monita F2';
   actividadLabels.actividad_pdd_lamonita_2_bajas = 'Creación de PDD La Monita 2.0 Bajas';
   actividadLabels.actividad_levantamiento_lamonita_2_bajas = 'Sesión de Levantamiento La Monita 2.0 Bajas';
+  actividadLabels.actividad_revision_ajuste_da_robotina = 'Revisión ajuste DA Robotina';
   actividadLabels.actividad_validacion_api_robotina = 'Validación API - Robotina';
   actividadLabels.actividad_ciberseguridad_robotina = 'Revisión Ciberseguridad Robotina';
   actividadLabels.actividad_ssff_robotina = 'Revisión SSFF Robotina';

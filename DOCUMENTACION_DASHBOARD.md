@@ -675,3 +675,7 @@ Pruebas Python:
 - Se incorporó el HTML cargado desde el ambiente local `3000` en `assets/support/dashboard_alpina_2.html`.
 - Se conservaron las actualizaciones de datos y el mes de diciembre en el reporte de soporte.
 - Se actualizó el parámetro de versión del recurso para evitar que el ambiente público reutilice el HTML anterior en caché.
+## Flujo de consumo de horas y reporte para Power Automate (2026-12-10)
+- El generador `agente/reporte_horas.py` ahora identifica el contrato vigente y dirige el consumo al **Contrato 2 (1300 h)** una vez agotado el contrato inicial.
+- El correo generado para Power Automate incluye el resumen completo de consumo: contrato activo, contratos definidos, porcentaje, horas restantes, bloques del dashboard y horas por mes.
+- Se actualizó `agente/reporte_horas.html`, que es el HTML consumido por el flujo, con la lectura actual de **247.6 h consumidas**, **1052.4 h restantes** y **19.0%** del Contrato 2.

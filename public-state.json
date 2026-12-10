@@ -3192,6 +3192,9 @@
     },
     "actividad_levantamiento_lamonita_2_bajas": {
       "2026-11": 1
+    },
+    "actividad_revision_ajuste_da_robotina": {
+      "2026-12": 0.5
     }
   },
   "proyectos": [
@@ -3213,7 +3216,7 @@
       "key": "robotina",
       "name": "ROBOTINA",
       "icon": "R",
-      "responsable": "Angel Gabriel Sabino",
+      "responsable": "Javier Gonzalez",
       "color": "#0891b2"
     },
     {

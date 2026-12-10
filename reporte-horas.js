@@ -5,7 +5,7 @@
   const DEFAULT_HORAS_CONTRATADAS = 4320;
   const BOT_KEYS = ['nova', 'feli', 'robotina', 'googlenova', 'novapython', 'felipython', 'lamonitapython'];
   const ACTUALIZ_KEYS = ['actualizacion_feli', 'actualizacion_robotina', 'actualizacion_optimus', 'actualizacion_lamonita', 'actualizacion_horasextra'];
-  const ACTIVIDAD_KEYS = ['actividad_dudas_feli', 'actividad_dudas_nova', 'actividad_api_robotina', 'actividad_api_success_robotina', 'actividad_ajustes_nova', 'actividad_estimacion', 'actividad_infra', 'actividad_correos_feli', 'actividad_f2_lamonita', 'actividad_entendimiento_lamonita_f2', 'actividad_pdd_lamonita_2_bajas', 'actividad_levantamiento_lamonita_2_bajas', 'actividad_validacion_api_robotina', 'actividad_ciberseguridad_robotina', 'actividad_ssff_robotina', 'actividad_robotina_mesa', 'actividad_gd_robotina', 'actividad_revision_proceso_robotina', 'actividad_revision_usuarios_retail'];
+  const ACTIVIDAD_KEYS = ['actividad_dudas_feli', 'actividad_dudas_nova', 'actividad_api_robotina', 'actividad_api_success_robotina', 'actividad_ajustes_nova', 'actividad_estimacion', 'actividad_infra', 'actividad_correos_feli', 'actividad_f2_lamonita', 'actividad_entendimiento_lamonita_f2', 'actividad_pdd_lamonita_2_bajas', 'actividad_levantamiento_lamonita_2_bajas', 'actividad_revision_ajuste_da_robotina', 'actividad_validacion_api_robotina', 'actividad_ciberseguridad_robotina', 'actividad_ssff_robotina', 'actividad_robotina_mesa', 'actividad_gd_robotina', 'actividad_revision_proceso_robotina', 'actividad_revision_usuarios_retail'];
 
   function toDate(value) {
     if (value instanceof Date) {
@@ -244,6 +244,13 @@
     const consumidas = Number(consumidasRaw.toFixed(1));
     const restantes = Number(Math.max(0, contratadas - consumidasRaw).toFixed(1));
     const porcentaje = contratadas > 0 ? Number(Math.min(100, (consumidasRaw / contratadas) * 100).toFixed(1)) : 0;
+    const segundoContratoHoras = 1300;
+    const segundoContratoConsumidas = Number(Math.min(segundoContratoHoras, Math.max(0, consumidasRaw - contratadas)).toFixed(1));
+    const contratos = [
+      { numero: 1, horas: contratadas, consumidas: Number(Math.min(contratadas, consumidasRaw).toFixed(1)), porcentaje: Number(Math.min(100, (consumidasRaw / contratadas) * 100).toFixed(1)), estado: 'Consumido en su totalidad' },
+      { numero: 2, horas: segundoContratoHoras, consumidas: segundoContratoConsumidas, porcentaje: Number(((segundoContratoConsumidas / segundoContratoHoras) * 100).toFixed(1)), estado: 'Horas hasta diciembre de 2026' },
+      { numero: 3, horas: null, consumidas: null, porcentaje: null, estado: 'Pendiente' }
+    ];
     const bloques = { Desarrollo: Number(monthlyBlocks.reduce((t, m) => t + m.desarrollo, 0).toFixed(1)), Soporte: Number(soporteRaw.toFixed(1)), 'Actualización PDD': Number(monthlyBlocks.reduce((t, m) => t + m.actualizacion, 0).toFixed(1)), 'Actividades adicionales': Number(monthlyBlocks.reduce((t, m) => t + m.actividades, 0).toFixed(1)) };
     const bots = {};
     BOT_KEYS.forEach(key => {
@@ -255,7 +262,7 @@
       bots.robotina.inProgress = Number(robotinaInProgress.toFixed(2));
       bots.robotina.total = Number((robotinaExecuted + robotinaInProgress).toFixed(2));
       bots.robotina.monthly = robotinaMonthly;
-    }    return { contratadas, consumidas, restantes, porcentaje, desarrollo: Number(desarrolloRaw.toFixed(1)), soporte: Number(soporteRaw.toFixed(1)), bloques, mensuales: monthlyBlocks, bots };
+    }    return { contratadas, consumidas, restantes, porcentaje, contratos, desarrollo: Number(desarrolloRaw.toFixed(1)), soporte: Number(soporteRaw.toFixed(1)), bloques, mensuales: monthlyBlocks, bots };
   }
 
   return { calculateReporteHoras };

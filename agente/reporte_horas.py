@@ -5,6 +5,7 @@ import os
 import json
 import traceback
 import getpass
+import html as html_lib
 from datetime import datetime
 
 BASE = r"C:\Users\2NV\Desktop\Prueba de IPM\agente"
@@ -72,18 +73,25 @@ try:
 
     rh = data.get("reporteHoras", {})
 
-    contratadas = float(rh.get("contratadas", 0))
-    total = float(rh.get("consumidas", 0))
-    restantes = float(rh.get("restantes", 0))
-    pct = float(rh.get("porcentaje", 0))
+    total_global = float(rh.get("consumidas", 0))
+    contratos = rh.get("contratos", [])
+    contrato_actual = next((c for c in contratos if c.get("numero") == 2), None) if contratos and contratos[0].get("consumidas", 0) >= contratos[0].get("horas", 0) else (contratos[0] if contratos else None)
+    if not contrato_actual or contrato_actual.get("horas") in (None, 0):
+        raise Exception("La API no devolvio un contrato vigente con horas validas")
+    contratadas = float(contrato_actual["horas"])
+    total = float(contrato_actual.get("consumidas", 0))
+    restantes = max(0, contratadas - total)
+    pct = (total / contratadas) * 100
     bloques = rh.get("bloques", {})
     desarrollo = float(bloques.get("Desarrollo", rh.get("desarrollo", 0)))
     soporte = float(bloques.get("Soporte", rh.get("soporte", 0)))
+    actualizacion = float(bloques.get("Actualización PDD", 0))
+    actividades = float(bloques.get("Actividades adicionales", 0))
 
     if contratadas <= 0:
         raise Exception("La API no devolvio reporteHoras.contratadas valido")
     bloques_total = sum(float(bloques.get(k, 0)) for k in ("Desarrollo", "Soporte", "Actualización PDD", "Actividades adicionales"))
-    if abs(bloques_total - total) > 0.05:
+    if abs(bloques_total - total_global) > 0.05:
         raise Exception("El desglose de bloques no coincide con reporteHoras.consumidas")
 
     log_msg("Datos tomados directamente de reporteHoras")
@@ -93,6 +101,20 @@ try:
     log_msg("HORAS_DESARROLLO=%.1f" % desarrollo)
     log_msg("HORAS_SOPORTE=%.1f" % soporte)
     log_msg("PORCENTAJE=%.1f%%" % pct)
+
+    monthly_rows = rh.get("mensuales", [])
+    monthly_html = ''.join(
+        '<tr><td style="padding:7px 8px;border-top:1px solid #e2e8f0">%s</td><td style="padding:7px 8px;border-top:1px solid #e2e8f0;text-align:right">%.1f h</td><td style="padding:7px 8px;border-top:1px solid #e2e8f0;text-align:right">%.1f h</td></tr>' % (
+            html_lib.escape(row.get("month", "")), float(row.get("total", 0)), sum(float(item.get("total", 0)) for item in monthly_rows[:index + 1])
+        ) for index, row in enumerate(monthly_rows) if float(row.get("total", 0)) > 0
+    )
+    contract_cards_html = ''.join(
+        '<div style="flex:1;min-width:180px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;text-align:left"><div style="font-size:11px;color:#64748b;font-weight:700">CONTRATO %s</div><div style="font-size:17px;color:#1e3a5f;font-weight:800;margin-top:3px">%s</div><div style="font-size:12px;color:#475569;margin-top:5px">%s</div></div>' % (
+            c.get("numero"),
+            "Pendiente" if c.get("horas") is None else "%.1f h · %.1f%%" % (float(c.get("horas", 0)), float(c.get("porcentaje", 0))),
+            html_lib.escape(c.get("estado", ""))
+        ) for c in contratos
+    )
 
     now = datetime.now().strftime("%d/%m/%Y")
 
@@ -163,7 +185,24 @@ Desarrollo <strong style="color:#1e293b">%.1f h</strong>
 Soporte <strong style="color:#1e293b">%.1f h</strong>
 </div>
 
+<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px">
+Actualización PDD <strong style="color:#1e293b">%.1f h</strong>
 </div>
+
+<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px">
+Actividades adicionales <strong style="color:#1e293b">%.1f h</strong>
+</div>
+
+</div>
+
+<h3 style="font-size:14px;color:#1e3a5f;text-align:left;margin:20px 0 8px">Consumo por contrato</h3>
+<div style="display:flex;gap:10px;flex-wrap:wrap">%s</div>
+
+<h3 style="font-size:14px;color:#1e3a5f;text-align:left;margin:20px 0 8px">Horas por mes</h3>
+<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%%;border-collapse:collapse;text-align:left;font-size:12px;color:#475569">
+<tr><th style="padding:7px 8px;text-align:left;border-bottom:1px solid #cbd5e1">Periodo</th><th style="padding:7px 8px;text-align:right;border-bottom:1px solid #cbd5e1">Horas</th><th style="padding:7px 8px;text-align:right;border-bottom:1px solid #cbd5e1">Acumulado</th></tr>
+%s
+</table>
 
 %s
 
@@ -193,6 +232,10 @@ Quedo atento a los comentarios,<br>
         restantes,
         desarrollo,
         soporte,
+        actualizacion,
+        actividades,
+        contract_cards_html,
+        monthly_html,
         mensaje
     )
 
