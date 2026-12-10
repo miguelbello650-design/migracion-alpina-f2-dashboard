@@ -682,3 +682,7 @@ Pruebas Python:
 ## Sincronización del estado público (2026-12-10)
 - Se regeneró la sección `reporteHoras` de `public-state.json` con el resumen actual del API local, incluyendo el Contrato 2 y diciembre de 2026.
 - Se actualizó el identificador de versión de la URL de `public-state.json` para forzar una descarga nueva en GitHub Pages.
+## Ajuste de presentación del correo de consumo (2026-12-10)
+- Se distribuyeron uniformemente las leyendas del contrato con sus valores.
+- Se retiró únicamente la sección **Horas por mes** del HTML enviado por Power Automate.
+- Se conservaron el resumen por bloques, el consumo del Contrato 2 y la información de contratos.

@@ -156,7 +156,7 @@ try:
 </div>
 </div>
 
-<div style="display:flex;justify-content:center;gap:24px;font-size:13px;color:#475569;margin:12px 0;flex-wrap:wrap">
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:13px;color:#475569;margin:12px 0;text-align:center">
 
 <div>
 <span style="display:inline-block;width:10px;height:10px;border-radius:50%%;background:#1e3a5f;margin-right:6px;vertical-align:middle"></span>
@@ -176,33 +176,14 @@ Restantes <strong style="color:#1e293b">%.1f h</strong>
 </div>
 
 <div style="display:flex;justify-content:center;gap:12px;font-size:13px;color:#475569;margin:16px 0 0;flex-wrap:wrap">
-
-<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px">
-Desarrollo <strong style="color:#1e293b">%.1f h</strong>
-</div>
-
-<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px">
-Soporte <strong style="color:#1e293b">%.1f h</strong>
-</div>
-
-<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px">
-Actualización PDD <strong style="color:#1e293b">%.1f h</strong>
-</div>
-
-<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px">
-Actividades adicionales <strong style="color:#1e293b">%.1f h</strong>
-</div>
-
+<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px">Desarrollo <strong style="color:#1e293b">%.1f h</strong></div>
+<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px">Soporte <strong style="color:#1e293b">%.1f h</strong></div>
+<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px">Actualización PDD <strong style="color:#1e293b">%.1f h</strong></div>
+<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px">Actividades adicionales <strong style="color:#1e293b">%.1f h</strong></div>
 </div>
 
 <h3 style="font-size:14px;color:#1e3a5f;text-align:left;margin:20px 0 8px">Consumo por contrato</h3>
 <div style="display:flex;gap:10px;flex-wrap:wrap">%s</div>
-
-<h3 style="font-size:14px;color:#1e3a5f;text-align:left;margin:20px 0 8px">Horas por mes</h3>
-<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%%;border-collapse:collapse;text-align:left;font-size:12px;color:#475569">
-<tr><th style="padding:7px 8px;text-align:left;border-bottom:1px solid #cbd5e1">Periodo</th><th style="padding:7px 8px;text-align:right;border-bottom:1px solid #cbd5e1">Horas</th><th style="padding:7px 8px;text-align:right;border-bottom:1px solid #cbd5e1">Acumulado</th></tr>
-%s
-</table>
 
 %s
 
@@ -235,7 +216,6 @@ Quedo atento a los comentarios,<br>
         actualizacion,
         actividades,
         contract_cards_html,
-        monthly_html,
         mensaje
     )
 
@@ -255,6 +235,7 @@ Quedo atento a los comentarios,<br>
     valores_esperados = [
         "%.1f h" % total,
         "%.1f h" % restantes,
+        "Consumo por contrato",
         "%.1f h" % desarrollo,
         "%.1f h" % soporte,
     ]
