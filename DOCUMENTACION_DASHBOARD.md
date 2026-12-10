@@ -686,3 +686,11 @@ Pruebas Python:
 - Se distribuyeron uniformemente las leyendas del contrato con sus valores.
 - Se retiró únicamente la sección **Horas por mes** del HTML enviado por Power Automate.
 - Se conservaron el resumen por bloques, el consumo del Contrato 2 y la información de contratos.
+
+## Diseño Executive Corporate para el correo de consumo (2026-12-10)
+
+- `agente/reporte_horas.py` presenta el porcentaje del contrato vigente, los indicadores de horas contratadas, consumidas y restantes, el desglose por bloque y los contratos definidos. Conserva los logos de 2NV y Alpina, el corte, los avisos de consumo y la firma.
+- El correo usa tablas de presentación y estilos inline. Las barras indican consumo en azul y disponibilidad en verde; las cifras también se muestran como texto. No se incorpora JavaScript ni se vuelve a incluir la tabla **Horas por mes**.
+- Se conserva el flujo de Power Automate: el generador lee `/api/data` del dashboard local y escribe `agente/reporte_horas.html` y `agente/asunto_horas.txt`. No cambian las fórmulas, el asunto, los destinatarios ni la frecuencia.
+- Se verificaron cifras, asunto y legibilidad a 390 px con imágenes bloqueadas en Chromium, sin realizar envíos. La comprobación en clientes reales de Outlook y Gmail queda pendiente.
+- La Skill personal `executive-html-email-designer` documenta el flujo de diseño, aprobación y validación; no es una dependencia de ejecución del proyecto.

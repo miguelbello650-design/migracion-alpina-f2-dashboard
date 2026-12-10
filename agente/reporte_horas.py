@@ -30,6 +30,57 @@ def write_atomic(path, content):
         f.write(content)
     os.replace(tmp_path, path)
 
+def progress_bar(percent, height):
+    width = min(100, max(0, percent))
+    cells = ""
+    for share, color in ((width, "#1246a5"), (100 - width, "#13ad80")):
+        if share:
+            cells += (
+                f'<td width="{share:.1f}%" height="{height}" bgcolor="{color}" '
+                f'style="width:{share:.1f}%;height:{height}px;background-color:{color};'
+                'font-size:1px;line-height:1px">&nbsp;</td>'
+            )
+    return f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>{cells}</tr></table>'
+
+
+def metric_cell(label, hours, color):
+    return (
+        '<td width="33%" valign="top" bgcolor="#f4f7fa" '
+        f'style="padding:11px 8px;border-top:3px solid {color};border-right:2px solid #ffffff;">'
+        f'<div style="font-size:12px;color:#435973">{label}</div>'
+        f'<strong style="font-size:17px;color:#192e49">{hours:.1f} h</strong></td>'
+    )
+
+
+def block_cell(label, hours):
+    return (
+        '<td width="50%" valign="top" bgcolor="#f4f7fa" '
+        'style="padding:8px;border:2px solid #ffffff;">'
+        f'<div style="font-size:12px;color:#435973">{label}</div>'
+        f'<strong style="font-size:15px;color:#192e49">{hours:.1f} h</strong></td>'
+    )
+
+
+def contract_card(contract):
+    number = contract.get("numero")
+    percent = float(contract.get("porcentaje", 0))
+    state = "Consumido en su totalidad" if number == 1 else html_lib.escape(contract.get("estado", ""))
+    accent = "#0d8765" if percent >= 100 else "#1246a5"
+    return (
+        '<!--[if mso]><td width="286" valign="top"><![endif]-->'
+        '<div style="display:inline-block;width:100%;max-width:286px;vertical-align:top;text-align:left;">'
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+        '<td style="padding:4px;">'
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">'
+        f'<tr><td bgcolor="#f4f7fa" style="padding:13px;border-left:3px solid {accent};">'
+        f'<div style="font-size:12px;color:#435973;font-weight:700">CONTRATO {number}</div>'
+        f'<div style="font-size:17px;color:#192e49;font-weight:700;margin:4px 0 8px">{float(contract["horas"]):.1f} h · {percent:.1f}%</div>'
+        f'{progress_bar(percent if contract["horas"] else 0, 8)}'
+        f'<div style="font-size:13px;color:#192e49;margin:8px 0 3px">{float(contract.get("consumidas", 0)):.1f} h consumidas</div>'
+        f'<div style="font-size:12px;color:#435973">{state}</div>'
+        '</td></tr></table></td></tr></table></div><!--[if mso]></td><![endif]-->'
+    )
+
 log_msg("=== INICIO ===")
 log_msg("Usuario ejecutando: %s" % getpass.getuser())
 log_msg("Python ejecutable: %s" % sys.executable)
@@ -108,12 +159,13 @@ try:
             html_lib.escape(row.get("month", "")), float(row.get("total", 0)), sum(float(item.get("total", 0)) for item in monthly_rows[:index + 1])
         ) for index, row in enumerate(monthly_rows) if float(row.get("total", 0)) > 0
     )
-    contract_cards_html = ''.join(
-        '<div style="flex:1;min-width:180px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;text-align:left"><div style="font-size:11px;color:#64748b;font-weight:700">CONTRATO %s</div><div style="font-size:17px;color:#1e3a5f;font-weight:800;margin-top:3px">%s</div><div style="font-size:12px;color:#475569;margin-top:5px">%s</div></div>' % (
-            c.get("numero"),
-            "Pendiente" if c.get("horas") is None else "%.1f h · %.1f%%" % (float(c.get("horas", 0)), float(c.get("porcentaje", 0))),
-            html_lib.escape(c.get("estado", ""))
-        ) for c in contratos
+    cards = [contract_card(c) for c in contratos if c.get("horas") is not None]
+    contract_cards_html = "".join(
+        '<div style="text-align:center;font-size:0">'
+        '<!--[if mso]><table role="presentation" width="572" align="center" cellpadding="0" cellspacing="0" border="0"><tr><![endif]-->'
+        + "".join(cards[i:i + 2])
+        + '<!--[if mso]></tr></table><![endif]--></div>'
+        for i in range(0, len(cards), 2)
     )
 
     now = datetime.now().strftime("%d/%m/%Y")
@@ -131,93 +183,60 @@ try:
         color_titulo = "#1e3a5f"
         mensaje = ""
 
-    html = """<!DOCTYPE html>
-<html>
-<body style="margin:0;padding:0;background:#f4f7fc;font-family:Arial,sans-serif">
-
-<div style="max-width:600px;margin:30px auto;background:#fff;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.08);padding:32px 24px;text-align:center">
-
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto 16px">
+    html = f"""<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<body style="margin:0;padding:0;background-color:#eaf0f6;font-family:Arial,sans-serif;color:#192e49">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eaf0f6">
+<tr><td align="center" style="padding:16px 8px">
+<!--[if mso]><table role="presentation" width="640" align="center" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:100%;max-width:640px">
+<tr><td style="padding:20px 20px 16px;border-top:5px solid #1246a5;border-bottom:1px solid #dce4ed">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
 <tr>
-<td style="padding-right:14px"><img src="%s" alt="2NV" width="48" style="display:block;height:auto;border:0"></td>
-<td style="border-left:1px solid #d1d9e6;height:32px;width:1px"></td>
-<td style="padding-left:14px"><img src="%s" alt="Alpina" width="78" style="display:block;height:auto;border:0"></td>
+<td style="padding-right:14px"><img src="{LOGO_2NV_URL}" alt="2NV" width="48" style="display:block;height:auto;border:0"></td>
+<td style="border-left:1px solid #c4d2e1;height:32px;width:1px">&nbsp;</td>
+<td style="padding-left:14px"><img src="{LOGO_ALPINA_URL}" alt="Alpina" width="78" style="display:block;height:auto;border:0"></td>
 </tr>
 </table>
-
-<h2 style="font-size:20px;color:%s;font-weight:700;margin:0 0 4px">%s</h2>
-
-<p style="font-size:13px;color:#94a3b8;margin:0 0 20px">%s</p>
-
-<div style="max-width:100%%;margin:20px auto">
-<div style="height:20px;background:#e2e8f0;border-radius:10px;overflow:hidden;display:flex">
-<div style="height:100%%;width:%.1f%%;background:#0033a0"></div>
-<div style="height:100%%;width:%.1f%%;background:#10b981"></div>
-</div>
-</div>
-
-<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:13px;color:#475569;margin:12px 0;text-align:center">
-
-<div>
-<span style="display:inline-block;width:10px;height:10px;border-radius:50%%;background:#1e3a5f;margin-right:6px;vertical-align:middle"></span>
-Contratadas <strong style="color:#1e293b">%.1f h</strong>
-</div>
-
-<div>
-<span style="display:inline-block;width:10px;height:10px;border-radius:50%%;background:#0033a0;margin-right:6px;vertical-align:middle"></span>
-Consumidas <strong style="color:#1e293b">%.1f h</strong>
-</div>
-
-<div>
-<span style="display:inline-block;width:10px;height:10px;border-radius:50%%;background:#10b981;margin-right:6px;vertical-align:middle"></span>
-Restantes <strong style="color:#1e293b">%.1f h</strong>
-</div>
-
-</div>
-
-<div style="display:flex;justify-content:center;gap:12px;font-size:13px;color:#475569;margin:16px 0 0;flex-wrap:wrap">
-<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px">Desarrollo <strong style="color:#1e293b">%.1f h</strong></div>
-<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px">Soporte <strong style="color:#1e293b">%.1f h</strong></div>
-<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px">Actualización PDD <strong style="color:#1e293b">%.1f h</strong></div>
-<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px">Actividades adicionales <strong style="color:#1e293b">%.1f h</strong></div>
-</div>
-
-<h3 style="font-size:14px;color:#1e3a5f;text-align:left;margin:20px 0 8px">Consumo por contrato</h3>
-<div style="display:flex;gap:10px;flex-wrap:wrap">%s</div>
-
-%s
-
-<hr style="border:none;border-top:1px solid #e2e8f0;margin:20px 0 14px">
-
-<p style="font-size:12px;color:#94a3b8;margin:0">
-Seguimiento: El detalle de horas se actualiza semanalmente en el Dashboard.
-</p>
-
-<p style="font-size:12px;color:#94a3b8;margin:8px 0 0">
-Quedo atento a los comentarios,<br>
-<b>PMAUTOMATION</b>
-</p>
-
-</div>
+<h1 style="font-size:24px;line-height:1.25;color:{color_titulo};margin:12px 0 4px">{titulo}</h1>
+<p style="font-size:12px;color:#435973;margin:0">Corte · {now}</p>
+</td></tr>
+<tr><td style="padding:16px 20px 20px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr><td bgcolor="#eff5fb" style="padding:14px;border-left:4px solid #1246a5">
+<div style="font-size:12px;color:#435973">CONTRATO {contrato_actual.get("numero")}</div>
+<div style="font-size:36px;line-height:1.15;color:#133a72;font-weight:700">{pct:.1f}%</div>
+<div style="font-size:12px;color:#435973;padding-bottom:10px">consumido</div>
+{progress_bar(pct, 9)}
+</td></tr>
+</table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr><td colspan="3" height="10" style="font-size:1px;line-height:1px">&nbsp;</td></tr>
+<tr>
+{metric_cell("Contratadas", contratadas, "#315774")}
+{metric_cell("Consumidas", total, "#1246a5")}
+{metric_cell("Restantes", restantes, "#13ad80")}
+</tr>
+</table>
+<h2 style="font-size:16px;color:#192e49;margin:18px 0 6px">Desglose de horas</h2>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>{block_cell("Desarrollo", desarrollo)}{block_cell("Soporte", soporte)}</tr>
+<tr>{block_cell("Actualización PDD", actualizacion)}{block_cell("Actividades adicionales", actividades)}</tr>
+</table>
+<h2 style="font-size:16px;color:#192e49;margin:18px 0 5px">Consumo por contrato</h2>
+{contract_cards_html}
+{mensaje}
+</td></tr>
+<tr><td bgcolor="#edf3f8" style="border-top:2px solid #d1e0ed;padding:16px 20px;font-size:12px;line-height:1.5;color:#435973">
+<p style="margin:0">Seguimiento: El detalle de horas se actualiza semanalmente en el Dashboard.</p>
+<p style="margin:8px 0 0">Quedo atento a los comentarios,<br><b>PMAUTOMATION</b></p>
+</td></tr>
+</table>
+<!--[if mso]></td></tr></table><![endif]-->
+</td></tr></table>
 </body>
-</html>""" % (
-        LOGO_2NV_URL,
-        LOGO_ALPINA_URL,
-        color_titulo,
-        titulo,
-        now,
-        pct,
-        max(0, 100 - pct),
-        contratadas,
-        total,
-        restantes,
-        desarrollo,
-        soporte,
-        actualizacion,
-        actividades,
-        contract_cards_html,
-        mensaje
-    )
+</html>"""
 
     asunto = "[IMPORTANTE] %s | %.1f%% consumido" % (titulo, pct)
 
