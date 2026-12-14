@@ -2152,7 +2152,7 @@ function loadState() {
 }
 async function loadServerState() {
   try {
-    const publicStateUrl = './public-state.json?version=20261214-gantt-' + Date.now();
+    const publicStateUrl = './public-state.json?version=20261214-reporte-' + Date.now();
     const r = await fetch(IS_SERVER ? '/api/data' : publicStateUrl, { cache: 'no-store' });
     const data = await r.json();
     SERVER_REPORTE_HORAS = data.reporteHoras || null;

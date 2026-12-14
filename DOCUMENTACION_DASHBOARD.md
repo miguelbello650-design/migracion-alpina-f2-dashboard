@@ -707,3 +707,4 @@ Pruebas Python:
 - El cierre de Robotina se desplazó un día hábil: aprobación y entrega quedan el 15 de diciembre, salida a producción el 16 y estabilización del 17 al 23 de diciembre.
 - Los Gantt de Migración Nova, Feli y La Monita a Python inician el miércoles 16 de diciembre de 2026. Se conserva la secuencia de tareas, horas de Excel y exclusión de fines de semana y festivos.
 - El estado público `public-state.json` se sincroniza desde `/api/data` para Robotina y los tres Gantt de migración; se renueva el identificador de caché del dashboard.
+- El resumen público `reporteHoras` también se actualiza desde `/api/data`: las 8 h de UAT dejan diciembre en **43.0 h**, el acumulado en **4575.6 h** y el Contrato 2 en **255.6 h consumidas**.
