@@ -1159,11 +1159,11 @@ Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task === 'Pruebas UAT'), { hou
 Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Soporte post')), { fixedIdx:135, fixedEndIdx:139 });
 function applyRobotinaLatestOverrides() {
   // Robotina: split UAT around the no-work day on 16-Sep-26 and shift following activities one day.
-  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task === 'Pruebas UAT'), { hours:269.8, days:34.875, hoursByIndex:Object.fromEntries([[72,7.275],[73,7.275],[74,7.275],[75,7.275],[128,7.275],[129,7.275],[130,7.275],[131,7.275],[132,7.275],[133,7.275],[134,7.275],[135,7.275],[136,8],[137,8],[138,7.5],[139,8],[140,8],[141,8],[142,8],[143,8],[144,8],[145,8],[146,8],[147,8],[158,8],[159,8],[160,8],[161,8],[162,8],[181,8],[191,8],[201,8],[202,8],[203,8],[205,2],[207,2],[208,3]]), fixedIdx:72, fixedEndIdx:209, skipIndices:Array.from({ length:52 }, (_, i) => i + 76).concat([148,149,150,151,152,153,154,155,156,157,163,164,166,167,168,169,170,171,172,173,174,175,176,177,178,179,182,183,184,185,186,187,188,189,204,206,209]), notesIdx:[120,121,122,123,124,142,143,144,145,146,147,148,149,150,151,152,153,163,164,166,167,168,169,170,174,175,176,177,178,179,182,183,184,185,186,187,188,189,192,193,194,195,196,197,198,199,200,204,206,209], inProgress:true });
-  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Aprobaci')), { fixedIdx:210, fixedEndIdx:210, notesIdx:[] });
-  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Entrega')), { fixedIdx:210, fixedEndIdx:210 });
-  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.milestone), { fixedIdx:211, fixedEndIdx:211 });
-  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Soporte post')), { fixedIdx:212, fixedEndIdx:216 });
+  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task === 'Pruebas UAT'), { hours:277.8, days:35.875, hoursByIndex:Object.fromEntries([[72,7.275],[73,7.275],[74,7.275],[75,7.275],[128,7.275],[129,7.275],[130,7.275],[131,7.275],[132,7.275],[133,7.275],[134,7.275],[135,7.275],[136,8],[137,8],[138,7.5],[139,8],[140,8],[141,8],[142,8],[143,8],[144,8],[145,8],[146,8],[147,8],[158,8],[159,8],[160,8],[161,8],[162,8],[181,8],[191,8],[201,8],[202,8],[203,8],[205,2],[207,2],[208,3],[210,8]]), fixedIdx:72, fixedEndIdx:210, skipIndices:Array.from({ length:52 }, (_, i) => i + 76).concat([148,149,150,151,152,153,154,155,156,157,163,164,166,167,168,169,170,171,172,173,174,175,176,177,178,179,182,183,184,185,186,187,188,189,204,206,209]), notesIdx:[120,121,122,123,124,142,143,144,145,146,147,148,149,150,151,152,153,163,164,166,167,168,169,170,174,175,176,177,178,179,182,183,184,185,186,187,188,189,192,193,194,195,196,197,198,199,200,204,206,209], inProgress:true });
+  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Aprobaci')), { fixedIdx:211, fixedEndIdx:211, notesIdx:[] });
+  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Entrega')), { fixedIdx:211, fixedEndIdx:211 });
+  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.milestone), { fixedIdx:212, fixedEndIdx:212 });
+  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Soporte post')), { fixedIdx:213, fixedEndIdx:217 });
   refreshReporteHorasFromCurrentState();
 }
 // The report must use the same post-override Gantt state as the cards and charts.
@@ -1192,7 +1192,7 @@ let GANTT_ROWS_GOOGLE_NOVA = [
 ];
 
 // Cronogramas de migracion a Python: jornadas de lunes a viernes y festivos de Colombia excluidos.
-const MIGRATION_START_IDX = 210; // 14-Dec-26
+const MIGRATION_START_IDX = 212; // 16-Dec-26
 const MIGRATION_HOLIDAY_DATES = new Set(['8-Dec-26', '25-Dec-26']);
 function migrationIsWorkday(idx) {
   const d = GANTT_DATES[idx];
@@ -2152,7 +2152,7 @@ function loadState() {
 }
 async function loadServerState() {
   try {
-    const publicStateUrl = './public-state.json?version=20261210-dashboard-' + Date.now();
+    const publicStateUrl = './public-state.json?version=20261214-gantt-' + Date.now();
     const r = await fetch(IS_SERVER ? '/api/data' : publicStateUrl, { cache: 'no-store' });
     const data = await r.json();
     SERVER_REPORTE_HORAS = data.reporteHoras || null;
@@ -3460,7 +3460,7 @@ function loadSupportHtml(input) {
   };
   reader.readAsText(file);
 }
-const SUPPORT_HTML_URL = 'assets/support/dashboard_alpina_2.html?version=20261210-dashboard';
+const SUPPORT_HTML_URL = 'assets/support/dashboard_alpina_2.html?version=20261214-gantt';
 function resetSupportHtml() {
   if (!IS_SERVER) return;
   localStorage.removeItem(SUPPORT_HTML_STORAGE_KEY);

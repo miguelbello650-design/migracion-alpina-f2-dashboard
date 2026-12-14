@@ -700,3 +700,10 @@ Pruebas Python:
 - El dashboard público incorpora las mejoras del 3000 en las gráficas de consumo, horas mensuales, desarrollo y soporte, incluida la selección de meses y las transiciones lentas.
 - El resumen espera la carga inicial de los datos antes de dibujar las gráficas. Los valores duplicados de soporte no reinician las animaciones.
 - Se actualiza `public-state.json` con la misma estructura publicada y los datos vigentes de `/api/data`. El estado público y el HTML de soporte se solicitan con una nueva versión. Los totales acumulados y por contrato no cambian.
+
+## Ajuste de UAT Robotina e inicio de migraciones Python (2026-12-14)
+
+- Se agregó una jornada de **8 horas de Pruebas UAT** a Robotina el lunes 14 de diciembre de 2026; el total de UAT queda en **277.8 horas**.
+- El cierre de Robotina se desplazó un día hábil: aprobación y entrega quedan el 15 de diciembre, salida a producción el 16 y estabilización del 17 al 23 de diciembre.
+- Los Gantt de Migración Nova, Feli y La Monita a Python inician el miércoles 16 de diciembre de 2026. Se conserva la secuencia de tareas, horas de Excel y exclusión de fines de semana y festivos.
+- El estado público `public-state.json` se sincroniza desde `/api/data` para Robotina y los tres Gantt de migración; se renueva el identificador de caché del dashboard.
