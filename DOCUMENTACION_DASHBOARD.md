@@ -708,3 +708,9 @@ Pruebas Python:
 - Los Gantt de Migración Nova, Feli y La Monita a Python inician el miércoles 16 de diciembre de 2026. Se conserva la secuencia de tareas, horas de Excel y exclusión de fines de semana y festivos.
 - El estado público `public-state.json` se sincroniza desde `/api/data` para Robotina y los tres Gantt de migración; se renueva el identificador de caché del dashboard.
 - El resumen público `reporteHoras` también se actualiza desde `/api/data`: las 8 h de UAT dejan diciembre en **43.0 h**, el acumulado en **4575.6 h** y el Contrato 2 en **255.6 h consumidas**.
+
+## Carga del HTML de soporte (2026-12-14)
+
+- Se publica el HTML de soporte cargado en el 3000, con seis registros adicionales de diciembre que suman **9.0 h**.
+- Se sincronizan las horas mensuales de soporte y el resumen desde `/api/data`: diciembre queda en **12.5 h de soporte** y **52.0 h totales**. El acumulado queda en **4584.6 h** y el Contrato 2 en **264.6 h consumidas (20.4%)**.
+- Se actualizan las versiones del HTML de soporte y del estado público. No se modifican los cronogramas.
