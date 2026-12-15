@@ -164,6 +164,9 @@
   .card.novapython .bot-icon { background: #0033a0; }
   .card.novapython .card-header { border-bottom: 3px solid #0033a0; }
   .card.novapython .card-header h2, .card.novapython .card-header .total-pct, .card.novapython .card-footer.total .pct-value { color: #0033a0; }
+  .card.alpinacore .bot-icon { background: #087f72; }
+  .card.alpinacore .card-header { border-bottom: 3px solid #087f72; }
+  .card.alpinacore .card-header h2, .card.alpinacore .total-pct, .card.alpinacore .pct-value { color: #087f72; }
   .card.felipython .bot-icon { background: #6366f1; }
   .card.felipython .card-header { border-bottom: 3px solid #6366f1; }
   .card.felipython .card-header h2, .card.felipython .card-header .total-pct, .card.felipython .card-footer.total .pct-value { color: #6366f1; }
@@ -172,6 +175,7 @@
   .card.lamonitapython .card-header h2, .card.lamonitapython .card-header .total-pct, .card.lamonitapython .card-footer.total .pct-value { color: #dc2626; }
   .avance-group-title { margin: 20px 40px 12px; color: #1e3a5f; font-size: 17px; font-weight: 700; }
   .avance-finalizados { margin: 0 40px 24px; display: grid; grid-template-columns: repeat(3, minmax(240px, 1fr)); gap: 16px; }
+  .avance-finalizados-compactos { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
   .avance-final-card { background: #fff; border: 1px solid #dbe4ef; border-radius: 8px; padding: 16px 18px; box-shadow: 0 4px 16px rgba(15,23,42,.06); }
   .avance-final-card h3 { margin: 0 0 6px; color: #1e3a5f; font-size: 15px; }
   .avance-final-card p { margin: 0; color: #64748b; font-size: 12px; }
@@ -390,8 +394,8 @@
   .monthly-period strong { font-size: 17px; color: #163451; font-variant-numeric: tabular-nums; }
   .monthly-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; color: #475569; font-size: 12px; margin-bottom: 12px; }
   .monthly-legend span { display: inline-flex; align-items: center; gap: 7px; }
-  .monthly-legend i { width: 12px; height: 9px; background: #ceddf4; border-radius: 2px; }
-  .monthly-legend span + span i { height: 3px; background: #087f78; }
+  .monthly-legend i { width: 12px; height: 9px; border-radius: 2px; }
+  .monthly-legend .monthly-trend i { height: 3px; background: #087f78; }
   .report-month-chart { display: flex; min-width: 0; padding-top: 28px; }
   .report-month-y-axis { color: #52657d; flex: 0 0 44px; font: 11px ui-monospace, monospace; position: relative; text-align: right; }
   .report-month-y-axis span { position: absolute; right: 8px; transform: translateY(-50%); }
@@ -405,8 +409,9 @@
   .report-month-bars { inset: 0; display: flex; position: absolute; }
   .report-month-item { align-items: center; display: flex; flex: 1; justify-content: center; min-width: 0; position: relative; border: 0; background: transparent; font: inherit; cursor: pointer; padding: 0; transition: background .16s ease; }
   .report-month-item:hover, .report-month-item:focus-visible, .report-month-item[aria-pressed="true"] { background: #087f7810; outline: 1px solid #087f78; outline-offset: -1px; }
-  .report-month-bar { background: #ceddf4; border-radius: 4px 4px 0 0; bottom: 36px; position: absolute; width: 54%; max-width: 30px; }
-  .report-month-item:hover .report-month-bar, .report-month-item:focus-visible .report-month-bar, .report-month-item[aria-pressed="true"] .report-month-bar { background: #8eafe0; }
+  .report-month-bar { display: flex; flex-direction: column-reverse; overflow: hidden; border-radius: 4px 4px 0 0; bottom: 36px; position: absolute; width: 54%; max-width: 30px; }
+  .report-month-segment { display: block; }
+  .report-month-item:hover .report-month-bar, .report-month-item:focus-visible .report-month-bar, .report-month-item[aria-pressed="true"] .report-month-bar { filter: saturate(1.16); }
   .report-month-value { background: #173651; border-radius: 4px; color: #fff; font: 600 10px ui-monospace, monospace; padding: 3px 4px; position: absolute; white-space: nowrap; z-index: 3; }
   .report-month-label { bottom: 2px; color: #475569; font-size: 11px; position: absolute; text-align: center; }
   .report-month-label small { display: block; font: 10px ui-monospace, monospace; }
@@ -833,6 +838,13 @@
         <div class="curso-body" id="googlenova-curso-tasks"></div>
       </div>
     </div>
+    <div class="card alpinacore">
+      <div class="card-header"><div class="top-row"><div class="bot-info"><div class="bot-icon">N</div><div class="bot-name-wrap"><h2 class="clickable" onclick="openGantt('tab-gantt-alpinacore')">Núcleo común de migración</h2><div class="bot-responsable"></div></div></div><span class="total-pct">0%</span></div><div class="milestone-info" id="alpinacore-milestone"></div></div>
+      <div class="card-body" id="alpinacore-body"></div>
+      <div class="card-footer"><span><span class="label">Ejecutadas:</span> <span class="value" id="alpinacore-ejec"></span></span><span><span class="label">En curso:</span> <span class="value" id="alpinacore-curso"></span></span><span><span class="label">Total:</span> <span class="value" id="alpinacore-total-h"></span></span></div>
+      <div class="card-footer total"><span><span class="label">Fases:</span> <span class="value" id="alpinacore-fases"></span></span><span><span class="label">% Total de Avance</span> <span class="value pct-value">0%</span></span></div>
+      <div class="card-curso" id="alpinacore-curso-section"><div class="curso-header">🔄 En Curso</div><div class="curso-body" id="alpinacore-curso-tasks"></div></div>
+    </div>
     <div class="card novapython">
       <div class="card-header"><div class="top-row"><div class="bot-info"><div class="bot-icon">N</div><div class="bot-name-wrap"><h2 class="clickable" onclick="openGantt('tab-gantt-novapython')">Migración Nova - Python</h2><div class="bot-responsable">Responsable: Equipo Orión</div></div></div><span class="total-pct">0%</span></div><div class="milestone-info" id="novapython-milestone"></div></div>
       <div class="card-body" id="novapython-body"></div>
@@ -858,9 +870,11 @@
 
   <h3 class="avance-group-title">Finalizados</h3>
   <div class="avance-finalizados" id="avance-finalizados">
-    <div class="avance-final-card"><strong>100%</strong><h3>OPTIMUS</h3><p>Proyecto finalizado · 286 h</p></div>
-    <div class="avance-final-card"><strong>100%</strong><h3>LA MONITA</h3><p>Proyecto finalizado · 373 h</p></div>
-    <div class="avance-final-card"><strong>100%</strong><h3>HORAS EXTRA</h3><p>Proyecto finalizado · 304 h</p></div>
+    <div class="avance-finalizados-compactos">
+      <div class="avance-final-card"><strong>100%</strong><h3>OPTIMUS</h3><p>Proyecto finalizado · 286 h</p></div>
+      <div class="avance-final-card"><strong>100%</strong><h3>LA MONITA</h3><p>Proyecto finalizado · 373 h</p></div>
+      <div class="avance-final-card"><strong>100%</strong><h3>HORAS EXTRA</h3><p>Proyecto finalizado · 304 h</p></div>
+    </div>
   </div>
   <div class="alert">
     <strong>Notas del proyecto</strong>
@@ -895,6 +909,7 @@
 <div class="tab-content" id="tab-gantt-novapython"><div style="padding:12px 40px 0"><button class="back-btn" onclick="openTab('tab-avance')">Volver a % Avance</button></div><div class="gantt-wrap" id="gantt-novapython"></div></div>
 <div class="tab-content" id="tab-gantt-felipython"><div style="padding:12px 40px 0"><button class="back-btn" onclick="openTab('tab-avance')">Volver a % Avance</button></div><div class="gantt-wrap" id="gantt-felipython"></div></div>
 <div class="tab-content" id="tab-gantt-lamonitapython"><div style="padding:12px 40px 0"><button class="back-btn" onclick="openTab('tab-avance')">Volver a % Avance</button></div><div class="gantt-wrap" id="gantt-lamonitapython"></div></div>
+<div class="tab-content" id="tab-gantt-alpinacore"><div style="padding:12px 40px 0"><button class="back-btn" onclick="openTab('tab-avance')">Volver a % Avance</button></div><div class="gantt-wrap" id="gantt-alpinacore"></div></div>
 
 <div id="admin-overlay">
   <div id="admin-modal">
@@ -928,7 +943,8 @@
   <div id="reporte-container" style="padding:24px 40px"></div>
 </div>
 
-<script src="reporte-horas.js?v=20261201-1"></script>
+<script src="reporte-horas.js?v=20261215-orion"></script>
+<script src="assets/migration-portal-plan.js?v=20261215-orion"></script>
 <script>
 function formatHours(value) {
   return Number(value || 0).toFixed(1).replace(/\.0$/, '');
@@ -1117,7 +1133,7 @@ let GANTT_ROWS_ROBOTINA = [
    { phase:"",task:"Pruebas unitarias",resp:"2NV",hours:128,days:16,fixedIdx:65,fixedEndIdx:118,skipIndices:[72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,96,97,98,99,100,101,102,103,104,105,106,113,114,115,116],notesIdx:[71,94,95,107,108,118],inProgress:false },
    { phase:"",task:"Validación y creación flujo principal API",resp:"2NV",hours:72,days:9,fixedIdx:80,fixedEndIdx:116,skipIndices:[81],notesIdx:[80,116],inProgress:false },
    { phase:"",task:"Logica de asociación de WO",resp:"2NV",hours:40,days:5,fixedIdx:99,fixedEndIdx:106,skipIndices:[99,100,101],notesIdx:[99,100,101],inProgress:false },
-   { phase:"",task:"Empalme Nuevo desarrollador",resp:"2NV",hours:24,days:3,fixedIdx:171,fixedEndIdx:173,inProgress:true },
+   { phase:"",task:"Empalme Nuevo desarrollador",resp:"2NV",hours:24,days:3,fixedIdx:171,fixedEndIdx:173,inProgress:false },
   { phase:"Cierre",task:"Pruebas UAT",resp:"2NV - ALPINA",hours:40,days:5,fixedIdx:72,fixedEndIdx:114,skipIndices:[76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113],notesIdx:[114],inProgress:true },
      { phase:"",task:"Re mapeo ID SAP a producción",resp:"2NV",hours:40,days:5,fixedIdx:77,fixedEndIdx:87,notesIdx:[76],skipIndices:[78,80,82,83,84,85],inProgress:false },
      { phase:"",task:"Ajuste Migración Google",resp:"2NV",hours:32,days:4,fixedIdx:90,fixedEndIdx:93,notesIdx:[90],inProgress:false },
@@ -1158,12 +1174,37 @@ Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task === 'Pruebas UAT'), { hou
   Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.milestone), { fixedIdx:161, fixedEndIdx:161 });
 Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Soporte post')), { fixedIdx:135, fixedEndIdx:139 });
 function applyRobotinaLatestOverrides() {
+  const handover = GANTT_ROWS_ROBOTINA.find(row => row.task === 'Empalme Nuevo desarrollador');
+  if (handover) handover.inProgress = false;
   // Robotina: split UAT around the no-work day on 16-Sep-26 and shift following activities one day.
-  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task === 'Pruebas UAT'), { hours:277.8, days:35.875, hoursByIndex:Object.fromEntries([[72,7.275],[73,7.275],[74,7.275],[75,7.275],[128,7.275],[129,7.275],[130,7.275],[131,7.275],[132,7.275],[133,7.275],[134,7.275],[135,7.275],[136,8],[137,8],[138,7.5],[139,8],[140,8],[141,8],[142,8],[143,8],[144,8],[145,8],[146,8],[147,8],[158,8],[159,8],[160,8],[161,8],[162,8],[181,8],[191,8],[201,8],[202,8],[203,8],[205,2],[207,2],[208,3],[210,8]]), fixedIdx:72, fixedEndIdx:210, skipIndices:Array.from({ length:52 }, (_, i) => i + 76).concat([148,149,150,151,152,153,154,155,156,157,163,164,166,167,168,169,170,171,172,173,174,175,176,177,178,179,182,183,184,185,186,187,188,189,204,206,209]), notesIdx:[120,121,122,123,124,142,143,144,145,146,147,148,149,150,151,152,153,163,164,166,167,168,169,170,174,175,176,177,178,179,182,183,184,185,186,187,188,189,192,193,194,195,196,197,198,199,200,204,206,209], inProgress:true });
-  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Aprobaci')), { fixedIdx:211, fixedEndIdx:211, notesIdx:[] });
-  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Entrega')), { fixedIdx:211, fixedEndIdx:211 });
-  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.milestone), { fixedIdx:212, fixedEndIdx:212 });
-  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Soporte post')), { fixedIdx:213, fixedEndIdx:217 });
+  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task === 'Pruebas UAT'), { hours:277.8, days:35.875, hoursByIndex:Object.fromEntries([[72,7.275],[73,7.275],[74,7.275],[75,7.275],[128,7.275],[129,7.275],[130,7.275],[131,7.275],[132,7.275],[133,7.275],[134,7.275],[135,7.275],[136,8],[137,8],[138,7.5],[139,8],[140,8],[141,8],[142,8],[143,8],[144,8],[145,8],[146,8],[147,8],[158,8],[159,8],[160,8],[161,8],[162,8],[181,8],[191,8],[201,8],[202,8],[203,8],[205,2],[207,2],[208,3],[210,8]]), fixedIdx:72, fixedEndIdx:210, skipIndices:Array.from({ length:52 }, (_, i) => i + 76).concat([148,149,150,151,152,153,154,155,156,157,163,164,166,167,168,169,170,171,172,173,174,175,176,177,178,179,182,183,184,185,186,187,188,189,204,206,209]), notesIdx:[120,121,122,123,124,142,143,144,145,146,147,148,149,150,151,152,153,163,164,166,167,168,169,170,174,175,176,177,178,179,182,183,184,185,186,187,188,189,192,193,194,195,196,197,198,199,200,204,206,209], inProgress:false });
+  const documentationDay = 211; // 15-Dec-26
+  const documentationHours = 2;
+  const documentation = GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Elaboración documentación'));
+  if (documentation && documentation.fixedEndIdx < documentationDay) {
+    const skip = new Set(documentation.skipIndices);
+    const scheduled = [];
+    for (let i = documentation.fixedIdx; i <= documentation.fixedEndIdx; i++) {
+      if (!skip.has(i)) scheduled.push(i);
+    }
+    // Preserve the prior allocation and leave the gap before the new day empty.
+    const history = documentation.hoursByIndex || Object.fromEntries(scheduled.map(i => [i, documentation.hours / scheduled.length]));
+    for (let i = documentation.fixedEndIdx + 1; i < documentationDay; i++) skip.add(i);
+    Object.assign(documentation, {
+      days: documentation.days + 1,
+      fixedEndIdx: documentationDay, skipIndices: Array.from(skip), hoursByIndex: { ...history },
+      inProgress: true
+    });
+  }
+  if (documentation?.hoursByIndex && documentation.fixedEndIdx === documentationDay) {
+    const previousHours = documentation.hoursByIndex[documentationDay] || 0;
+    documentation.hours = Number((documentation.hours - previousHours + documentationHours).toFixed(2));
+    documentation.hoursByIndex[documentationDay] = documentationHours;
+  }
+  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Aprobaci')), { fixedIdx:212, fixedEndIdx:212, notesIdx:[] });
+  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Entrega')), { fixedIdx:212, fixedEndIdx:212 });
+  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.milestone), { fixedIdx:213, fixedEndIdx:213 });
+  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Soporte post')), { fixedIdx:214, fixedEndIdx:218 });
   refreshReporteHorasFromCurrentState();
 }
 // The report must use the same post-override Gantt state as the cards and charts.
@@ -1174,6 +1215,7 @@ function refreshReporteHorasFromCurrentState() {
     staticMonthly: STATIC_MONTHLY,
     proyectos: PROYECTOS,
     ganttDates: GANTT_DATES,
+    migrationPlan: MIGRATION_PORTAL_PLAN,
     contratadas: REPORTE_HORAS_CONTRATADAS
   });
 }
@@ -1192,7 +1234,7 @@ let GANTT_ROWS_GOOGLE_NOVA = [
 ];
 
 // Cronogramas de migracion a Python: jornadas de lunes a viernes y festivos de Colombia excluidos.
-const MIGRATION_START_IDX = 212; // 16-Dec-26
+const MIGRATION_START_IDX = 208; // 10-Dec-26
 const MIGRATION_HOLIDAY_DATES = new Set(['8-Dec-26', '25-Dec-26']);
 function migrationIsWorkday(idx) {
   const d = GANTT_DATES[idx];
@@ -1539,33 +1581,85 @@ function renderGoogleNovaCard() {
 
 renderGoogleNovaCard();
 
-function renderMigrationCard(key, rows) {
-  const result = calcPhaseProgress(rows, GANTT_DATES);
-  const hours = botHours(key, 'all');
+function getMigrationProgress(key) {
+  const plan = MIGRATION_PORTAL_PLAN[key];
+  const today = migrationCutoffDate();
+  const statusOf = task => portalTaskStatus(task, today);
+  const taskProgress = task => {
+    const status = statusOf(task);
+    if (status !== 'inProgress') return status === 'done' ? 100 : 0;
+    const start = new Date(task.start + 'T00:00:00');
+    const end = new Date(task.end + 'T00:00:00');
+    const workdays = GANTT_DATES.filter((date, idx) => date >= start && date <= end && migrationIsWorkday(idx));
+    const elapsed = workdays.filter(date => portalDateKey(date) < today && date < end).length;
+    return workdays.length ? 100 * elapsed / workdays.length : 0;
+  };
+  const weightedProgress = tasks => {
+    if (tasks.length && tasks.every(task => statusOf(task) === 'done')) return 100;
+    const hours = tasks.reduce((sum, task) => sum + task.hours, 0);
+    return hours ? Math.floor(tasks.reduce((sum, task) => sum + task.hours * taskProgress(task), 0) / hours) : 0;
+  };
+  const phases = [...new Set(plan.tasks.map(task => task.phase))].map(phase => {
+    const tasks = plan.tasks.filter(task => task.phase === phase);
+    const pct = weightedProgress(tasks);
+    const statuses = tasks.map(statusOf);
+    const state = statuses.every(status => status === 'done') ? 'completado'
+      : statuses.every(status => status === 'pending') ? 'pendiente' : 'en_progreso';
+    const estimated = state === 'en_progreso';
+    return [phase, pct, state, estimated];
+  });
+  return { plan, today, statusOf, phases, total: weightedProgress(plan.tasks) };
+}
+
+function renderMigrationCard(key) {
+  const result = getMigrationProgress(key);
+  const { plan, today, statusOf } = result;
   const prefix = key;
   const body = document.getElementById(prefix + '-body');
   if (!body) return;
   body.innerHTML = '';
-  result.phases.forEach(([name, pct]) => {
-    const state = pct >= 100 ? 'completado' : pct > 0 ? 'en_progreso' : 'pendiente';
+  result.phases.forEach(([name, pct, state, estimated]) => {
+    const statusLabel = estimated ? 'En curso: avance estimado por días hábiles, sin contar el día de cierre'
+      : state === 'en_progreso' ? 'En curso' : state === 'completado' ? 'Finalizada' : 'Pendiente';
+    const indicator = '<div class="bar-track" title="' + statusLabel + '"><div class="bar-fill ' + state + '" style="width:' + pct + '%"></div></div><span class="pct ' + state + '">' + pct + '%</span>';
     const row = document.createElement('div'); row.className = 'fase';
-    row.innerHTML = '<span class="dot ' + state + '"></span><span class="name" title="' + name + '">' + name + '</span><div class="bar-track"><div class="bar-fill ' + state + '" style="width:' + pct + '%"></div></div><span class="pct ' + state + '">' + pct + '%</span>';
+    row.innerHTML = '<span class="dot ' + state + '"></span><span class="name" title="' + name + '">' + name + '</span>' + indicator;
     body.appendChild(row);
   });
-  const total = rows.excelTotalHours !== undefined ? rows.excelTotalHours : hours.completed + hours.inProgress;
-  document.querySelector('.card.' + prefix + ' .total-pct').textContent = result.total + '%';
-  document.getElementById(prefix + '-ejec').textContent = formatHours(hours.completed) + ' h';
-  document.getElementById(prefix + '-curso').textContent = formatHours(hours.inProgress) + ' h';
-  document.getElementById(prefix + '-total-h').textContent = formatHours(total) + ' h';
+  const card = document.querySelector('.card.' + prefix);
+  card.querySelector('.bot-responsable').textContent = 'Responsable: ' + plan.owner;
+  const totalPct = card.querySelector('.total-pct');
+  totalPct.textContent = result.total + '%';
+  totalPct.title = 'Avance estimado según el cronograma';
+  const current = plan.tasks.filter(task => statusOf(task) === 'inProgress');
+  const completed = plan.tasks.filter(task => statusOf(task) === 'done');
+  const hoursAtCutoff = migrationHoursAtCutoff(plan.tasks, GANTT_DATES, today);
+  const taskHours = tasks => tasks.reduce((sum, task) => sum + (hoursAtCutoff.get(task) || 0), 0) / 100;
+  const completedHours = taskHours(completed);
+  const inProgressHours = taskHours(current);
+  const executed = document.getElementById(prefix + '-ejec');
+  executed.textContent = completedHours.toFixed(2) + ' h';
+  const activeHours = document.getElementById(prefix + '-curso');
+  activeHours.previousElementSibling.textContent = 'En curso:';
+  activeHours.textContent = inProgressHours.toFixed(2) + ' h';
+  activeHours.title = 'Horas planificadas hasta el día de corte, con un máximo de 8 h por día';
+  const totalHours = document.getElementById(prefix + '-total-h');
+  totalHours.previousElementSibling.textContent = 'Total:';
+  totalHours.textContent = (completedHours + inProgressHours).toFixed(2) + ' h';
   document.getElementById(prefix + '-fases').textContent = result.phases.length;
   document.querySelector('.card.' + prefix + ' .pct-value').textContent = result.total + '%';
-  const milestone = rows.find(r => r.milestone);
-  if (milestone) document.getElementById(prefix + '-milestone').textContent = '🚩 Salida a Producción: ' + GANTT_DATES[milestone.fixedIdx].toLocaleDateString('es-CO', { day:'numeric', month:'short', year:'numeric' });
-  const now = new Date(); now.setHours(0,0,0,0);
-  const current = rows.filter(r => r.task && r.fixedIdx !== undefined && GANTT_DATES[r.fixedIdx] <= now && GANTT_DATES[r.fixedEndIdx ?? r.fixedIdx] >= now);
-  const section = document.getElementById(prefix + '-curso-section');
-  if (current.length) { section.style.display = ''; document.getElementById(prefix + '-curso-tasks').innerHTML = current.map(r => '<span class="curso-task">' + r.task + '</span>').join(''); }
-  else section.style.display = 'none';
+  const lastTaskEnd = plan.tasks.reduce((latest, task) => task.end > latest ? task.end : latest, '');
+  const delivery = new Date(lastTaskEnd + 'T00:00:00').toLocaleDateString('es-CO', { day:'numeric', month:'short', year:'numeric' });
+  document.getElementById(prefix + '-milestone').textContent = '🚩 Entrega: ' + delivery;
+  const tasks = document.getElementById(prefix + '-curso-tasks');
+  const labels = current.length ? current.map(task => task.task) : ['Sin tareas en curso'];
+  tasks.replaceChildren(...labels.map(label => {
+    const chip = document.createElement('span');
+    chip.className = 'curso-task';
+    chip.textContent = label;
+    return chip;
+  }));
+  document.getElementById(prefix + '-curso-section').style.display = '';
 }
 
 function effectiveRowHours(row) {
@@ -1676,7 +1770,7 @@ function cellBg(d, isToday, isWeekend, grayDays) {
   return isWeekend ? '#f1f5f9' : '#fff';
 }
 
-function buildGantt(rows, dates, title, grayDays, notes) {
+function buildGantt(rows, dates, title, grayDays, notes, { showProductionLegend = true, planHours } = {}) {
   if (!dates.length) return '<p style="padding:20px;color:#5b6f8c">No hay datos disponibles</p>';
   assignDates(rows, dates);
   const nMap = notes || {};
@@ -1702,9 +1796,9 @@ function buildGantt(rows, dates, title, grayDays, notes) {
   const legendItems = [
     { color: COLOR_DONE, label: 'Finalizada' },
     { color: COLOR_PROG, label: 'En curso' },
-    { color: COLOR_PEND, label: 'Pendiente' },
-    { color: COLOR_MILESTONE, label: 'Salida a Producción 🚩' }
+    { color: COLOR_PEND, label: 'Pendiente' }
   ];
+  if (showProductionLegend) legendItems.push({ color: COLOR_MILESTONE, label: 'Salida a Producción 🚩' });
   let html = '<div class="gantt-header"><h2>Diagrama Gantt - ' + title + '</h2><div class="stats">' + dates.length + ' días · ' + rows.filter(r=>r.task).length + ' actividades</div></div>';
   html += '<div style="display:flex;gap:16px;margin-bottom:12px;font-size:12px;align-items:center">';
   legendItems.forEach(l => {
@@ -1747,8 +1841,8 @@ function buildGantt(rows, dates, title, grayDays, notes) {
     if (!r.task) return;
     const hasDates = r.startIdx !== undefined && r.endIdx !== undefined;
     const tooltipClass = hasDates && r.endIdx >= totalDays - 12 ? ' tooltip-end' : '';
-    const barColor = hasDates ? (r.milestone ? COLOR_MILESTONE : !r.inProgress && dates[r.endIdx] <= cutDate ? COLOR_DONE : dates[r.startIdx] > cutDate ? COLOR_PEND : COLOR_PROG) : COLOR_PROG;
-    const respShort = r.resp.includes('ALPINA') ? (r.resp.includes('2NV')?'2NV+ALPINA':'Alpina') : '2NV';
+    const barColor = r.portalStatus ? (r.portalStatus === 'done' ? COLOR_DONE : r.portalStatus === 'inProgress' ? COLOR_PROG : COLOR_PEND) : hasDates ? (r.milestone ? COLOR_MILESTONE : !r.inProgress && dates[r.endIdx] <= cutDate ? COLOR_DONE : dates[r.startIdx] > cutDate ? COLOR_PEND : COLOR_PROG) : COLOR_PROG;
+    const respShort = r.portalProgress !== undefined ? r.resp : r.resp.includes('ALPINA') ? (r.resp.includes('2NV')?'2NV+ALPINA':'Alpina') : '2NV';
     html += '<tr class="task-row">';
     html += '<td class="col-task" style="padding:4px 8px;font-size:11px;color:#334155">' + r.task + '</td>';
     html += '<td style="font-size:10px;padding:4px">' + respShort + '</td>';
@@ -1862,13 +1956,12 @@ function buildGantt(rows, dates, title, grayDays, notes) {
     }
     html += '</tr>';
   });
-  const totalPlannedHours = rows.excelTotalHours !== undefined ? rows.excelTotalHours : rows.filter(r => r.task).reduce((sum, r) => sum + Number(r.excelHours ?? r.hours ?? 0), 0);
-  html += '<tr class="gantt-total-row" style="font-weight:700;background:#eef4ff;border-top:2px solid #1e3a5f">';
-  html += '<td class="col-task" style="padding:6px 8px;color:#1e3a5f">Total</td><td></td>';
-  html += '<td style="padding:6px 4px;color:#1e3a5f">' + totalPlannedHours.toFixed(1) + '</td>';
-  html += '<td style="padding:6px 4px;color:#1e3a5f">' + (totalPlannedHours / 8).toFixed(2) + '</td>';
-  for (let d = 0; d < totalDays; d++) html += '<td style="border:1px solid #d1d9e6;padding:0;background:#eef4ff"></td>';
-  html += '</tr>';
+  const totalPlannedHours = planHours ?? rows.excelTotalHours ?? rows.filter(r => r.task).reduce((sum, r) => sum + Number(r.excelHours ?? r.hours ?? 0), 0);
+  html += '<tr class="gantt-total-row" style="font-weight:700;background:#eef4ff;border-top:2px solid #1e3a5f">'
+    + '<td class="col-task" style="padding:6px 8px;color:#1e3a5f">Total</td><td></td>'
+    + '<td style="padding:6px 4px;color:#1e3a5f">' + totalPlannedHours.toFixed(1) + '</td>'
+    + '<td style="padding:6px 4px;color:#1e3a5f">' + (totalPlannedHours / 8).toFixed(2) + '</td>'
+    + '<td style="border:1px solid #d1d9e6;padding:0;background:#eef4ff"></td>'.repeat(totalDays) + '</tr>';
   html += '</tbody></table>';
   if (title === 'ROBOTINA' && currentDayIdx >= 0) {
     html += '<div class="gantt-current-column-marker" style="left:' + (350 + currentDayIdx * 26) + 'px"></div>';
@@ -2068,9 +2161,50 @@ function renderMigrationGantt(containerId, rows, title) {
   const innerHtml = buildGantt(localRows, dates, title, [], {});
   container.innerHTML = '<div class="gantt-wrap" id="gantt-wrap-' + containerId + '">' + innerHtml + '</div>';
 }
-function renderGanttNovaPython() { renderMigrationGantt('gantt-novapython', GANTT_ROWS_NOVA_PYTHON, 'MIGRACION NOVA - PYTHON'); }
-function renderGanttFeliPython() { renderMigrationGantt('gantt-felipython', GANTT_ROWS_FELI_PYTHON, 'MIGRACION FELI - PYTHON'); }
-function renderGanttLaMonitaPython() { renderMigrationGantt('gantt-lamonitapython', GANTT_ROWS_LAMONITA_PYTHON, 'MIGRACION LA MONITA - PYTHON'); }
+const { portalDateKey, migrationCutoffDate, migrationHoursAtCutoff, portalTaskStatus } = ReporteHoras;
+const ORION_PROJECT_NAMES = { alpinacore:'Núcleo común', novapython:'Migración Nova - Python', felipython:'Migración Feli - Python', lamonitapython:'Migración La Monita - Python' };
+
+function formatReportHours(hours) {
+  return Number(hours).toFixed(2).replace(/0$/, '');
+}
+
+function getDashboardHoursReport() {
+  if (SERVER_REPORTE_HORAS?.migracionProyectos) return SERVER_REPORTE_HORAS;
+  return ReporteHoras.calculateReporteHoras({
+    ganttRows: { nova:GANTT_ROWS, feli:GANTT_ROWS_FELI, robotina:GANTT_ROWS_ROBOTINA, googlenova:GANTT_ROWS_GOOGLE_NOVA },
+    staticMonthly: STATIC_MONTHLY, proyectos: PROYECTOS, ganttDates: GANTT_DATES,
+    migrationPlan: MIGRATION_PORTAL_PLAN, contratadas: REPORTE_HORAS_CONTRATADAS
+  });
+}
+
+function orionProjectHours(report, key, month) {
+  const project = report.migracionProyectos[key];
+  return (month === 'all' ? project : project?.monthly[month]) || { completed:0, inProgress:0, total:0 };
+}
+
+function renderPortalMigrationGantt(key, title) {
+  const plan = MIGRATION_PORTAL_PLAN[key];
+  const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
+  const today = migrationCutoffDate();
+  const scheduled = plan.tasks.flatMap(task => [task.start, task.end]).sort();
+  const dates = GANTT_DATES.filter((date, idx) => migrationIsWorkday(idx) && portalDateKey(date) >= scheduled[0] && portalDateKey(date) <= scheduled.at(-1));
+  const indices = new Map(dates.map((date, idx) => [portalDateKey(date), idx]));
+  const rows = plan.tasks.map(task => ({
+    phase: esc(task.phase), task: esc(task.task), resp: esc(task.owner), hours: task.hours,
+    days: task.hours / 8, plannedHours: task.hours, portalProgress: task.progress, portalStatus: portalTaskStatus(task, today),
+    fixedIdx: indices.get(task.start), fixedEndIdx: indices.get(task.end)
+  }));
+  for (const task of plan.undatedTasks || []) {
+    rows.push({
+      phase: esc(task.phase), task: esc(task.task), resp: 'Sin asignar', hours: task.hours,
+      days: task.hours / 8, plannedHours: task.hours, portalProgress: 0, portalStatus: 'pending'
+    });
+  }
+  document.getElementById('gantt-' + key).innerHTML = buildGantt(rows, dates, title, [], {}, { showProductionLegend: false, planHours: plan.budget });
+}
+function renderGanttNovaPython() { renderPortalMigrationGantt('novapython', 'MIGRACIÓN NOVA - PYTHON'); }
+function renderGanttFeliPython() { renderPortalMigrationGantt('felipython', 'MIGRACIÓN FELI - PYTHON'); }
+function renderGanttLaMonitaPython() { renderPortalMigrationGantt('lamonitapython', 'MIGRACIÓN LA MONITA - PYTHON'); }
 
 // ---- Admin Chat ----
 const ADMIN_PWD = (localStorage.getItem('admin_pwd') || 'admin123');
@@ -2152,7 +2286,7 @@ function loadState() {
 }
 async function loadServerState() {
   try {
-    const publicStateUrl = './public-state.json?version=20261214-soporte-' + Date.now();
+    const publicStateUrl = './public-state.json?version=20261215-orion-' + Date.now();
     const r = await fetch(IS_SERVER ? '/api/data' : publicStateUrl, { cache: 'no-store' });
     const data = await r.json();
     SERVER_REPORTE_HORAS = data.reporteHoras || null;
@@ -2177,9 +2311,10 @@ async function loadServerState() {
 }
 function renderAll() {
   renderNovaCard(); renderFeliCard(); renderRobotinaCard(); renderGoogleNovaCard();
-  renderMigrationCard('novapython', GANTT_ROWS_NOVA_PYTHON); renderMigrationCard('felipython', GANTT_ROWS_FELI_PYTHON); renderMigrationCard('lamonitapython', GANTT_ROWS_LAMONITA_PYTHON);
+  ['alpinacore', 'novapython', 'felipython', 'lamonitapython'].forEach(renderMigrationCard);
   segmentAvanceCards();
   renderGantt(); renderGanttFeli(); renderGanttRobotina(); renderGanttGoogleNova(); renderGanttNovaPython(); renderGanttFeliPython(); renderGanttLaMonitaPython();
+  renderPortalMigrationGantt('alpinacore', 'NÚCLEO COMÚN DE MIGRACIÓN');
   renderProyectos();
   prepareCardPercentages();
   requestAnimationFrame(animateCardPercentages);
@@ -2196,8 +2331,11 @@ function segmentAvanceCards() {
   const cards = [...active.querySelectorAll(':scope > .card'), ...finished.querySelectorAll(':scope > .card')];
   cards.forEach(card => {
     const pct = Number((card.querySelector('.total-pct')?.textContent || '0').replace('%', ''));
-    (pct >= 100 ? finished : active).appendChild(card);
+    if (pct >= 100) finished.insertBefore(card, finished.querySelector(':scope > .avance-finalizados-compactos'));
+    else active.appendChild(card);
   });
+  const core = finished.querySelector(':scope > .card.alpinacore');
+  if (core) finished.prepend(core);
 }
 
 function prepareCardPercentages() {
@@ -2428,6 +2566,7 @@ function getProjectCardDates(p) {
   };
 }
 function getProjectCardHours(p) {
+  if (MIGRATION_PORTAL_PLAN[p.key]) return orionProjectHours(getDashboardHoursReport(), p.key, 'all').total;
   if (p.staticData && p.staticData.hours !== undefined) return p.staticData.hours;
   if (!p.rows) return null;
   if (p.rows.excelTotalHours !== undefined) return p.rows.excelTotalHours;
@@ -2557,7 +2696,7 @@ function renderProyectosChart() {
   if (!el) return;
   const items = [];
   let totalHours = 0;
-  PROYECTOS.forEach(p => {
+  PROYECTOS.filter(p => !MIGRATION_PORTAL_PLAN[p.key]).forEach(p => {
     let h = 0;
     if (p.staticData && p.staticData.hours !== undefined) h = p.staticData.hours;
     else if (p.rows) {
@@ -2733,8 +2872,8 @@ function renderReporte() {
   const el = document.getElementById('reporte-container');
   if (!el) return;
   const filter = getReporteMonthFilter();
-  const botKeys = ['nova','feli','robotina','googlenova','novapython','felipython','lamonitapython'];
-  const migrationExcelTotals = { novapython:82.0, felipython:73.9, lamonitapython:64.1 };
+  const botKeys = ['nova','feli','robotina','googlenova'];
+  const reporteHoras = getDashboardHoursReport();
   const months = getMonthOptions();
   const monthNames = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
   let html = '<div style="display:flex;align-items:center;justify-content:space-between;margin:0 0 16px"><h2 style="font-size:18px;color:#1e3a5f;font-weight:700;margin:0">Reporte de Horas por Hito</h2><button onclick="exportReporte()" style="padding:6px 14px;border:1px solid #1e3a5f;border-radius:6px;background:#fff;color:#1e3a5f;font-size:12px;font-weight:600;cursor:pointer">Export Excel</button></div>';
@@ -2755,7 +2894,7 @@ function renderReporte() {
       const rows = getBotRows(k);
       if (!rows) return mx;
       const hrs = botHours(k, filter);
-      const total = filter === 'all' && migrationExcelTotals[k] !== undefined ? migrationExcelTotals[k] : hrs.completed + hrs.inProgress;
+      const total = hrs.completed + hrs.inProgress;
       return Math.max(mx, total);
     }
     if (k === 'soporte') {
@@ -2774,8 +2913,8 @@ function renderReporte() {
     const rows = getBotRows(k);
     if (!p || !rows) return;
     const hrs = botHours(k, filter);
-    const tot = filter === 'all' && migrationExcelTotals[k] !== undefined ? migrationExcelTotals[k] : hrs.completed + hrs.inProgress;
-    let cur = filter === 'all' && migrationExcelTotals[k] !== undefined ? Math.max(0, tot - hrs.completed) : hrs.inProgress;
+    const tot = hrs.completed + hrs.inProgress;
+    const cur = hrs.inProgress;
     const barW = Math.min(100, Math.round((tot / maxHrs) * 100));
     html += '<div class="reporte-item"><div class="reporte-item-header"><span class="reporte-dot" style="background:'+p.color+'"></span><span class="reporte-name">'+p.name+'</span><span class="reporte-total">'+tot.toFixed(1)+'h</span></div><div class="reporte-bar"><div class="reporte-bar-fill" data-width="'+barW+'%" style="width:0%;background:'+p.color+'"></div></div><div class="reporte-stats"><span>✅ '+hrs.completed.toFixed(1)+'h ejecutadas</span><span>🔄 '+cur.toFixed(1)+'h en curso</span></div></div>';
   });
@@ -2795,6 +2934,13 @@ function renderReporte() {
     const barW = Math.min(100, Math.round((tot / maxHrs) * 100));
     html += '<div class="reporte-item"><div class="reporte-item-header"><span class="reporte-dot" style="background:'+p.color+'"></span><span class="reporte-name" style="color:#64748b">'+p.name+'</span><span class="reporte-total">'+tot.toFixed(1)+'h</span></div><div class="reporte-bar"><div class="reporte-bar-fill" data-width="'+barW+'%" style="width:0%;background:'+p.color+'"></div></div><div class="reporte-stats"><span>✅ '+label+'</span><span style="color:#94a3b8">—</span></div></div>';
   });
+  html += '</div>';
+  html += '<div class="reporte-block"><h3>' + ReporteHoras.ORION_LABEL + '</h3>';
+  for (const [key, name] of Object.entries(ORION_PROJECT_NAMES)) {
+    const hrs = orionProjectHours(reporteHoras, key, filter);
+    const progress = getMigrationProgress(key).total;
+    html += '<div class="reporte-item"><div class="reporte-item-header"><span class="reporte-dot" style="background:#087f72"></span><span class="reporte-name">' + name + '</span><span class="reporte-total">' + hrs.total.toFixed(2) + 'h</span></div><div class="reporte-bar" role="progressbar" aria-label="Avance general: ' + name + '" aria-valuenow="' + progress + '" aria-valuemin="0" aria-valuemax="100"><div class="reporte-bar-fill" data-width="' + progress + '%" style="width:0%;background:#087f72"></div></div><div class="reporte-stats"><span>✅ ' + hrs.completed.toFixed(2) + 'h ejecutadas</span><span>🔄 ' + hrs.inProgress.toFixed(2) + 'h en curso</span></div></div>';
+  }
   html += '</div>';
   const otherBlocks = [
     { key:'soporte', label:'Soporte', color:'#84cc16' },
@@ -2851,25 +2997,17 @@ function renderReporte() {
   });
   html += '</div>';
 
-  const serverHasMigrationRows = SERVER_REPORTE_HORAS?.bots && ['novapython','felipython','lamonitapython'].every(key => SERVER_REPORTE_HORAS.bots[key]);
-  const reporteHoras = SERVER_REPORTE_HORAS && SERVER_REPORTE_HORAS.mensuales && serverHasMigrationRows ? SERVER_REPORTE_HORAS : ReporteHoras.calculateReporteHoras({
-    ganttRows: { nova:GANTT_ROWS, feli:GANTT_ROWS_FELI, robotina:GANTT_ROWS_ROBOTINA, googlenova:GANTT_ROWS_GOOGLE_NOVA, novapython:GANTT_ROWS_NOVA_PYTHON, felipython:GANTT_ROWS_FELI_PYTHON, lamonitapython:GANTT_ROWS_LAMONITA_PYTHON },
-    staticMonthly: STATIC_MONTHLY,
-    proyectos: PROYECTOS,
-    ganttDates: GANTT_DATES,
-    contratadas: REPORTE_HORAS_CONTRATADAS
-  });
-
   // Charts
   const allMonths = getMonthOptions();
   const blockDefs = [
     { key:'Desarrollo', color:'#0033a0' },
+    { key:ReporteHoras.ORION_LABEL, color:'#087f72' },
     { key:'Soporte', color:'#84cc16' },
     { key:'Actualización PDD', color:'#06b6d4' },
     { key:'Actividades adicionales', color:'#f97316' }
   ];
   function blockTotal(key, m) {
-    const field = { 'Desarrollo': 'desarrollo', 'Soporte': 'soporte', 'Actualización PDD': 'actualizacion', 'Actividades adicionales': 'actividades' }[key];
+    const field = { 'Desarrollo': 'desarrollo', [ReporteHoras.ORION_LABEL]: 'migracionOrion', 'Soporte': 'soporte', 'Actualización PDD': 'actualizacion', 'Actividades adicionales': 'actividades' }[key];
     if (field && Array.isArray(reporteHoras.mensuales)) {
       if (m === 'all') return reporteHoras.mensuales.reduce((s, row) => s + (row[field] || 0), 0);
       const row = reporteHoras.mensuales.find(item => item.month === m);
@@ -2921,14 +3059,14 @@ function renderReporte() {
     let angle = -90, paths = '';
     donutTotals.forEach(d => {
       const deg = (d.value / totalAll) * 360;
-      paths += '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" pathLength="360" stroke-dasharray="'+deg+' 360" transform="rotate('+angle+' '+cx+' '+cy+')" fill="none" stroke="'+d.color+'" stroke-width="'+sw+'"><title>'+d.label+': '+d.value.toFixed(1)+' h</title></circle>';
+      paths += '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" pathLength="360" stroke-dasharray="'+deg+' 360" transform="rotate('+angle+' '+cx+' '+cy+')" fill="none" stroke="'+d.color+'" stroke-width="'+sw+'"><title>'+d.label+': '+formatReportHours(d.value)+' h</title></circle>';
       angle += deg;
     });
     const reportBlockMask = '<defs><mask id="report-block-reveal-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="180" height="180"><rect width="180" height="180" fill="#000"/><circle class="report-donut-reveal" cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#fff" stroke-width="'+sw+'" stroke-linecap="round" transform="rotate(-90 '+cx+' '+cy+')"/></mask></defs>';
-    html += '<div class="block-donut-layout"><div class="chart-donut-wrap"><svg viewBox="0 0 180 180" aria-hidden="true">'+reportBlockMask+'<g mask="url(#report-block-reveal-mask)">'+paths+'</g></svg><div class="chart-donut-total">'+totalAll.toFixed(1)+'<small>horas totales</small></div></div><div class="chart-legend">';
+    html += '<div class="block-donut-layout"><div class="chart-donut-wrap"><svg viewBox="0 0 180 180" aria-hidden="true">'+reportBlockMask+'<g mask="url(#report-block-reveal-mask)">'+paths+'</g></svg><div class="chart-donut-total">'+formatReportHours(totalAll)+'<small>horas totales</small></div></div><div class="chart-legend">';
     donutTotals.forEach(d => {
       const pct = Math.round((d.value/totalAll)*100);
-      html += '<button type="button" class="chart-legend-row" aria-pressed="false"><span class="chart-legend-dot" style="background:'+d.color+'"></span><span class="chart-legend-name">'+d.label+'</span><span class="chart-legend-hours">'+d.value.toFixed(1)+' h</span><span>('+pct+'%)</span></button>';
+      html += '<button type="button" class="chart-legend-row" aria-pressed="false"><span class="chart-legend-dot" style="background:'+d.color+'"></span><span class="chart-legend-name">'+d.label+'</span><span class="chart-legend-hours">'+formatReportHours(d.value)+' h</span><span>('+pct+'%)</span></button>';
     });
     html += '</div></div>';
   } else { html += '<p style="text-align:center;color:#94a3b8;padding:30px 0;font-size:13px">Sin datos</p>'; }
@@ -2943,7 +3081,7 @@ function renderReporte() {
     const selectedMonthIndex = barMonths.indexOf(filter);
     const featuredIndex = selectedMonthIndex < 0 ? barMonths.length - 1 : selectedMonthIndex;
     const [featuredYear, featuredMonth] = barMonths[featuredIndex].split('-');
-    html += '<header class="monthly-heading"><h3>Horas por Mes</h3><div class="monthly-period"><span>'+monthNames[Number(featuredMonth) - 1]+' '+featuredYear+'</span><strong>'+monthTotals[featuredIndex].toFixed(1)+' h</strong></div></header>';
+    html += '<header class="monthly-heading"><h3>Horas por Mes</h3><div class="monthly-period"><span>'+monthNames[Number(featuredMonth) - 1]+' '+featuredYear+'</span><strong>'+formatReportHours(monthTotals[featuredIndex])+' h</strong></div></header>';
     const axisMax = Math.ceil(Math.max(...monthTotals, 1) / 50) * 50;
     const barHeights = monthTotals.map(total => (total / axisMax) * barH);
     const trendPoints = barHeights.map((height, index) => ({ x:(index + .5) * 100, y:barH - height }));
@@ -2952,14 +3090,19 @@ function renderReporte() {
       const prev = trendPoints[index - 1], mid = (prev.x + point.x) / 2;
       return path+' C'+mid+' '+prev.y+' '+mid+' '+point.y+' '+point.x+' '+point.y;
     }, '');
-    html += '<div class="monthly-legend"><span><i></i>Total mensual</span><span><i></i>Evolución</span></div><div class="report-month-chart"><div class="report-month-y-axis" aria-hidden="true"><span style="top:0">'+axisMax+' h</span><span style="top:108px">'+(axisMax/2)+' h</span><span style="top:216px">0 h</span></div><div class="report-month-scroll"><div class="report-month-plot" style="min-width:'+(barMonths.length * 54)+'px"><div class="report-month-grid"><span></span><span></span><span></span></div><svg class="report-month-line" viewBox="0 0 '+(barMonths.length * 100)+' '+barH+'" preserveAspectRatio="none" aria-hidden="true"><path class="trend-path" d="'+trendPath+'"/>';
+    const monthlyLegend = blockDefs.map(block => '<span><i style="background:'+block.color+'"></i>'+block.key+'</span>').join('');
+    html += '<div class="monthly-legend">'+monthlyLegend+'<span class="monthly-trend"><i></i>Evolución del total</span></div><div class="report-month-chart"><div class="report-month-y-axis" aria-hidden="true"><span style="top:0">'+axisMax+' h</span><span style="top:108px">'+(axisMax/2)+' h</span><span style="top:216px">0 h</span></div><div class="report-month-scroll"><div class="report-month-plot" style="min-width:'+(barMonths.length * 54)+'px"><div class="report-month-grid"><span></span><span></span><span></span></div><svg class="report-month-line" viewBox="0 0 '+(barMonths.length * 100)+' '+barH+'" preserveAspectRatio="none" aria-hidden="true"><path class="trend-path" d="'+trendPath+'"/>';
     trendPoints.forEach(point => { html += '<circle class="trend-dot" cx="'+point.x+'" cy="'+point.y+'" r="4"/>'; });
     html += '</svg><div class="report-month-bars">';
     barMonths.forEach((m, index) => {
       const total = monthTotals[index], height = barHeights[index];
       const [year, month] = m.split('-');
       const name = monthNames[Number(month) - 1];
-      html += '<button type="button" class="report-month-item" data-month="'+m+'" aria-pressed="'+(m === filter)+'" aria-label="'+name+' '+year+': '+total.toFixed(1)+' horas"><span class="report-month-value" style="bottom:'+(height + 44)+'px">'+total.toFixed(1)+'h</span><span class="report-month-bar" style="height:'+height+'px"></span><span class="report-month-label">'+name.slice(0,3)+'<small>'+year+'</small></span></button>';
+      const parts = blockDefs.map(block => ({ ...block, hours: blockTotal(block.key, m) })).filter(block => block.hours > 0);
+      const describe = block => block.key + ': ' + formatReportHours(block.hours) + ' h';
+      const breakdown = parts.map(describe).join('; ');
+      const segments = parts.map(block => '<span class="report-month-segment" title="'+describe(block)+'" style="flex:0 0 '+(100 * block.hours / total)+'%;background:'+block.color+'"></span>').join('');
+      html += '<button type="button" class="report-month-item" data-month="'+m+'" aria-pressed="'+(m === filter)+'" aria-label="'+name+' '+year+': '+formatReportHours(total)+' horas'+(breakdown ? '; '+breakdown : '')+'"><span class="report-month-value" style="bottom:'+(height + 44)+'px">'+formatReportHours(total)+'h</span><span class="report-month-bar" style="height:'+height+'px">'+segments+'</span><span class="report-month-label">'+name.slice(0,3)+'<small>'+year+'</small></span></button>';
     });
     html += '</div></div></div></div>';
   } else { html += '<h3>Horas por Mes</h3><p class="reporte-empty">Sin datos</p>'; }
@@ -2986,21 +3129,21 @@ function renderReporte() {
       (consumedDeg > 0 ? '<circle'+donutGeometry+' class="contract-donut-fill" stroke="#0033a0" pathLength="360" stroke-dasharray="'+consumedDeg+' 360" style="--consumed-arc:'+consumedDeg+'" transform="rotate(-90 '+cx+' '+cy+')"/>' : '');
     html += '<div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">';
     html += '<div style="position:relative;width:200px;height:200px;flex-shrink:0"><svg viewBox="0 0 180 180" style="width:100%;height:100%" aria-hidden="true">'+contractDonut+'</svg><div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;font-size:22px;font-weight:800;color:#1e3a5f">'+consumidasPct.toFixed(1)+'%<small style="display:block;font-size:11px;font-weight:400;color:#64748b">consumido</small></div></div>';
-    html += '<div style="flex:1;min-width:260px"><div title="Horas restantes: '+horasRestantes.toFixed(1)+'h" style="height:18px;background:#10b981;border-radius:9px;overflow:hidden;margin-bottom:14px"><div class="contract-bar-fill" title="Horas consumidas: '+horasTotalesContrato.toFixed(1)+'h" style="height:100%;width:'+consumidasPct+'%;background:#0033a0"></div></div>';
+    html += '<div style="flex:1;min-width:260px"><div title="Horas restantes: '+formatReportHours(horasRestantes)+'h" style="height:18px;background:#10b981;border-radius:9px;overflow:hidden;margin-bottom:14px"><div class="contract-bar-fill" title="Horas consumidas: '+formatReportHours(horasTotalesContrato)+'h" style="height:100%;width:'+consumidasPct+'%;background:#0033a0"></div></div>';
     html += '<div class="contract-metrics" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:#475569">';
     html += '<div style="--metric-color:#1e3a5f;display:grid;gap:4px"><span>'+contratoActualLabel+'</span><strong>'+horasContratadas.toFixed(1)+' h</strong></div>';
-    html += '<div style="--metric-color:#0033a0;display:grid;gap:4px"><span>Consumidas</span><strong>'+horasTotalesContrato.toFixed(1)+' h</strong></div>';
-    html += '<div style="--metric-color:#10b981;display:grid;gap:4px"><span>Restantes</span><strong>'+horasRestantes.toFixed(1)+' h</strong></div>';
+    html += '<div style="--metric-color:#0033a0;display:grid;gap:4px"><span>Consumidas</span><strong>'+formatReportHours(horasTotalesContrato)+' h</strong></div>';
+    html += '<div style="--metric-color:#10b981;display:grid;gap:4px"><span>Restantes</span><strong>'+formatReportHours(horasRestantes)+' h</strong></div>';
     html += '</div></div></div>';
   } else {
-    html += '<p style="font-size:13px;color:#64748b;margin:0">Pendiente definir el valor de horas contratadas en <strong>REPORTE_HORAS_CONTRATADAS</strong>. Horas totales acumuladas actuales: <strong>'+horasTotalesContrato.toFixed(1)+'h</strong>.</p>';
+    html += '<p style="font-size:13px;color:#64748b;margin:0">Pendiente definir el valor de horas contratadas en <strong>REPORTE_HORAS_CONTRATADAS</strong>. Horas totales acumuladas actuales: <strong>'+formatReportHours(horasTotalesContrato)+'h</strong>.</p>';
   }
   html += '<section class="reporte-contracts" style="margin-top:16px"><h3 style="font-size:16px;font-weight:700;color:#1e3a5f;margin:0 0 12px">Consumo por contrato</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">';
   contratos.forEach(contrato => {
     const pending = contrato.horas === null;
     const porcentajeContrato = pending ? 0 : Math.max(0, Math.min(100, contrato.porcentaje || 0));
     const horasLabel = pending ? 'Pendiente' : contrato.horas.toFixed(1) + ' h';
-    const consumoLabel = pending ? 'Consumo pendiente de definir' : contrato.consumidas.toFixed(1) + ' h consumidas';
+    const consumoLabel = pending ? 'Consumo pendiente de definir' : formatReportHours(contrato.consumidas) + ' h consumidas';
     const contractTrack = pending ? '#e2e8f0' : '#10b981';
     html += '<article style="border:1px solid #dbe4ef;border-radius:10px;background:#f8fafc;padding:14px 16px"><div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><div><div style="font-size:12px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:.03em">Contrato ' + contrato.numero + '</div><div style="font-size:20px;color:#1e3a5f;font-weight:800;margin-top:4px">' + horasLabel + '</div></div><strong style="font-size:18px;color:#0033a0">' + (pending ? '—' : porcentajeContrato.toFixed(1) + '%') + '</strong></div><div style="height:8px;background:' + contractTrack + ';border-radius:4px;overflow:hidden;margin:12px 0 9px">' + (pending ? '' : '<div class="contract-bar-fill" style="height:100%;width:' + porcentajeContrato + '%;background:#0033a0"></div>') + '</div><div style="font-size:12px;color:#475569">' + consumoLabel + '</div><div style="font-size:12px;color:#64748b;margin-top:4px">' + contrato.estado + '</div></article>';
   });
@@ -3101,32 +3244,35 @@ function exportReporte() {
   function cell(v) { return '<td style="padding:4px 8px;border:1px solid #ccc;font-size:11px">'+(v??'')+'</td>'; }
   function hcell(v) { return '<td style="padding:4px 8px;border:1px solid #ccc;font-size:11px;font-weight:700;background:#1e3a5f;color:#fff">'+(v??'')+'</td>'; }
   function val(k, m) { const locked = lockedBotHours(k, m); if (locked) return locked.completed; const r = getBotRows(k); if (!r) return 0; const h = calcBotHoursMonth(r, m); return h.completed + h.inProgress; }
-  let tbl = '<table><tr>'+hcell('Reporte de Horas de Desarrollo - '+filterLabel)+'</tr></table><br>';
+  const report = getDashboardHoursReport();
+  let tbl = '<table><tr>'+hcell('Reporte de Horas - '+filterLabel)+'</tr></table><br>';
   tbl += '<table><tr>'+hcell('Bloque')+hcell('Proyecto/Actividad')+hcell('Horas')+'</tr>';
   let gTotal = 0;
   // Desarrollo
   botK.forEach(k => { const h = botHours(k, filter); const t = h.completed + h.inProgress; if (t>0) { tbl += '<tr>'+cell('Desarrollo')+cell({nova:'NOVA',feli:'FELI',robotina:'ROBOTINA',googlenova:'Migracion Google - BOT NOVA'}[k])+cell(t.toFixed(1))+'</tr>'; gTotal += t; }});
   stFin.forEach(p => { const d = STATIC_MONTHLY[p.key]; if (!d) return; const t = filter !== 'all' ? (d[filter]||0) : months.reduce((s,m)=>s+(d[m]||0),0); if (t>0) { tbl += '<tr>'+cell('Desarrollo')+cell(p.name)+cell(t.toFixed(1))+'</tr>'; gTotal += t; }});
+  for (const [key, name] of Object.entries(ORION_PROJECT_NAMES)) {
+    const t = orionProjectHours(report, key, filter).total;
+    tbl += '<tr>'+cell(ReporteHoras.ORION_LABEL)+cell(name)+cell(t.toFixed(2))+'</tr>';
+    gTotal += t;
+  }
   const sopT = filter !== 'all' ? (STATIC_MONTHLY.soporte[filter]||0) : months.reduce((s,m)=>s+(STATIC_MONTHLY.soporte[m]||0),0);
   if (sopT>0) { tbl += '<tr>'+cell('Soporte')+cell('Soporte')+cell(sopT.toFixed(1))+'</tr>'; gTotal += sopT; }
   actK.forEach(k => { const t = filter !== 'all' ? (STATIC_MONTHLY[k][filter]||0) : months.reduce((s,m)=>s+(STATIC_MONTHLY[k][m]||0),0); if (t>0) { tbl += '<tr>'+cell('Actualización PDD')+cell(actualizLabels[k])+cell(t.toFixed(1))+'</tr>'; gTotal += t; }});
   actvK.forEach(k => { const t = filter !== 'all' ? (STATIC_MONTHLY[k][filter]||0) : months.reduce((s,m)=>s+(STATIC_MONTHLY[k][m]||0),0); if (t>0) { tbl += '<tr>'+cell('Actividades adicionales')+cell(actividadLabels[k])+cell(t.toFixed(1))+'</tr>'; gTotal += t; }});
-  tbl += '<tr><td style="padding:4px 8px;border:1px solid #ccc;font-size:11px;font-weight:700"></td><td style="padding:4px 8px;border:1px solid #ccc;font-size:11px;font-weight:700">TOTAL</td><td style="padding:4px 8px;border:1px solid #ccc;font-size:11px;font-weight:700">'+gTotal.toFixed(1)+'</td></tr></table>';
+  tbl += '<tr><td style="padding:4px 8px;border:1px solid #ccc;font-size:11px;font-weight:700"></td><td style="padding:4px 8px;border:1px solid #ccc;font-size:11px;font-weight:700">TOTAL</td><td style="padding:4px 8px;border:1px solid #ccc;font-size:11px;font-weight:700">'+formatReportHours(gTotal)+'</td></tr></table>';
   if (filter === 'all') {
-    tbl += '<br><table><tr>'+hcell('Mes')+hcell('Desarrollo')+hcell('Soporte')+hcell('Actualización PDD')+hcell('Actividades adicionales')+hcell('Total')+'</tr>';
-    months.forEach(m => {
-      const des = botK.reduce((s,k)=>{const h=botHours(k,m);return s+roundHours(h.completed+h.inProgress);},0) + stFin.reduce((s,p)=>{const d=STATIC_MONTHLY[p.key];return s+(d?d[m]||0:0);},0);
-      const sop = STATIC_MONTHLY.soporte[m]||0;
-      const act = actK.reduce((s,k)=>s+(STATIC_MONTHLY[k][m]||0),0);
-      const av = actvK.reduce((s,k)=>s+(STATIC_MONTHLY[k][m]||0),0);
-      const tot = des+sop+act+av;
-      tbl += '<tr>'+cell(monthNames[parseInt(m.split('-')[1])-1]+' '+m.split('-')[0])+cell(des.toFixed(1))+cell(sop.toFixed(1))+cell(act.toFixed(1))+cell(av.toFixed(1))+cell(tot.toFixed(1))+'</tr>';
+    tbl += '<br><table><tr>'+hcell('Mes')+hcell('Desarrollo')+hcell(ReporteHoras.ORION_LABEL)+hcell('Soporte')+hcell('Actualización PDD')+hcell('Actividades adicionales')+hcell('Total')+'</tr>';
+    report.mensuales.forEach(row => {
+      const [year, month] = row.month.split('-');
+      tbl += '<tr>'+cell(monthNames[Number(month)-1]+' '+year)
+        + ['desarrollo','migracionOrion','soporte','actualizacion','actividades','total'].map(key => cell(formatReportHours(row[key] || 0))).join('')+'</tr>';
     });
     tbl += '</table>';
   }
   const style = '<style>td{font-family:Arial,sans-serif}br{font-family:Arial,sans-serif}</style>';
   const blob = new Blob(['\uFEFF'+style+tbl], { type: 'application/vnd.ms-excel;charset=utf-8' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Reporte_Horas_Desarrollo_'+(filter==='all'?'Todos_los_meses':filter)+'.xls'; a.click(); URL.revokeObjectURL(a.href);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Reporte_Horas_'+(filter==='all'?'Todos_los_meses':filter)+'.xls'; a.click(); URL.revokeObjectURL(a.href);
 }
 function execAdminCmd(cmd) {
   const parts = cmd.split(/\s+/);
@@ -3479,6 +3625,8 @@ async function initializeDashboard() {
   if (IS_SERVER) {
     applyRobotinaLatestOverrides();
     saveState();
+  } else {
+    refreshReporteHorasFromCurrentState();
   }
   try {
     await restoreSupportHtml();
@@ -3490,6 +3638,19 @@ async function initializeDashboard() {
   if (document.querySelector('#tab-resumen.active, #tab-reporte.active')) renderReporte();
 }
 initializeDashboard();
+let renderedMigrationCutoff = migrationCutoffDate();
+function refreshMigrationDay() {
+  const cutoff = migrationCutoffDate();
+  if (!dashboardReady || cutoff === renderedMigrationCutoff) return;
+  renderedMigrationCutoff = cutoff;
+  refreshReporteHorasFromCurrentState();
+  renderAll();
+  renderReporte();
+}
+setInterval(refreshMigrationDay, 60_000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) refreshMigrationDay();
+});
 function openTab(id, section = 'desarrollo') {
   if (id === 'tab-avance') prepareCardPercentages();
   activateSection(section);

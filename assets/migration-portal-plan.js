@@ -1,0 +1,354 @@
+// Snapshot of the portal's project and task exports.
+const MIGRATION_PORTAL_PLAN = {
+  "alpinacore": {
+    "owner": "Equipo Orión",
+    "progress": 93.0,
+    "status": "En curso",
+    "budget": 17.6,
+    "tasks": [
+      {
+        "phase": "Construcción",
+        "task": "Logs y ACI",
+        "hours": 1.15,
+        "start": "2026-12-10",
+        "end": "2026-12-10",
+        "owner": "Mario Paz",
+        "progress": 100.0
+      },
+      {
+        "phase": "Construcción",
+        "task": "Cliente SAP GUI (sesión, login, esperas)",
+        "hours": 4.6,
+        "start": "2026-12-10",
+        "end": "2026-12-10",
+        "owner": "Mario Paz",
+        "progress": 100.0
+      },
+      {
+        "phase": "Construcción",
+        "task": "Base: estructura, config, credenciales y errores",
+        "hours": 3.45,
+        "start": "2026-12-10",
+        "end": "2026-12-11",
+        "owner": "Mario Paz",
+        "progress": 100.0
+      },
+      {
+        "phase": "Construcción",
+        "task": "Correo: lectura y notificador",
+        "hours": 3.45,
+        "start": "2026-12-11",
+        "end": "2026-12-11",
+        "owner": "Mario Paz",
+        "progress": 100.0
+      },
+      {
+        "phase": "Pruebas unitarias",
+        "task": "Pruebas unitarias del núcleo",
+        "hours": 4.14,
+        "start": "2026-12-11",
+        "end": "2026-12-14",
+        "owner": "Mario Paz",
+        "progress": 100.0
+      }
+    ]
+  },
+  "novapython": {
+    "owner": "Equipo Orión",
+    "progress": 0.0,
+    "status": "Sin iniciar",
+    "budget": 64.4,
+    "undatedTasks": [
+      { "phase": "Pruebas con el cliente", "task": "Pruebas funcionales con el cliente", "hours": 4.6 },
+      { "phase": "Entrega", "task": "Despliegue, estabilización y entrega", "hours": 12.66 }
+    ],
+    "tasks": [
+      {
+        "phase": "Análisis",
+        "task": "Análisis y diseño",
+        "hours": 5.18,
+        "start": "2026-12-10",
+        "end": "2026-12-10",
+        "owner": "Laura Quintero",
+        "progress": 0.0
+      },
+      {
+        "phase": "Construcción",
+        "task": "Orquestación, cola y excepciones (HU05, HU06)",
+        "hours": 7.48,
+        "start": "2026-12-11",
+        "end": "2026-12-14",
+        "owner": "Laura Quintero",
+        "progress": 0.0
+      },
+      {
+        "phase": "Construcción",
+        "task": "SAP VA01 · nota por SKU",
+        "hours": 4.6,
+        "start": "2026-12-14",
+        "end": "2026-12-15",
+        "owner": "Laura Quintero",
+        "progress": 0.0
+      },
+      {
+        "phase": "Construcción",
+        "task": "SAP VA02 · nota por familia",
+        "hours": 4.6,
+        "start": "2026-12-15",
+        "end": "2026-12-15",
+        "owner": "Laura Quintero",
+        "progress": 0.0
+      },
+      {
+        "phase": "Construcción",
+        "task": "SAP ZSD_NC_VALOR · nota por familia",
+        "hours": 4.6,
+        "start": "2026-12-15",
+        "end": "2026-12-16",
+        "owner": "Laura Quintero",
+        "progress": 0.0
+      },
+      {
+        "phase": "Construcción",
+        "task": "Correo y aprobación (HU02, HU03)",
+        "hours": 2.88,
+        "start": "2026-12-16",
+        "end": "2026-12-16",
+        "owner": "Laura Quintero",
+        "progress": 0.0
+      },
+      {
+        "phase": "Construcción",
+        "task": "Excel y homologación (HU04)",
+        "hours": 2.88,
+        "start": "2026-12-16",
+        "end": "2026-12-16",
+        "owner": "Laura Quintero",
+        "progress": 0.0
+      },
+      {
+        "phase": "Construcción",
+        "task": "SAP VF01 · facturación",
+        "hours": 2.3,
+        "start": "2026-12-16",
+        "end": "2026-12-17",
+        "owner": "Laura Quintero",
+        "progress": 0.0
+      },
+      {
+        "phase": "Construcción",
+        "task": "Cierre operativo (HU07)",
+        "hours": 1.15,
+        "start": "2026-12-17",
+        "end": "2026-12-17",
+        "owner": "Laura Quintero",
+        "progress": 0.0
+      },
+      {
+        "phase": "Pruebas unitarias",
+        "task": "Pruebas unitarias",
+        "hours": 4.14,
+        "start": "2026-12-17",
+        "end": "2026-12-17",
+        "owner": "Laura Quintero",
+        "progress": 0.0
+      }
+    ]
+  },
+  "lamonitapython": {
+    "owner": "Equipo Orión",
+    "progress": 0.0,
+    "status": "Sin iniciar",
+    "budget": 64.1,
+    "undatedTasks": [
+      { "phase": "Pruebas con el cliente", "task": "Pruebas funcionales con el cliente", "hours": 4.6 },
+      { "phase": "Entrega", "task": "Despliegue, estabilización y entrega", "hours": 12.66 }
+    ],
+    "tasks": [
+      {
+        "phase": "Análisis",
+        "task": "Análisis y diseño",
+        "hours": 5.18,
+        "start": "2026-12-17",
+        "end": "2026-12-18",
+        "owner": "Laura Quintero",
+        "progress": 0.0
+      },
+      {
+        "phase": "Construcción",
+        "task": "Orquestación, config y excepciones",
+        "hours": 6.91,
+        "start": "2026-12-18",
+        "end": "2026-12-21",
+        "owner": "Laura Quintero",
+        "progress": 0.0
+      },
+      {
+        "phase": "Construcción",
+        "task": "SAP VA01 · crear pedido (HU06.1)",
+        "hours": 5.18,
+        "start": "2026-12-21",
+        "end": "2026-12-22",
+        "owner": "Laura Quintero",
+        "progress": 0.0
+      },
+      {
+        "phase": "Construcción",
+        "task": "Ambiente, validación de archivo y estructura (HU02–HU04)",
+        "hours": 4.03,
+        "start": "2026-12-22",
+        "end": "2026-12-22",
+        "owner": "Laura Quintero",
+        "progress": 0.0
+      },
+      {
+        "phase": "Construcción",
+        "task": "7 formatos PDF · canal Droguerías",
+        "hours": 4.03,
+        "start": "2026-12-22",
+        "end": "2026-12-23",
+        "owner": "Laura Quintero",
+        "progress": 0.0
+      },
+      {
+        "phase": "Construcción",
+        "task": "7 formatos PDF · canal Institucional",
+        "hours": 4.03,
+        "start": "2026-12-23",
+        "end": "2026-12-23",
+        "owner": "Laura Quintero",
+        "progress": 0.0
+      },
+      {
+        "phase": "Construcción",
+        "task": "SAP VA02 · cancelar, cierre y ACI (HU06.2, HU07, HU08)",
+        "hours": 3.45,
+        "start": "2026-12-23",
+        "end": "2026-12-24",
+        "owner": "Laura Quintero",
+        "progress": 0.0
+      },
+      {
+        "phase": "Construcción",
+        "task": "Extracción Excel y homologación (HU05)",
+        "hours": 1.73,
+        "start": "2026-12-24",
+        "end": "2026-12-24",
+        "owner": "Laura Quintero",
+        "progress": 0.0
+      },
+      {
+        "phase": "Pruebas unitarias",
+        "task": "Pruebas unitarias",
+        "hours": 4.84,
+        "start": "2026-12-24",
+        "end": "2026-12-24",
+        "owner": "Laura Quintero",
+        "progress": 0.0
+      }
+    ]
+  },
+  "felipython": {
+    "owner": "Equipo Orión",
+    "progress": 0.0,
+    "status": "Sin iniciar",
+    "budget": 73.9,
+    "undatedTasks": [
+      { "phase": "Pruebas con el cliente", "task": "Pruebas funcionales con el cliente", "hours": 4.6 },
+      { "phase": "Entrega", "task": "Despliegue, estabilización y entrega", "hours": 12.66 }
+    ],
+    "tasks": [
+      {
+        "phase": "Análisis",
+        "task": "Análisis y diseño",
+        "hours": 5.18,
+        "start": "2026-12-14",
+        "end": "2026-12-14",
+        "owner": "Mario Paz",
+        "progress": 0.0
+      },
+      {
+        "phase": "Construcción",
+        "task": "Temp, orquestación, reglas y notificaciones",
+        "hours": 14.39,
+        "start": "2026-12-14",
+        "end": "2026-12-16",
+        "owner": "Mario Paz",
+        "progress": 0.0
+      },
+      {
+        "phase": "Construcción",
+        "task": "SAP NWBC: login y descarga (HU2)",
+        "hours": 6.91,
+        "start": "2026-12-16",
+        "end": "2026-12-17",
+        "owner": "Mario Paz",
+        "progress": 0.0
+      },
+      {
+        "phase": "Construcción",
+        "task": "Costos, ACI y trazabilidad (HU7)",
+        "hours": 6.91,
+        "start": "2026-12-17",
+        "end": "2026-12-18",
+        "owner": "Mario Paz",
+        "progress": 0.0
+      },
+      {
+        "phase": "Construcción",
+        "task": "Validación del insumo (HU2)",
+        "hours": 3.45,
+        "start": "2026-12-18",
+        "end": "2026-12-18",
+        "owner": "Mario Paz",
+        "progress": 0.0
+      },
+      {
+        "phase": "Construcción",
+        "task": "MM01 · creación y reglas por vista (HU3)",
+        "hours": 2.3,
+        "start": "2026-12-18",
+        "end": "2026-12-18",
+        "owner": "Mario Paz",
+        "progress": 0.0
+      },
+      {
+        "phase": "Construcción",
+        "task": "MM01 · extensión por centros (HU6)",
+        "hours": 2.3,
+        "start": "2026-12-18",
+        "end": "2026-12-21",
+        "owner": "Mario Paz",
+        "progress": 0.0
+      },
+      {
+        "phase": "Construcción",
+        "task": "MBC1 y MMSC (HU4, HU5)",
+        "hours": 1.73,
+        "start": "2026-12-21",
+        "end": "2026-12-21",
+        "owner": "Mario Paz",
+        "progress": 0.0
+      },
+      {
+        "phase": "Construcción",
+        "task": "Identificación del caso en Gmail (HU1)",
+        "hours": 1.15,
+        "start": "2026-12-21",
+        "end": "2026-12-21",
+        "owner": "Mario Paz",
+        "progress": 0.0
+      },
+      {
+        "phase": "Pruebas unitarias",
+        "task": "Pruebas unitarias",
+        "hours": 4.84,
+        "start": "2026-12-21",
+        "end": "2026-12-22",
+        "owner": "Mario Paz",
+        "progress": 0.0
+      }
+    ]
+  }
+};
+if (typeof module === 'object' && module.exports) module.exports = MIGRATION_PORTAL_PLAN;

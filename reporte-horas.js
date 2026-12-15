@@ -3,7 +3,8 @@
   else root.ReporteHoras = factory();
 })(typeof self !== 'undefined' ? self : this, function() {
   const DEFAULT_HORAS_CONTRATADAS = 4320;
-  const BOT_KEYS = ['nova', 'feli', 'robotina', 'googlenova', 'novapython', 'felipython', 'lamonitapython'];
+  const BOT_KEYS = ['nova', 'feli', 'robotina', 'googlenova'];
+  const ORION_LABEL = 'Migración Orión';
   const ACTUALIZ_KEYS = ['actualizacion_feli', 'actualizacion_robotina', 'actualizacion_optimus', 'actualizacion_lamonita', 'actualizacion_horasextra'];
   const ACTIVIDAD_KEYS = ['actividad_dudas_feli', 'actividad_dudas_nova', 'actividad_api_robotina', 'actividad_api_success_robotina', 'actividad_ajustes_nova', 'actividad_estimacion', 'actividad_infra', 'actividad_correos_feli', 'actividad_f2_lamonita', 'actividad_entendimiento_lamonita_f2', 'actividad_pdd_lamonita_2_bajas', 'actividad_levantamiento_lamonita_2_bajas', 'actividad_revision_ajuste_da_robotina', 'actividad_validacion_api_robotina', 'actividad_ciberseguridad_robotina', 'actividad_ssff_robotina', 'actividad_robotina_mesa', 'actividad_gd_robotina', 'actividad_revision_proceso_robotina', 'actividad_revision_usuarios_retail'];
 
@@ -144,12 +145,74 @@
     return { completed, inProgress };
   }
 
+  function portalDateKey(date) {
+    return [date.getFullYear(), date.getMonth() + 1, date.getDate()].map((n, i) => String(n).padStart(i ? 2 : 4, '0')).join('-');
+  }
+
+  function migrationCutoffDate(now = new Date()) {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
+      timeZone:'America/Bogota', year:'numeric', month:'2-digit', day:'2-digit'
+    }).formatToParts(now).map(part => [part.type, part.value]));
+    return parts.year + '-' + parts.month + '-' + parts.day;
+  }
+
+  function portalTaskStatus(task, cutoff) {
+    if (!task.start || !task.end) return 'pending';
+    return task.end < cutoff ? 'done' : task.start <= cutoff ? 'inProgress' : 'pending';
+  }
+
+  function migrationHoursAtCutoff(tasks, dates, cutoff, onAllocation = () => {}) {
+    const planned = tasks.filter(task => task.start && task.end)
+      .sort((a, b) => a.start.localeCompare(b.start))
+      .map(task => ({ task, pending: Math.round(task.hours * 100), allocated: 0 }));
+    for (const date of dates) {
+      const day = portalDateKey(date);
+      if (day > cutoff || !date.getDay() || date.getDay() === 6 || /-12-(08|25)$/.test(day)) continue;
+      let remaining = 800;
+      for (const entry of planned) {
+        if (!remaining) break;
+        const { task } = entry;
+        if (day < task.start || day > task.end || !entry.pending) continue;
+        const hours = Math.min(entry.pending, remaining);
+        entry.pending -= hours;
+        entry.allocated += hours;
+        remaining -= hours;
+        onAllocation(task, date, hours);
+      }
+    }
+    return new Map(planned.map(entry => [entry.task, entry.allocated]));
+  }
+
+  function migrationHoursByProject(plan, dates, cutoff) {
+    return Object.fromEntries(Object.entries(plan).map(([key, project]) => {
+      const monthly = {};
+      migrationHoursAtCutoff(project.tasks, dates, cutoff, (task, day, hours) => {
+        const status = portalTaskStatus(task, cutoff);
+        if (status === 'pending') return;
+        const month = day.getFullYear() + '-' + (day.getMonth() + 1);
+        const entry = monthly[month] ||= { completed:0, inProgress:0 };
+        entry[status === 'done' ? 'completed' : 'inProgress'] += hours;
+      });
+      const total = { completed:0, inProgress:0 };
+      for (const entry of Object.values(monthly)) {
+        total.completed += entry.completed;
+        total.inProgress += entry.inProgress;
+        entry.completed /= 100;
+        entry.inProgress /= 100;
+        entry.total = (Math.round(entry.completed * 100) + Math.round(entry.inProgress * 100)) / 100;
+      }
+      return [key, { completed:total.completed / 100, inProgress:total.inProgress / 100, total:(total.completed + total.inProgress) / 100, monthly }];
+    }));
+  }
+
   function calculateReporteHoras(input) {
     const dates = (input.ganttDates || []).map(toDate).filter(Boolean);
     const now = toDate(input.now || new Date());
     const staticMonthly = input.staticMonthly || {};
     const proyectos = input.proyectos || [];
     const ganttRows = input.ganttRows || {};
+    const migracionProyectos = migrationHoursByProject(input.migrationPlan || {}, dates,
+      input.migrationCutoff || (input.now ? portalDateKey(now) : migrationCutoffDate()));
     const contratadas = input.contratadas || DEFAULT_HORAS_CONTRATADAS;
     const monthOptions = getMonthOptions(dates, now);
     const getBotRows = key => ganttRows[key] || null;
@@ -185,6 +248,7 @@
     };
     // Mantener el mismo criterio del reporte: cada mes se cierra a un decimal antes de sumar.
     const roundReport = value => Number(value.toFixed(1));
+    const toCentsPrecision = value => Number(value.toFixed(2));
     const monthlyBlocks = monthOptions.map(m => {
       const desarrollo = BOT_KEYS.reduce((t, k) => {
         const h = botHours(k, m);
@@ -193,7 +257,9 @@
       const soporte = staticMonthly.soporte ? (staticMonthly.soporte[m] || 0) : 0;
       const actualizacion = ACTUALIZ_KEYS.reduce((t, k) => t + ((staticMonthly[k] && staticMonthly[k][m]) || 0), 0);
       const actividades = ACTIVIDAD_KEYS.reduce((t, k) => t + ((staticMonthly[k] && staticMonthly[k][m]) || 0), 0);
-      return { month: m, desarrollo, soporte, actualizacion, actividades, total: desarrollo + soporte + actualizacion + actividades };
+      const migrationCents = Object.values(migracionProyectos).reduce((sum, project) => sum + Math.round((project.monthly[m]?.total || 0) * 100), 0);
+      const migracionOrion = migrationCents / 100;
+      return { month: m, desarrollo, migracionOrion, soporte, actualizacion, actividades, total: toCentsPrecision(desarrollo + migracionOrion + soporte + actualizacion + actividades) };
     });
     // El Gantt vigente de Robotina incluye el 26-Aug-26 con 8 h de UAT;
     // el estado persistido ya contabiliza 4 h de ese corte, por eso se reconcilian 4 h netas.
@@ -241,17 +307,17 @@
     const desarrolloRaw = monthlyBlocks.reduce((t, m) => t + m.desarrollo + m.actualizacion + m.actividades, 0);
     const soporteRaw = monthlyBlocks.reduce((t, m) => t + m.soporte, 0);
     const consumidasRaw = monthlyBlocks.reduce((t, m) => t + m.total, 0);
-    const consumidas = Number(consumidasRaw.toFixed(1));
-    const restantes = Number(Math.max(0, contratadas - consumidasRaw).toFixed(1));
+    const consumidas = toCentsPrecision(consumidasRaw);
+    const restantes = toCentsPrecision(Math.max(0, contratadas - consumidasRaw));
     const porcentaje = contratadas > 0 ? Number(Math.min(100, (consumidasRaw / contratadas) * 100).toFixed(1)) : 0;
     const segundoContratoHoras = 1300;
-    const segundoContratoConsumidas = Number(Math.min(segundoContratoHoras, Math.max(0, consumidasRaw - contratadas)).toFixed(1));
+    const segundoContratoConsumidas = toCentsPrecision(Math.min(segundoContratoHoras, Math.max(0, consumidasRaw - contratadas)));
     const contratos = [
-      { numero: 1, horas: contratadas, consumidas: Number(Math.min(contratadas, consumidasRaw).toFixed(1)), porcentaje: Number(Math.min(100, (consumidasRaw / contratadas) * 100).toFixed(1)), estado: 'Consumido en su totalidad' },
+      { numero: 1, horas: contratadas, consumidas: toCentsPrecision(Math.min(contratadas, consumidasRaw)), porcentaje: Number(Math.min(100, (consumidasRaw / contratadas) * 100).toFixed(1)), estado: 'Consumido en su totalidad' },
       { numero: 2, horas: segundoContratoHoras, consumidas: segundoContratoConsumidas, porcentaje: Number(((segundoContratoConsumidas / segundoContratoHoras) * 100).toFixed(1)), estado: 'Horas hasta diciembre de 2026' },
       { numero: 3, horas: null, consumidas: null, porcentaje: null, estado: 'Pendiente' }
     ];
-    const bloques = { Desarrollo: Number(monthlyBlocks.reduce((t, m) => t + m.desarrollo, 0).toFixed(1)), Soporte: Number(soporteRaw.toFixed(1)), 'Actualización PDD': Number(monthlyBlocks.reduce((t, m) => t + m.actualizacion, 0).toFixed(1)), 'Actividades adicionales': Number(monthlyBlocks.reduce((t, m) => t + m.actividades, 0).toFixed(1)) };
+    const bloques = { Desarrollo: toCentsPrecision(monthlyBlocks.reduce((t, m) => t + m.desarrollo, 0)), [ORION_LABEL]: toCentsPrecision(monthlyBlocks.reduce((t, m) => t + m.migracionOrion, 0)), Soporte: toCentsPrecision(soporteRaw), 'Actualización PDD': toCentsPrecision(monthlyBlocks.reduce((t, m) => t + m.actualizacion, 0)), 'Actividades adicionales': toCentsPrecision(monthlyBlocks.reduce((t, m) => t + m.actividades, 0)) };
     const bots = {};
     BOT_KEYS.forEach(key => {
       const h = botHours(key, 'all');
@@ -262,8 +328,9 @@
       bots.robotina.inProgress = Number(robotinaInProgress.toFixed(2));
       bots.robotina.total = Number((robotinaExecuted + robotinaInProgress).toFixed(2));
       bots.robotina.monthly = robotinaMonthly;
-    }    return { contratadas, consumidas, restantes, porcentaje, contratos, desarrollo: Number(desarrolloRaw.toFixed(1)), soporte: Number(soporteRaw.toFixed(1)), bloques, mensuales: monthlyBlocks, bots };
+    }
+    return { contratadas, consumidas, restantes, porcentaje, contratos, desarrollo: Number(desarrolloRaw.toFixed(1)), soporte: Number(soporteRaw.toFixed(1)), bloques, mensuales: monthlyBlocks, bots, migracionProyectos };
   }
 
-  return { calculateReporteHoras };
+  return { calculateReporteHoras, migrationHoursAtCutoff, migrationHoursByProject, migrationCutoffDate, portalTaskStatus, portalDateKey, ORION_LABEL };
 });

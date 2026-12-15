@@ -714,3 +714,29 @@ Pruebas Python:
 - Se publica el HTML de soporte cargado en el 3000, con seis registros adicionales de diciembre que suman **9.0 h**.
 - Se sincronizan las horas mensuales de soporte y el resumen desde `/api/data`: diciembre queda en **12.5 h de soporte** y **52.0 h totales**. El acumulado queda en **4584.6 h** y el Contrato 2 en **264.6 h consumidas (20.4%)**.
 - Se actualizan las versiones del HTML de soporte y del estado público. No se modifican los cronogramas.
+
+## Migración Orión: cronogramas y reporte de horas (2026-12-14)
+
+- Los cuatro Gantt leen la copia local del portal en `assets/migration-portal-plan.js`, preparada a partir del HTML original y los CSV de avance y tareas. No hay sincronización automática con el artefacto.
+- Los Gantt mantienen el detalle y las horas del HTML. Las pruebas con el cliente y el despliegue, cuando no tienen fecha en la fuente, aparecen sin barra ni fecha inventada. La fila **Total** usa las horas del plan, que incluyen gestión y margen; no representa únicamente la suma de las tareas detalladas. La tarjeta usa una cifra distinta: **Ejecutadas + En curso**.
+- El responsable de los cuatro proyectos es **Equipo Orión**; los responsables individuales de cada tarea se conservan. Las tarjetas muestran **Entrega** con el fin de la última tarea calendarizada. Esta fecha no implica salida a producción.
+
+| Gantt | Inicio | Entrega calendarizada | Total del plan | Horas al corte del 14 dic. |
+| --- | --- | --- | ---: | ---: |
+| Núcleo común | 10 dic. | 14 dic. | 17.60 | 16.79 |
+| Nova | 10 dic. | 17 dic. | 64.40 | 17.26 |
+| Feli | 14 dic. | 22 dic. | 73.90 | 8.00 |
+| La Monita | 17 dic. | 24 dic. | 64.10 | 0.00 |
+
+- `reporte-horas.js` comparte el cálculo entre las tarjetas y `/api/data`: se asignan hasta **8 horas planificadas por día hábil y proyecto**, sin contar días futuros al corte de Bogotá. En los cuatro Gantt, incluido el Núcleo común, las tareas que terminaron antes del corte se muestran finalizadas, las que abarcan el día de corte en curso y las futuras o sin fecha pendientes. El dashboard comprueba el cambio de día automáticamente.
+- **Migración Orión** aparece como bloque propio en la distribución, las barras mensuales, el reporte, la exportación a Excel y el correo de consumo. No se vuelve a sumar en **Desarrollo**; sí forma parte del consumo general. Las barras mensuales desglosan los cinco frentes y la curva conserva el total mensual. En el bloque Orión, las barras individuales reflejan el avance general; el filtro mensual cambia las horas mostradas sin alterar el avance.
+- Diciembre registra **94.05 h**: Desarrollo **39.00 h**, Migración Orión **42.05 h**, Soporte **12.50 h**, Actualización PDD **0.00 h** y Actividades adicionales **0.50 h**. La API, la gráfica y el Excel conservan los centésimos sin redondear el resultado a una décima.
+- Validación del cálculo: `node --test reporte-horas-orion.test.js`.
+
+## Corte del 15 de diciembre de 2026 y sincronización pública
+
+- Robotina: se añaden **2 h** de elaboración de documentación el 15 de diciembre. La tarea queda en **38.43 h** acumuladas. Aprobación y entrega pasan al 16, salida a producción al 17 y estabilización del 18 al 24 de diciembre.
+- **Pruebas UAT (277.8 h)** y **Empalme Nuevo desarrollador (24 h)** figuran como ejecutadas. El cambio de estado no suma horas nuevas; las 2 h de documentación sí se incorporan al corte de diciembre.
+- La tarjeta de Robotina muestra **79%**: promedio redondeado hacia abajo de Estructura Base (**100%**), Gestión de Usuarios (**97%**) y Cierre (**42%**).
+- El **Núcleo común** se cierra automáticamente al pasar su fecha de fin y queda primero en **Finalizados**, con **16.79 h ejecutadas**. Optimus, La Monita y Horas Extra quedan al final, en un grupo de tarjetas compactas.
+- Se sincroniza `public-state.json` con el 3000. Al corte del 15 de diciembre, el resumen registra **112.05 h** en diciembre, **58.05 h** de ellas en **Migración Orión**, y **4644.65 h** acumuladas. GitHub Pages recalcula el reporte con los datos publicados al abrir el dashboard y al cambiar el día.

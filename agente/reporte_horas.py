@@ -30,6 +30,10 @@ def write_atomic(path, content):
         f.write(content)
     os.replace(tmp_path, path)
 
+def format_hours(hours):
+    value = f"{float(hours):.2f}"
+    return value[:-1] if value.endswith("0") else value
+
 def progress_bar(percent, height):
     width = min(100, max(0, percent))
     cells = ""
@@ -48,7 +52,7 @@ def metric_cell(label, hours, color):
         '<td width="33%" valign="top" bgcolor="#f4f7fa" '
         f'style="padding:11px 8px;border-top:3px solid {color};border-right:2px solid #ffffff;">'
         f'<div style="font-size:12px;color:#435973">{label}</div>'
-        f'<strong style="font-size:17px;color:#192e49">{hours:.1f} h</strong></td>'
+        f'<strong style="font-size:17px;color:#192e49">{format_hours(hours)} h</strong></td>'
     )
 
 
@@ -57,7 +61,7 @@ def block_cell(label, hours):
         '<td width="50%" valign="top" bgcolor="#f4f7fa" '
         'style="padding:8px;border:2px solid #ffffff;">'
         f'<div style="font-size:12px;color:#435973">{label}</div>'
-        f'<strong style="font-size:15px;color:#192e49">{hours:.1f} h</strong></td>'
+        f'<strong style="font-size:15px;color:#192e49">{format_hours(hours)} h</strong></td>'
     )
 
 
@@ -76,7 +80,7 @@ def contract_card(contract):
         f'<div style="font-size:12px;color:#435973;font-weight:700">CONTRATO {number}</div>'
         f'<div style="font-size:17px;color:#192e49;font-weight:700;margin:4px 0 8px">{float(contract["horas"]):.1f} h · {percent:.1f}%</div>'
         f'{progress_bar(percent if contract["horas"] else 0, 8)}'
-        f'<div style="font-size:13px;color:#192e49;margin:8px 0 3px">{float(contract.get("consumidas", 0)):.1f} h consumidas</div>'
+        f'<div style="font-size:13px;color:#192e49;margin:8px 0 3px">{format_hours(contract.get("consumidas", 0))} h consumidas</div>'
         f'<div style="font-size:12px;color:#435973">{state}</div>'
         '</td></tr></table></td></tr></table></div><!--[if mso]></td><![endif]-->'
     )
@@ -135,13 +139,14 @@ try:
     pct = (total / contratadas) * 100
     bloques = rh.get("bloques", {})
     desarrollo = float(bloques.get("Desarrollo", rh.get("desarrollo", 0)))
+    migracion_orion = float(bloques.get("Migración Orión", 0))
     soporte = float(bloques.get("Soporte", rh.get("soporte", 0)))
     actualizacion = float(bloques.get("Actualización PDD", 0))
     actividades = float(bloques.get("Actividades adicionales", 0))
 
     if contratadas <= 0:
         raise Exception("La API no devolvio reporteHoras.contratadas valido")
-    bloques_total = sum(float(bloques.get(k, 0)) for k in ("Desarrollo", "Soporte", "Actualización PDD", "Actividades adicionales"))
+    bloques_total = desarrollo + migracion_orion + soporte + actualizacion + actividades
     if abs(bloques_total - total_global) > 0.05:
         raise Exception("El desglose de bloques no coincide con reporteHoras.consumidas")
 
@@ -223,6 +228,7 @@ try:
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
 <tr>{block_cell("Desarrollo", desarrollo)}{block_cell("Soporte", soporte)}</tr>
 <tr>{block_cell("Actualización PDD", actualizacion)}{block_cell("Actividades adicionales", actividades)}</tr>
+<tr>{block_cell("Migración Orión", migracion_orion)}<td></td></tr>
 </table>
 <h2 style="font-size:16px;color:#192e49;margin:18px 0 5px">Consumo por contrato</h2>
 {contract_cards_html}
@@ -252,8 +258,8 @@ try:
     with open(archivo_html, "r", encoding="utf-8") as f:
         html_generado = f.read()
     valores_esperados = [
-        "%.1f h" % total,
-        "%.1f h" % restantes,
+        format_hours(total) + " h",
+        format_hours(restantes) + " h",
         "Consumo por contrato",
         "%.1f h" % desarrollo,
         "%.1f h" % soporte,

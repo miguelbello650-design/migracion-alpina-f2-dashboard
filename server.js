@@ -4,6 +4,7 @@ const path = require('path');
 const { exec } = require('child_process');
 const db = require('./db');
 const { calculateReporteHoras } = require('./reporte-horas');
+const migrationPlan = require('./assets/migration-portal-plan');
 
 const PORT = 3000;
 const ROOT = process.cwd();
@@ -88,6 +89,7 @@ const server = http.createServer((req, res) => {
       staticMonthly: data.staticMonthly,
       proyectos: data.proyectos,
       ganttDates: reportDates(data.ganttDates),
+      migrationPlan,
       contratadas: 4320
     });
     res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store, no-cache, must-revalidate', 'Pragma': 'no-cache', 'Expires': '0' });
