@@ -740,3 +740,12 @@ Pruebas Python:
 - La tarjeta de Robotina muestra **79%**: promedio redondeado hacia abajo de Estructura Base (**100%**), Gestión de Usuarios (**97%**) y Cierre (**42%**).
 - El **Núcleo común** se cierra automáticamente al pasar su fecha de fin y queda primero en **Finalizados**, con **16.79 h ejecutadas**. Optimus, La Monita y Horas Extra quedan al final, en un grupo de tarjetas compactas.
 - Se sincroniza `public-state.json` con el 3000. Al corte del 15 de diciembre, el resumen registra **112.05 h** en diciembre, **58.05 h** de ellas en **Migración Orión**, y **4644.65 h** acumuladas. GitHub Pages recalcula el reporte con los datos publicados al abrir el dashboard y al cambiar el día.
+
+## Avance y entregas de Migración Orión (2026-12-15)
+
+- Se incorporó el avance general del portal del 15 de diciembre: **Núcleo común 100%**, **Nova 19%**, **Feli 11%** y **La Monita 25%**. En las tarjetas, las tareas cerradas al corte cuentan al 100% dentro de su fase; los Gantt muestran solo el nombre de cada tarea en la columna de actividades.
+- Se añadió **Gestiones internas de la migración** a los cuatro Gantt por la diferencia exacta entre la suma de tareas y el plan: **0.81 h** del Núcleo común, **7.33 h** de Nova, **7.48 h** de Feli y **7.46 h** de La Monita. Esas horas no tienen fecha y se integran en las horas de la tarjeta solo al finalizar el Gantt; no se cargan al consumo contractual.
+- Se calendarizaron las pruebas con el cliente (**4.60 h**) y el despliegue, estabilización y entrega (**12.66 h**) de cada migración, respetando el tope de **8 h por día hábil y proyecto**. Los responsables son **Mario Paz / Equipo Alpina** en Feli y **Laura Quintero / Equipo Alpina** en Nova y La Monita.
+- La Monita se reprogramó desde el **10 de diciembre**. Las fechas de entrega vigentes quedan así: **Núcleo común 14**, **Nova 21**, **La Monita 21** y **Feli 24 de diciembre**.
+- El Núcleo común queda primero en **Finalizados**, sin sección inferior de tareas en curso y con **17.6 h** en su tarjeta. El consumo al corte conserva **16.79 h** programadas para su ejecución.
+- Se reemplazó el corte público anterior por el estado vigente del 3000: **137.32 h** en diciembre, incluidas **83.32 h** de Migración Orión, **4669.92 h** acumuladas y **349.92 h** consumidas del Contrato 2.
