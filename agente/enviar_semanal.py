@@ -1,331 +1,242 @@
-print("Script semanal iniciado...", flush=True)
-
-import sys
-import os
+import argparse
 import json
+import sys
 import traceback
-import getpass
-import html as html_escape
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
+from html import escape
+from pathlib import Path
+from urllib.request import Request, urlopen
 
-BASE = r"C:\Users\2NV\Desktop\Prueba de IPM\agente"
-LOG = os.path.join(BASE, "reporte_semanal.log")
+BASE = Path(__file__).resolve().parent
 API_URL = "http://127.0.0.1:3000/api/data"
+DASHBOARD_URL = "https://miguelbello650-design.github.io/migracion-alpina-f2-dashboard/"
+LOGOS = DASHBOARD_URL + "assets/logos"
+BOGOTA = timezone(timedelta(hours=-5))
+MONTHS = {month: i for i, month in enumerate(
+    ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"), 1
+)}
+BOTS = {
+    "nova": ("Johan Sabino", "NOVA"),
+    "feli": ("Cristian Bonilla", "FELI"),
+    "robotina": ("Javier Gonzalez", "ROBOTINA"),
+    "googlenova": ("Johan Sabino", "Migración Google - NOVA"),
+}
+ORION = {
+    "alpinacore": "Núcleo común de migración",
+    "novapython": "Migración Nova - Python",
+    "felipython": "Migración Feli - Python",
+    "lamonitapython": "Migración La Monita - Python",
+}
 
-os.makedirs(BASE, exist_ok=True)
 
-def log_msg(msg):
+def week_bounds(cutoff):
+    monday = cutoff - timedelta(days=cutoff.weekday())
+    return monday, monday + timedelta(days=4)
+
+
+def gantt_date(value):
     try:
-        with open(LOG, "a", encoding="utf-8") as f:
-            f.write("[%s] %s\n" % (
-                datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-                msg
-            ))
-    except Exception as e:
-        print("  [log_msg fallo]: %s" % e, flush=True)
+        day, month, year = value.split("-")
+        return date(2000 + int(year), MONTHS[month], int(day))
+    except (ValueError, KeyError, AttributeError):
+        return None
 
-log_msg("=== INICIO REPORTE SEMANAL ===")
-log_msg("Usuario ejecutando: %s" % getpass.getuser())
-log_msg("Python ejecutable: %s" % sys.executable)
-log_msg("Directorio actual: %s" % os.getcwd())
-SOURCE_URL = API_URL + "?v=" + str(int(datetime.now().timestamp()))
-log_msg("SOURCE_URL: %s" % SOURCE_URL)
 
-data = None
+def collect_sections(data, cutoff):
+    monday, friday = week_bounds(cutoff)
+    dates = [gantt_date(value) for value in data.get("ganttDates", [])]
+    groups = {}
 
-try:
-    import requests
-    log_msg("Intentando con requests...")
-    resp = requests.get(SOURCE_URL, headers={"Cache-Control": "no-cache", "Pragma": "no-cache"}, timeout=15)
-    log_msg("Status Code: %s" % resp.status_code)
-    resp.raise_for_status()
-    data = resp.json()
-    log_msg("requests OK")
-except Exception as e1:
-    log_msg("requests fallo: %s" % str(e1))
-    try:
-        import urllib.request
-        log_msg("Fallback con urllib...")
-        request = urllib.request.Request(SOURCE_URL, headers={"Cache-Control": "no-cache", "Pragma": "no-cache"})
-        with urllib.request.urlopen(request, timeout=15) as f:
-            data = json.loads(f.read().decode("utf-8"))
-        log_msg("urllib OK")
-    except Exception as e2:
-        log_msg("urllib tambien fallo: %s" % str(e2))
-        data = None
+    for key, (owner, label) in BOTS.items():
+        tasks = []
+        for row in data.get("ganttRows", {}).get(key, []):
+            start = row.get("fixedIdx")
+            end = row.get("fixedEndIdx", start)
+            if not row.get("task") or start is None or end is None:
+                continue
+            skipped = set(row.get("skipIndices", []))
+            days = [
+                dates[i] for i in range(max(0, start), min(end + 1, len(dates)))
+                if i not in skipped and dates[i] and monday <= dates[i] <= friday
+            ]
+            if not days:
+                continue
+            status = "Planificada"
+            if row.get("inProgress"):
+                status = "En curso"
+            elif 0 <= end < len(dates) and dates[end] and dates[end] < cutoff:
+                status = "Finalizada"
+            tasks.append((row["task"], min(days), max(days), status, None))
+        if tasks:
+            groups.setdefault(owner, []).append((label, tasks))
 
-if data is None:
-    log_msg("ERROR: data es None")
-    print("ERROR: No se pudieron obtener datos de la API. Revisa %s" % LOG)
-    sys.exit(1)
+    # Orión uses the same dated tasks and working days as the dashboard.
+    plan = data["migrationPlan"]
+    orion_days = [
+        day for value in sorted(set(data["migrationWorkdays"]))
+        if monday <= (day := date.fromisoformat(value)) <= friday
+    ]
+    orion_projects = []
+    for key, label in ORION.items():
+        tasks = []
+        for row in plan[key]["tasks"]:
+            if not row.get("start") or not row.get("end"):
+                continue
+            start, end = date.fromisoformat(row["start"]), date.fromisoformat(row["end"])
+            days = [day for day in orion_days if start <= day <= end]
+            if days:
+                status = "Finalizada" if end < cutoff else "En curso" if start <= cutoff else "Planificada"
+                tasks.append((row["task"], days[0], days[-1], status, row.get("owner")))
+        orion_projects.append((label, tasks))
+    return groups, orion_projects
 
-try:
-    MESES = {
-        "Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4,
-        "May": 5, "Jun": 6, "Jul": 7, "Aug": 8,
-        "Sep": 9, "Oct": 10, "Nov": 11, "Dec": 12
-    }
 
-    fechas = []
-
-    for s in data.get("ganttDates", []):
-        try:
-            partes = s.split("-")
-            dia = int(partes[0])
-            mes = MESES[partes[1]]
-            anio = 2000 + int(partes[2])
-            fechas.append(datetime(anio, mes, dia))
-        except Exception:
-            fechas.append(None)
-
-    # Completa indices tecnicos posteriores al ultimo dia visual del Gantt.
-    # No cambia la visual; permite identificar tareas pendientes de la semana.
-    fechas_tecnicas = ["11-Aug-26", "12-Aug-26", "13-Aug-26", "14-Aug-26", "17-Aug-26", "18-Aug-26", "19-Aug-26", "20-Aug-26", "21-Aug-26", "24-Aug-26", "25-Aug-26", "26-Aug-26", "27-Aug-26", "28-Aug-26", "31-Aug-26", "1-Sep-26", "2-Sep-26"]
-    for s in fechas_tecnicas:
-        partes = s.split("-")
-        fecha_tecnica = datetime(2000 + int(partes[2]), MESES[partes[1]], int(partes[0]))
-        if not any(fecha == fecha_tecnica for fecha in fechas if fecha is not None):
-            fechas.append(fecha_tecnica)
-    BOTS = {
-        "nova": (
-            "Johan Sabino",
-            "johan.sabino@2nv.co",
-            "NOVA",
-            "#2563eb"
-        ),
-        "feli": (
-            "Cristian Bonilla",
-            "cristian.bonilla@2nv.co",
-            "FELI",
-            "#7c3aed"
-        ),
-        "robotina": (
-            "Javier Gonzalez",
-            "javier.gonzalez@2nv.co",
-            "ROBOTINA",
-            "#0891b2"
-        ),
-        "googlenova": (
-            "Johan Sabino",
-            "johan.sabino@2nv.co",
-            "Migración Google - NOVA",
-            "#4285F4"
-        )
-    }
-
-    hoy = datetime.now()
-    lunes = hoy - timedelta(days=hoy.weekday())
-    viernes = lunes + timedelta(days=4)
-
-    lunes = lunes.replace(hour=0, minute=0, second=0, microsecond=0)
-    viernes = viernes.replace(hour=23, minute=59, second=59, microsecond=999999)
-
-    log_msg("Semana desde: %s" % lunes.strftime("%Y-%m-%d"))
-    log_msg("Semana hasta: %s" % viernes.strftime("%Y-%m-%d"))
-
-    grupos = {}
-
-    for bk, rows in data.get("ganttRows", {}).items():
-        config = BOTS.get(bk)
-
-        if not config:
+def collect_deliveries(data, cutoff):
+    monday, friday = week_bounds(cutoff)
+    dates = [gantt_date(value) for value in data.get("ganttDates", [])]
+    deliveries = []
+    for key, (_, label) in BOTS.items():
+        for row in data.get("ganttRows", {}).get(key, []):
+            idx = row.get("fixedEndIdx", row.get("fixedIdx"))
+            if not row.get("milestone") or not row.get("task") or idx is None or not 0 <= idx < len(dates):
+                continue
+            day = dates[idx]
+            if day and monday <= day <= friday:
+                status = "En curso" if row.get("inProgress") else "Finalizado" if day < cutoff else "Programado"
+                deliveries.append((day, label, row["task"], status))
+    for key, label in ORION.items():
+        project = data["migrationPlan"][key]
+        if project.get("undatedTasks"):
             continue
+        ends = [date.fromisoformat(task["end"]) for task in project["tasks"] if task.get("end")]
+        if ends and monday <= (day := max(ends)) <= friday:
+            deliveries.append((day, label, "Entrega", "Finalizado" if day < cutoff else "Programado"))
+    return sorted(deliveries)
 
-        nombre, email, bot_label, color = config
 
-        if nombre not in grupos:
-            grupos[nombre] = {
-                "email": email,
-                "bots": {}
-            }
+def render_deliveries(deliveries):
+    if not deliveries:
+        return '<p style="font-size:13px;color:#435973;margin:0 0 12px">Sin entregas ni hitos programados esta semana.</p>'
+    rows = []
+    for day, project, title, status in deliveries:
+        color = {"Finalizado": "#176447", "En curso": "#1246a5", "Programado": "#435973"}[status]
+        rows.append(f"""<tr>
+<td width="52" valign="top" style="padding:8px 5px 8px 0;border-bottom:1px solid #e2e8f0;font-weight:700">{day:%d/%m}</td>
+<td style="padding:8px 0;border-bottom:1px solid #e2e8f0">
+<strong>{escape(project)}</strong><br>
+<span style="font-size:12px;color:{color}">{escape(title)} · {status}</span></td>
+</tr>""")
+    return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size:14px">' + ''.join(rows) + '</table>'
 
-        for r in rows:
-            tarea = r.get("task")
 
-            if not tarea:
-                continue
+def render_project_summary(title, projects, accent):
+    if not projects:
+        return ''
+    rows = []
+    for label, tasks in projects:
+        counts = {status: sum(task[3] == status for task in tasks) for status in ("Finalizada", "En curso", "Planificada")}
+        status_text = ' · '.join(
+            f"{counts[status]} {singular if counts[status] == 1 else plural}"
+            for status, singular, plural in (
+                ("Finalizada", "cerrada", "cerradas"),
+                ("En curso", "en curso", "en curso"),
+                ("Planificada", "prevista", "previstas"),
+            )
+            if counts[status]
+        ) or "Sin actividad esta semana"
+        rows.append(f"""<tr>
+<td style="padding:7px 8px;border-bottom:1px solid #e2e8f0;font-weight:700">{escape(label)}</td>
+<td align="right" style="padding:7px 8px;border-bottom:1px solid #e2e8f0;color:#435973">{status_text}</td>
+</tr>""")
+    return f"""<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size:13px">
+<tr><td colspan="2" bgcolor="#eff5fb" style="padding:7px 8px;border-left:4px solid {accent};font-weight:700">{escape(title)}</td></tr>
+{''.join(rows)}
+</table>"""
 
-            fixed_ini = r.get("fixedIdx")
-            fixed_fin = r.get("fixedEndIdx", fixed_ini)
-            skip_indices = set(r.get("skipIndices", []))
 
-            # Incluye tareas que tengan al menos un día real programado dentro
-            # de la semana del reporte. Se excluyen los índices marcados como
-            # skipIndices para evitar mostrar tareas abiertas pero sin trabajo
-            # planificado durante la semana.
-            # Una tarea en curso representa trabajo vigente aunque el calendario persistido aun no tenga sus fechas finales.
-            tiene_dia_en_semana = False
+def build_email(data, cutoff):
+    monday, friday = week_bounds(cutoff)
+    subject = f"Plan semanal RPA Alpina | Semana del {monday.day}/{monday.month} al {friday.day}/{friday.month}"
+    groups, orion = collect_sections(data, cutoff)
+    development = [project for group in groups.values() for project in group]
+    projects = development + orion
+    active_projects = sum(bool(tasks) for _, tasks in projects)
+    task_count = sum(len(tasks) for _, tasks in projects)
+    deliveries = collect_deliveries(data, cutoff)
+    sections = render_project_summary("Desarrollo", development, "#1246a5")
+    sections += render_project_summary("Migración Orión", orion, "#087f72")
+    html = f"""<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(subject)}</title></head>
+<body style="margin:0;background:#eaf0f6;font-family:Arial,sans-serif;color:#192e49">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eaf0f6">
+<tr><td align="center" style="padding:16px 8px">
+<!--[if mso]><table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="max-width:640px">
+<tr><td style="padding:20px;border-top:5px solid #1246a5;border-bottom:1px solid #dce4ed">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+<td style="padding-right:14px"><img src="{LOGOS}/logo-2nv-header.png" alt="2NV" width="48" style="display:block;height:auto;border:0"></td>
+<td width="1" style="border-left:1px solid #c4d2e1">&nbsp;</td>
+<td style="padding-left:14px"><img src="{LOGOS}/logo-alpina-header.png" alt="Alpina" width="78" style="display:block;height:auto;border:0"></td>
+</tr></table>
+<h1 style="font-size:24px;line-height:1.25;margin:12px 0 4px">Plan semanal RPA Alpina</h1>
+<p style="font-size:13px;color:#435973;margin:0">Semana del {monday:%d/%m/%Y} al {friday:%d/%m/%Y}</p>
+</td></tr>
+<tr><td style="padding:16px 20px 6px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f4f7fb"><tr>
+<td width="50%" style="padding:10px 12px;border-right:1px solid #dce4ed"><strong style="font-size:22px;color:#1246a5">{active_projects}</strong><br><span style="font-size:12px">Proyectos con actividad</span></td>
+<td width="50%" style="padding:10px 12px"><strong style="font-size:22px;color:#087f72">{len(deliveries)}</strong><br><span style="font-size:12px">Entregas e hitos</span></td>
+</tr></table>
+<h2 style="font-size:17px;margin:16px 0 4px">Entregas e hitos de la semana</h2>
+{render_deliveries(deliveries)}
+<h2 style="font-size:17px;margin:16px 0 8px">Resumen por proyecto</h2>
+{sections}
+<p style="margin:14px 0"><a href="{DASHBOARD_URL}" style="color:#1246a5;font-size:14px;font-weight:700">Ver tareas en el Dashboard</a></p>
+</td></tr>
+<tr><td bgcolor="#edf3f8" style="padding:16px 20px;border-top:1px solid #dce4ed;font-size:12px;line-height:1.5;color:#435973">
+<p style="margin:8px 0 0">Quedo atento a los comentarios,<br><b>PMAUTOMATION</b></p>
+</td></tr></table>
+<!--[if mso]></td></tr></table><![endif]-->
+</td></tr></table></body></html>"""
+    return subject, html, task_count
 
-            if fixed_ini is not None and fixed_fin is not None:
-                for idx in range(fixed_ini, fixed_fin + 1):
-                    if idx in skip_indices:
-                        continue
 
-                    if idx < 0 or idx >= len(fechas):
-                        continue
+def main():
+    parser = argparse.ArgumentParser(description="Genera el reporte semanal HTML sin enviar correos.")
+    parser.add_argument("--date", type=date.fromisoformat, help="Fecha de corte para validar una semana.")
+    parser.add_argument("--output-dir", type=Path, help="Directorio aislado para la vista previa.")
+    args = parser.parse_args()
+    if args.date and not args.output_dir:
+        parser.error("--date requiere --output-dir para no sobrescribir el reporte activo.")
+    output = args.output_dir or BASE
+    output.mkdir(parents=True, exist_ok=True)
 
-                    fecha_idx = fechas[idx]
+    def log(message):
+        with (output / "reporte_semanal.log").open("a", encoding="utf-8") as file:
+            file.write(f"[{datetime.now(BOGOTA):%Y-%m-%d %H:%M:%S}] {message}\n")
 
-                    if fecha_idx and lunes <= fecha_idx <= viernes:
-                        tiene_dia_en_semana = True
-                        break
+    try:
+        log("=== INICIO REPORTE SEMANAL ===")
+        url = API_URL + "?v=" + str(int(datetime.now(BOGOTA).timestamp()))
+        request = Request(url, headers={"Cache-Control": "no-cache", "Pragma": "no-cache"})
+        with urlopen(request, timeout=15) as response:
+            data = json.load(response)
+        subject, html, task_count = build_email(data, args.date or datetime.now(BOGOTA).date())
+        for name, content in (("reporte_semanal.html", html), ("asunto_semanal.txt", subject)):
+            destination = output / name
+            temp = destination.with_suffix(destination.suffix + ".tmp")
+            temp.write_text(content, encoding="utf-8")
+            temp.replace(destination)
+        log(f"ASUNTO_GENERADO={subject}")
+        log(f"=== FIN OK REPORTE SEMANAL: {task_count} tareas ===")
+        print(f"OK | Reporte semanal generado con {task_count} tareas")
+        return 0
+    except Exception:
+        log(traceback.format_exc())
+        print(f"ERROR: No se pudo generar el reporte semanal; revisa {output / 'reporte_semanal.log'}", file=sys.stderr)
+        return 1
 
-            if tiene_dia_en_semana:
-                if bot_label not in grupos[nombre]["bots"]:
-                    grupos[nombre]["bots"][bot_label] = {
-                        "color": color,
-                        "tareas": []
-                    }
 
-                grupos[nombre]["bots"][bot_label]["tareas"].append(tarea)
-
-    total_tareas = 0
-
-    for _, info in grupos.items():
-        for _, bot_info in info["bots"].items():
-            total_tareas += len(bot_info["tareas"])
-
-    log_msg("Total responsables: %s" % len(grupos))
-    log_msg("Total tareas semana: %s" % total_tareas)
-
-    asunto = "Plan semanal RPA Alpina | Semana del %s al %s" % (
-        lunes.strftime("%-d/%-m") if os.name != "nt" else lunes.strftime("%#d/%#m"),
-        viernes.strftime("%-d/%-m") if os.name != "nt" else viernes.strftime("%#d/%#m")
-    )
-
-    if total_tareas == 0:
-        contenido_html = """
-<p style="font-size:14px;color:#475569;line-height:1.6;margin:0 0 16px">
-Buen día equipo,
-</p>
-
-<p style="font-size:14px;color:#475569;line-height:1.6;margin:0 0 16px">
-No se encontraron actividades programadas para esta semana en el Dashboard.
-</p>
-"""
-    else:
-        bloques = ""
-
-        for nombre, info in grupos.items():
-            if not info["bots"]:
-                continue
-
-            bloques += """
-<div style="margin:20px 0;padding:20px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;text-align:left">
-
-<h3 style="font-size:16px;color:#1e3a5f;margin:0 0 14px;font-weight:700">
-%s
-</h3>
-""" % html_escape.escape(nombre)
-
-            for bot_label, bot_info in info["bots"].items():
-                color = bot_info["color"]
-                tareas = bot_info["tareas"]
-
-                bloques += """
-<p style="font-size:14px;color:%s;font-weight:800;margin:10px 0 8px">
-%s
-</p>
-
-<ul style="margin:0 0 10px 18px;padding:0;color:#334155;font-size:14px;line-height:1.7">
-""" % (
-                    color,
-                    html_escape.escape(bot_label)
-                )
-
-                for tarea in tareas:
-                    bloques += """
-<li>%s</li>
-""" % html_escape.escape(tarea)
-
-                bloques += """
-</ul>
-"""
-
-            bloques += """
-</div>
-"""
-
-        contenido_html = """
-<p style="font-size:14px;color:#475569;line-height:1.6;margin:0 0 16px">
-Buen día equipo,
-</p>
-
-<p style="font-size:14px;color:#475569;line-height:1.6;margin:0 0 16px">
-Comparto el plan general de trabajo para esta semana:
-</p>
-
-%s
-""" % bloques
-
-    html = """<!DOCTYPE html>
-<html>
-<body style="margin:0;padding:0;background:#f4f7fc;font-family:Arial,sans-serif">
-
-<div style="max-width:760px;margin:30px auto;background:#ffffff;border-radius:14px;box-shadow:0 3px 14px rgba(15,23,42,0.10);overflow:hidden">
-
-<div style="background:#1e3a5f;padding:26px 24px;text-align:center">
-<h2 style="font-size:23px;color:#ffffff;font-weight:800;margin:0">
-Plan semanal RPA Alpina
-</h2>
-
-<p style="font-size:14px;color:#dbeafe;margin:8px 0 0">
-Semana del %s al %s
-</p>
-</div>
-
-<div style="padding:28px 24px;text-align:center">
-%s
-
-<hr style="border:none;border-top:1px solid #e2e8f0;margin:24px 0 16px">
-
-<p style="font-size:12px;color:#94a3b8;margin:0">
-Seguimiento: El avance será actualizado en el Dashboard durante la semana.
-</p>
-
-<p style="font-size:12px;color:#94a3b8;margin:8px 0 0">
-Cualquier bloqueo crítico será informado oportunamente.
-</p>
-
-<p style="font-size:12px;color:#94a3b8;margin:10px 0 0">
-Quedo atento a los comentarios,<br>
-<b style="color:#1e3a5f">PMAUTOMATION</b>
-</p>
-
-</div>
-</div>
-</body>
-</html>""" % (
-        lunes.strftime("%d/%m/%Y"),
-        viernes.strftime("%d/%m/%Y"),
-        contenido_html
-    )
-
-    archivo_asunto = os.path.join(BASE, "asunto_semanal.txt")
-    archivo_html = os.path.join(BASE, "reporte_semanal.html")
-
-    if os.path.exists(archivo_asunto):
-        os.remove(archivo_asunto)
-
-    if os.path.exists(archivo_html):
-        os.remove(archivo_html)
-
-    with open(archivo_asunto, "w", encoding="utf-8") as f:
-        f.write(asunto)
-
-    with open(archivo_html, "w", encoding="utf-8") as f:
-        f.write(html)
-
-    log_msg("ASUNTO_GENERADO=%s" % asunto)
-    log_msg("Archivo asunto escrito: %s" % archivo_asunto)
-    log_msg("Archivo html escrito: %s" % archivo_html)
-    log_msg("=== FIN OK REPORTE SEMANAL ===")
-
-    print("OK | Reporte semanal generado con %s tareas" % total_tareas)
-    sys.exit(0)
-
-except Exception as e:
-    log_msg("ERROR en procesamiento: %s" % str(e))
-    log_msg("TRACEBACK:\n%s" % traceback.format_exc())
-    print("ERROR: %s - Revisa %s" % (e, LOG))
-    sys.exit(1)
+if __name__ == "__main__":
+    sys.exit(main())

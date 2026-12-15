@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { exec } = require('child_process');
 const db = require('./db');
-const { calculateReporteHoras } = require('./reporte-horas');
+const { calculateReporteHoras, migrationWorkdays } = require('./reporte-horas');
 const migrationPlan = require('./assets/migration-portal-plan');
 
 const PORT = 3000;
@@ -83,6 +83,8 @@ const server = http.createServer((req, res) => {
     const data = db.getAllData();
     // Incluir todas las fechas del Gantt, incluidas las agregadas tecnicamente al final.
     data.ganttDates = readGanttDates();
+    data.migrationPlan = migrationPlan;
+    data.migrationWorkdays = migrationWorkdays(data.ganttDates);
     // Mismo helper que usa la grafica "Horas Contratadas vs Horas Restantes" del dashboard.
     data.reporteHoras = calculateReporteHoras({
       ganttRows: data.ganttRows,

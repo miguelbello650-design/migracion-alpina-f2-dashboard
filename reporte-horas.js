@@ -161,13 +161,22 @@
     return task.end < cutoff ? 'done' : task.start <= cutoff ? 'inProgress' : 'pending';
   }
 
+  function isMigrationWorkday(date) {
+    const weekday = date.getDay();
+    return weekday !== 0 && weekday !== 6 && !/-12-(08|25)$/.test(portalDateKey(date));
+  }
+
+  function migrationWorkdays(dates) {
+    return dates.map(toDate).filter(date => date && isMigrationWorkday(date)).map(portalDateKey);
+  }
+
   function migrationHoursAtCutoff(tasks, dates, cutoff, onAllocation = () => {}) {
     const planned = tasks.filter(task => task.start && task.end)
       .sort((a, b) => a.start.localeCompare(b.start))
       .map(task => ({ task, pending: Math.round(task.hours * 100), allocated: 0 }));
     for (const date of dates) {
       const day = portalDateKey(date);
-      if (day > cutoff || !date.getDay() || date.getDay() === 6 || /-12-(08|25)$/.test(day)) continue;
+      if (day > cutoff || !isMigrationWorkday(date)) continue;
       let remaining = 800;
       for (const entry of planned) {
         if (!remaining) break;
@@ -332,5 +341,5 @@
     return { contratadas, consumidas, restantes, porcentaje, contratos, desarrollo: Number(desarrolloRaw.toFixed(1)), soporte: Number(soporteRaw.toFixed(1)), bloques, mensuales: monthlyBlocks, bots, migracionProyectos };
   }
 
-  return { calculateReporteHoras, migrationHoursAtCutoff, migrationHoursByProject, migrationCutoffDate, portalTaskStatus, portalDateKey, ORION_LABEL };
+  return { calculateReporteHoras, migrationHoursAtCutoff, migrationHoursByProject, migrationCutoffDate, migrationWorkdays, portalTaskStatus, portalDateKey, ORION_LABEL };
 });

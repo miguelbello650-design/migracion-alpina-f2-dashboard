@@ -240,13 +240,12 @@ El proyecto maneja dos correos independientes. Ambos pueden ejecutarse semanalme
 
 ### 8.2 Reporte semanal RPA
 
-- Script Node: generar-correo-semanal.js.
-- Fuente: Gantt del Dashboard y su calendario vigente.
-- Los generadores Python consultan `http://127.0.0.1:3000/api/data` en cada ejecución, con cache deshabilitada, y regeneran el HTML antes de preparar el correo.
-- Calcula la semana laboral, filtra actividades por fecha, agrupa por desarrollador y bot, y genera el asunto con el rango de lunes a viernes.
-- El cuerpo HTML incluye logos, bloques por desarrollador, bot, tareas, fechas, estados En curso, Planificado o Hito, y el texto de seguimiento.
-- Las tareas adicionales se resumen cuando exceden el limite visible de cada bloque.
-- El agente Python equivalente usa dashboard_client.py, data_processor.py, email_generator.py, outlook_client.py y scheduler.py.
+- El generador que prepara el correo para Power Automate es `agente/enviar_semanal.py`. La entrada `enviar_semanal.py` de la raíz llama al mismo generador. `generar-correo-semanal.js` se conserva como vista previa histórica independiente.
+- El generador consulta `http://127.0.0.1:3000/api/data` sin caché. Los proyectos de Desarrollo usan `ganttRows` y `ganttDates`; **Migración Orión** usa `migrationPlan` y `migrationWorkdays`, las mismas fuentes del dashboard para Núcleo común, Nova, Feli y La Monita.
+- El corte usa el calendario de Bogotá y la semana de lunes a viernes. Las actividades sin fecha no se cuentan en la semana. Una entrega de Orión aparece cuando la última tarea calendarizada termina dentro de la semana y no hay tareas de cierre sin fecha.
+- El formato ejecutivo muestra proyectos con actividad, entregas e hitos con fecha y estado y una línea por proyecto, separada en Desarrollo y Migración Orión. El detalle de tareas queda en el dashboard. El HTML usa tablas de presentación, estilos inline, los logos de 2NV y Alpina y la firma PMAUTOMATION.
+- La salida sigue siendo `agente/asunto_semanal.txt` y `agente/reporte_semanal.html`. El generador no envía correos ni cambia el asunto, los destinatarios o la frecuencia del flujo.
+- Vista previa aislada: `python -B enviar_semanal.py --date 2026-12-15 --output-dir output/weekly-report-executive`. Pruebas: `python -B -m unittest discover -s agente/tests -p test_weekly_report.py`. Se verificó en Chromium de escritorio y móvil con imágenes bloqueadas; no se hicieron envíos ni pruebas en clientes reales de correo.
 
 ### 8.3 Outlook, scheduler y firma
 
