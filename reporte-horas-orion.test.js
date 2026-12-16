@@ -59,3 +59,22 @@ test('Nova and La Monita both close December 21 without booking the weekend', ()
   assert.equal(at(20).lamonitapython.total, 48.81);
   assert.equal(at(21).lamonitapython.total, 56.64);
 });
+
+test('Reported completion applies from its report date but does not allocate future hours', () => {
+  const ganttDates = Array.from({ length: 22 }, (_, i) => new Date(2026, 11, i + 10));
+  const at = day => calculateReporteHoras({
+    ganttDates, migrationPlan, now:new Date(2026, 11, day)
+  }).migracionProyectos;
+  const prior = at(15);
+  assert.equal(prior.felipython.inProgress, 10.82);
+  const current = at(16);
+  assert.deepEqual(
+    [current.novapython.completed, current.novapython.inProgress, current.novapython.total],
+    [33.26, 0, 33.26]
+  );
+  assert.deepEqual(
+    [current.felipython.completed, current.felipython.inProgress, current.felipython.total],
+    [19.57, 4.43, 24]
+  );
+  assert.equal(current.lamonitapython.total, 32.81);
+});

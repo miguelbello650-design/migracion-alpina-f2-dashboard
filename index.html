@@ -943,8 +943,8 @@
   <div id="reporte-container" style="padding:24px 40px"></div>
 </div>
 
-<script src="reporte-horas.js?v=20261215-orion"></script>
-<script src="assets/migration-portal-plan.js?v=20261215-monita"></script>
+<script src="reporte-horas.js?v=20261216-avance"></script>
+<script src="assets/migration-portal-plan.js?v=20261216-avance"></script>
 <script>
 function formatHours(value) {
   return Number(value || 0).toFixed(1).replace(/\.0$/, '');
@@ -1192,17 +1192,17 @@ function applyRobotinaLatestOverrides() {
     for (let i = documentation.fixedEndIdx + 1; i < documentationDay; i++) skip.add(i);
     Object.assign(documentation, {
       days: documentation.days + 1,
-      fixedEndIdx: documentationDay, skipIndices: Array.from(skip), hoursByIndex: { ...history },
-      inProgress: true
+      fixedEndIdx: documentationDay, skipIndices: Array.from(skip), hoursByIndex: { ...history }
     });
   }
   if (documentation?.hoursByIndex && documentation.fixedEndIdx === documentationDay) {
     const previousHours = documentation.hoursByIndex[documentationDay] || 0;
     documentation.hours = Number((documentation.hours - previousHours + documentationHours).toFixed(2));
     documentation.hoursByIndex[documentationDay] = documentationHours;
+    documentation.inProgress = false;
   }
-  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Aprobaci')), { fixedIdx:212, fixedEndIdx:212, notesIdx:[] });
-  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Entrega')), { fixedIdx:212, fixedEndIdx:212 });
+  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Aprobaci')), { fixedIdx:212, fixedEndIdx:212, notesIdx:[], inProgress:true });
+  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Entrega')), { fixedIdx:212, fixedEndIdx:212, inProgress:true });
   Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.milestone), { fixedIdx:213, fixedEndIdx:213 });
   Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Soporte post')), { fixedIdx:214, fixedEndIdx:218 });
   refreshReporteHorasFromCurrentState();
@@ -1594,7 +1594,7 @@ function migrationManagementHours(plan) {
 function getMigrationProgress(key) {
   const plan = MIGRATION_PORTAL_PLAN[key];
   const today = migrationCutoffDate();
-  const statusOf = task => portalTaskStatus(task, today);
+  const statusOf = task => portalTaskStatus(task, today, plan.progressDate);
   const phases = [...new Set(plan.tasks.map(task => task.phase))].map(phase => {
     const tasks = plan.tasks.filter(task => task.phase === phase);
     const hours = tasks.reduce((sum, task) => sum + task.hours, 0);
@@ -2188,7 +2188,7 @@ function renderPortalMigrationGantt(key, title) {
   const dates = GANTT_DATES.filter((date, idx) => migrationIsWorkday(idx) && portalDateKey(date) >= scheduled[0] && portalDateKey(date) <= scheduled.at(-1));
   const indices = new Map(dates.map((date, idx) => [portalDateKey(date), idx]));
   const rows = plan.tasks.map(task => {
-    const status = portalTaskStatus(task, today);
+    const status = portalTaskStatus(task, today, plan.progressDate);
     return {
       phase: esc(task.phase), task: esc(task.task), resp: esc(task.owner), hours: task.hours,
       days: task.hours / 8, plannedHours: task.hours, portalStatus: status,
@@ -2296,7 +2296,7 @@ function loadState() {
 }
 async function loadServerState() {
   try {
-    const publicStateUrl = './public-state.json?version=20261215-entregas-' + Date.now();
+    const publicStateUrl = './public-state.json?version=20261216-avance-' + Date.now();
     const r = await fetch(IS_SERVER ? '/api/data' : publicStateUrl, { cache: 'no-store' });
     const data = await r.json();
     SERVER_REPORTE_HORAS = data.reporteHoras || null;

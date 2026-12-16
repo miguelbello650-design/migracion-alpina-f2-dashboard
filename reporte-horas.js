@@ -156,8 +156,9 @@
     return parts.year + '-' + parts.month + '-' + parts.day;
   }
 
-  function portalTaskStatus(task, cutoff) {
+  function portalTaskStatus(task, cutoff, progressDate) {
     if (!task.start || !task.end) return 'pending';
+    if (progressDate && progressDate <= cutoff && task.progress === 100) return 'done';
     return task.end < cutoff ? 'done' : task.start <= cutoff ? 'inProgress' : 'pending';
   }
 
@@ -196,7 +197,7 @@
     return Object.fromEntries(Object.entries(plan).map(([key, project]) => {
       const monthly = {};
       migrationHoursAtCutoff(project.tasks, dates, cutoff, (task, day, hours) => {
-        const status = portalTaskStatus(task, cutoff);
+        const status = portalTaskStatus(task, cutoff, project.progressDate);
         if (status === 'pending') return;
         const month = day.getFullYear() + '-' + (day.getMonth() + 1);
         const entry = monthly[month] ||= { completed:0, inProgress:0 };

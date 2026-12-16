@@ -748,3 +748,10 @@ Pruebas Python:
 - La Monita se reprogramó desde el **10 de diciembre**. Las fechas de entrega vigentes quedan así: **Núcleo común 14**, **Nova 21**, **La Monita 21** y **Feli 24 de diciembre**.
 - El Núcleo común queda primero en **Finalizados**, sin sección inferior de tareas en curso y con **17.6 h** en su tarjeta. El consumo al corte conserva **16.79 h** programadas para su ejecución.
 - Se reemplazó el corte público anterior por el estado vigente del 3000: **137.32 h** en diciembre, incluidas **83.32 h** de Migración Orión, **4669.92 h** acumuladas y **349.92 h** consumidas del Contrato 2.
+
+## Corte del 16 de diciembre de 2026
+
+- **Robotina**: elaboración de documentación figura ejecutada; aprobación de documentación y entrega al cliente (capacitación), ambas del 16, figuran en curso. No se modificaron duraciones ni fechas.
+- Se incorporó el corte del portal para **Nova (43%)**, **Feli (23%)** y **La Monita (25%)**. Las tareas reportadas al 100% se muestran finalizadas desde la fecha del reporte, incluso si se anticiparon al cronograma. Solo se imputan horas calendarizadas hasta el corte, con el tope de 8 h por día hábil y proyecto.
+- Horas de las migraciones al corte: **Nova 33.26 h** ejecutadas; **Feli 19.57 h** ejecutadas y **4.43 h** en curso (**24.00 h**); **La Monita 21.30 h** ejecutadas y **11.51 h** en curso (**32.81 h**). Se conservan las fechas de entrega y los presupuestos del plan.
+- Se sincroniza el estado público con el 3000: **164.86 h** en diciembre, incluidas **106.86 h** de Migración Orión; **4697.46 h** acumuladas y **377.46 h** consumidas del Contrato 2.

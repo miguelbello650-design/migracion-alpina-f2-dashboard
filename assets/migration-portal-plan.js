@@ -55,7 +55,8 @@ const MIGRATION_PORTAL_PLAN = {
   },
   "novapython": {
     "owner": "Equipo Orión",
-    "progress": 19,
+    "progress": 43,
+    "progressDate": "2026-12-16",
     "status": "En curso",
     "budget": 64.4,
     "tasks": [
@@ -84,7 +85,7 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-14",
         "end": "2026-12-15",
         "owner": "Laura Quintero",
-        "progress": 58
+        "progress": 100
       },
       {
         "phase": "Construcción",
@@ -93,7 +94,7 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-15",
         "end": "2026-12-15",
         "owner": "Laura Quintero",
-        "progress": 0.0
+        "progress": 100
       },
       {
         "phase": "Construcción",
@@ -102,7 +103,7 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-15",
         "end": "2026-12-16",
         "owner": "Laura Quintero",
-        "progress": 0.0
+        "progress": 100
       },
       {
         "phase": "Construcción",
@@ -111,7 +112,7 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-16",
         "end": "2026-12-16",
         "owner": "Laura Quintero",
-        "progress": 0.0
+        "progress": 100
       },
       {
         "phase": "Construcción",
@@ -120,7 +121,7 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-16",
         "end": "2026-12-16",
         "owner": "Laura Quintero",
-        "progress": 0.0
+        "progress": 100
       },
       {
         "phase": "Construcción",
@@ -129,7 +130,7 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-16",
         "end": "2026-12-17",
         "owner": "Laura Quintero",
-        "progress": 0.0
+        "progress": 100
       },
       {
         "phase": "Construcción",
@@ -138,7 +139,7 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-17",
         "end": "2026-12-17",
         "owner": "Laura Quintero",
-        "progress": 0.0
+        "progress": 100
       },
       {
         "phase": "Pruebas unitarias",
@@ -172,6 +173,7 @@ const MIGRATION_PORTAL_PLAN = {
   "lamonitapython": {
     "owner": "Equipo Orión",
     "progress": 25,
+    "progressDate": "2026-12-16",
     "status": "En curso",
     "budget": 64.1,
     "tasks": [
@@ -278,7 +280,8 @@ const MIGRATION_PORTAL_PLAN = {
   },
   "felipython": {
     "owner": "Equipo Orión",
-    "progress": 11,
+    "progress": 23,
+    "progressDate": "2026-12-16",
     "status": "En curso",
     "budget": 73.9,
     "tasks": [
@@ -289,7 +292,7 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-14",
         "end": "2026-12-14",
         "owner": "Mario Paz",
-        "progress": 50
+        "progress": 100
       },
       {
         "phase": "Construcción",
@@ -298,7 +301,7 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-14",
         "end": "2026-12-16",
         "owner": "Mario Paz",
-        "progress": 66
+        "progress": 100
       },
       {
         "phase": "Construcción",
@@ -307,7 +310,7 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-16",
         "end": "2026-12-17",
         "owner": "Mario Paz",
-        "progress": 0.0
+        "progress": 75
       },
       {
         "phase": "Construcción",
