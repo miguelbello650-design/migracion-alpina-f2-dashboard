@@ -55,8 +55,9 @@ const MIGRATION_PORTAL_PLAN = {
   },
   "novapython": {
     "owner": "Equipo Orión",
-    "progress": 43,
+    "progress": 60,
     "progressDate": "2026-12-16",
+    "reportedPhases": { "Análisis": 100, "Construcción": 100, "Pruebas unitarias": 67 },
     "status": "En curso",
     "budget": 64.4,
     "tasks": [
@@ -67,7 +68,7 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-10",
         "end": "2026-12-10",
         "owner": "Laura Quintero",
-        "progress": 50
+        "progress": 100
       },
       {
         "phase": "Construcción",
@@ -148,7 +149,8 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-17",
         "end": "2026-12-17",
         "owner": "Laura Quintero",
-        "progress": 0.0
+        "progress": 67,
+        "progressNote": "HU02, HU03, HU04 y HU05: pruebas unitarias al 100 % cada una."
       },
       {
         "phase": "Pruebas con el cliente",
@@ -174,6 +176,8 @@ const MIGRATION_PORTAL_PLAN = {
     "owner": "Equipo Orión",
     "progress": 25,
     "progressDate": "2026-12-16",
+    "hoursFromProgress": true,
+    "reportedPhases": { "Análisis": 50, "Construcción": 50 },
     "status": "En curso",
     "budget": 64.1,
     "tasks": [
@@ -181,8 +185,8 @@ const MIGRATION_PORTAL_PLAN = {
         "phase": "Análisis",
         "task": "Análisis y diseño",
         "hours": 5.18,
-        "start": "2026-12-10",
-        "end": "2026-12-11",
+        "start": "2026-12-17",
+        "end": "2026-12-18",
         "owner": "Laura Quintero",
         "progress": 50
       },
@@ -190,8 +194,8 @@ const MIGRATION_PORTAL_PLAN = {
         "phase": "Construcción",
         "task": "Orquestación, config y excepciones",
         "hours": 6.91,
-        "start": "2026-12-11",
-        "end": "2026-12-14",
+        "start": "2026-12-18",
+        "end": "2026-12-21",
         "owner": "Laura Quintero",
         "progress": 100
       },
@@ -199,8 +203,8 @@ const MIGRATION_PORTAL_PLAN = {
         "phase": "Construcción",
         "task": "SAP VA01 · crear pedido (HU06.1)",
         "hours": 5.18,
-        "start": "2026-12-14",
-        "end": "2026-12-15",
+        "start": "2026-12-21",
+        "end": "2026-12-22",
         "owner": "Laura Quintero",
         "progress": 100
       },
@@ -208,8 +212,8 @@ const MIGRATION_PORTAL_PLAN = {
         "phase": "Construcción",
         "task": "Ambiente, validación de archivo y estructura (HU02–HU04)",
         "hours": 4.03,
-        "start": "2026-12-15",
-        "end": "2026-12-15",
+        "start": "2026-12-22",
+        "end": "2026-12-22",
         "owner": "Laura Quintero",
         "progress": 64
       },
@@ -217,8 +221,8 @@ const MIGRATION_PORTAL_PLAN = {
         "phase": "Construcción",
         "task": "7 formatos PDF · canal Droguerías",
         "hours": 4.03,
-        "start": "2026-12-15",
-        "end": "2026-12-16",
+        "start": "2026-12-22",
+        "end": "2026-12-23",
         "owner": "Laura Quintero",
         "progress": 0.0
       },
@@ -226,8 +230,8 @@ const MIGRATION_PORTAL_PLAN = {
         "phase": "Construcción",
         "task": "7 formatos PDF · canal Institucional",
         "hours": 4.03,
-        "start": "2026-12-16",
-        "end": "2026-12-16",
+        "start": "2026-12-23",
+        "end": "2026-12-23",
         "owner": "Laura Quintero",
         "progress": 0.0
       },
@@ -235,8 +239,8 @@ const MIGRATION_PORTAL_PLAN = {
         "phase": "Construcción",
         "task": "SAP VA02 · cancelar, cierre y ACI (HU06.2, HU07, HU08)",
         "hours": 3.45,
-        "start": "2026-12-16",
-        "end": "2026-12-17",
+        "start": "2026-12-23",
+        "end": "2026-12-24",
         "owner": "Laura Quintero",
         "progress": 0.0
       },
@@ -244,8 +248,8 @@ const MIGRATION_PORTAL_PLAN = {
         "phase": "Construcción",
         "task": "Extracción Excel y homologación (HU05)",
         "hours": 1.73,
-        "start": "2026-12-17",
-        "end": "2026-12-17",
+        "start": "2026-12-24",
+        "end": "2026-12-24",
         "owner": "Laura Quintero",
         "progress": 0.0
       },
@@ -253,8 +257,8 @@ const MIGRATION_PORTAL_PLAN = {
         "phase": "Pruebas unitarias",
         "task": "Pruebas unitarias",
         "hours": 4.84,
-        "start": "2026-12-17",
-        "end": "2026-12-17",
+        "start": "2026-12-24",
+        "end": "2026-12-24",
         "owner": "Laura Quintero",
         "progress": 0.0
       },
@@ -262,8 +266,8 @@ const MIGRATION_PORTAL_PLAN = {
         "phase": "Pruebas con el cliente",
         "task": "Pruebas funcionales con el cliente",
         "hours": 4.6,
-        "start": "2026-12-17",
-        "end": "2026-12-18",
+        "start": "2026-12-24",
+        "end": "2026-12-28",
         "owner": "Laura Quintero / Equipo Alpina",
         "progress": 0
       },
@@ -271,8 +275,8 @@ const MIGRATION_PORTAL_PLAN = {
         "phase": "Entrega",
         "task": "Despliegue, estabilización y entrega",
         "hours": 12.66,
-        "start": "2026-12-18",
-        "end": "2026-12-21",
+        "start": "2026-12-28",
+        "end": "2026-12-29",
         "owner": "Laura Quintero / Equipo Alpina",
         "progress": 0
       }
@@ -282,6 +286,7 @@ const MIGRATION_PORTAL_PLAN = {
     "owner": "Equipo Orión",
     "progress": 23,
     "progressDate": "2026-12-16",
+    "reportedPhases": { "Análisis": 100, "Construcción": 50 },
     "status": "En curso",
     "budget": 73.9,
     "tasks": [

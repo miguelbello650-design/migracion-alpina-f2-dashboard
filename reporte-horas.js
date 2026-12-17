@@ -33,8 +33,8 @@
     return a && b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
   }
 
-  function getMonthOptions(dates, now) {
-    const months = new Set();
+  function getMonthOptions(dates, now, migrationMonths) {
+    const months = new Set(migrationMonths);
     dates.forEach(d => months.add(d.getFullYear() + '-' + (d.getMonth() + 1)));
     months.add('2025-11');
     months.add('2025-12');
@@ -156,10 +156,15 @@
     return parts.year + '-' + parts.month + '-' + parts.day;
   }
 
+  function portalReportedProgress(task, cutoff, progressDate) {
+    return progressDate && progressDate <= cutoff ? task.progress : 0;
+  }
+
   function portalTaskStatus(task, cutoff, progressDate) {
     if (!task.start || !task.end) return 'pending';
-    if (progressDate && progressDate <= cutoff && task.progress === 100) return 'done';
-    return task.end < cutoff ? 'done' : task.start <= cutoff ? 'inProgress' : 'pending';
+    const reported = portalReportedProgress(task, cutoff, progressDate);
+    if (task.end < cutoff || reported === 100) return 'done';
+    return task.start <= cutoff || reported > 0 ? 'inProgress' : 'pending';
   }
 
   function isMigrationWorkday(date) {
@@ -193,16 +198,39 @@
     return new Map(planned.map(entry => [entry.task, entry.allocated]));
   }
 
+  function migrationManagementHours(project) {
+    const detailedCents = [...project.tasks, ...(project.undatedTasks || [])]
+      .reduce((sum, task) => sum + Math.round(task.hours * 100), 0);
+    return Math.max(0, Math.round(project.budget * 100) - detailedCents) / 100;
+  }
+
   function migrationHoursByProject(plan, dates, cutoff) {
     return Object.fromEntries(Object.entries(plan).map(([key, project]) => {
       const monthly = {};
-      migrationHoursAtCutoff(project.tasks, dates, cutoff, (task, day, hours) => {
-        const status = portalTaskStatus(task, cutoff, project.progressDate);
-        if (status === 'pending') return;
-        const month = day.getFullYear() + '-' + (day.getMonth() + 1);
-        const entry = monthly[month] ||= { completed:0, inProgress:0 };
-        entry[status === 'done' ? 'completed' : 'inProgress'] += hours;
-      });
+      if (project.hoursFromProgress) {
+        if (project.progressDate && project.progressDate <= cutoff) {
+          // The export reports cumulative progress, not the dates the work was performed.
+          const [year, month] = project.progressDate.split('-');
+          const progress = project.tasks.map(task => portalReportedProgress(task, cutoff, project.progressDate));
+          const sums = { completed:0, inProgress:0 };
+          project.tasks.forEach((task, i) => {
+            if (progress[i] > 0) sums[progress[i] === 100 ? 'completed' : 'inProgress'] += Math.round(task.hours * 100) * progress[i];
+          });
+          const finished = progress.every(pct => pct === 100) && (!project.undatedTasks?.length || project.progress >= 100);
+          monthly[year + '-' + Number(month)] = {
+            completed: Math.round(sums.completed / 100) + (finished ? Math.round(migrationManagementHours(project) * 100) : 0),
+            inProgress: Math.round(sums.inProgress / 100)
+          };
+        }
+      } else {
+        migrationHoursAtCutoff(project.tasks, dates, cutoff, (task, day, hours) => {
+          const status = portalTaskStatus(task, cutoff, project.progressDate);
+          if (status === 'pending') return;
+          const month = day.getFullYear() + '-' + (day.getMonth() + 1);
+          const entry = monthly[month] ||= { completed:0, inProgress:0 };
+          entry[status === 'done' ? 'completed' : 'inProgress'] += hours;
+        });
+      }
       const total = { completed:0, inProgress:0 };
       for (const entry of Object.values(monthly)) {
         total.completed += entry.completed;
@@ -224,7 +252,7 @@
     const migracionProyectos = migrationHoursByProject(input.migrationPlan || {}, dates,
       input.migrationCutoff || (input.now ? portalDateKey(now) : migrationCutoffDate()));
     const contratadas = input.contratadas || DEFAULT_HORAS_CONTRATADAS;
-    const monthOptions = getMonthOptions(dates, now);
+    const monthOptions = getMonthOptions(dates, now, Object.values(migracionProyectos).flatMap(project => Object.keys(project.monthly)));
     const getBotRows = key => ganttRows[key] || null;
     const botHours = (key, filter) => {
       if (filter === 'all') {
@@ -342,5 +370,5 @@
     return { contratadas, consumidas, restantes, porcentaje, contratos, desarrollo: Number(desarrolloRaw.toFixed(1)), soporte: Number(soporteRaw.toFixed(1)), bloques, mensuales: monthlyBlocks, bots, migracionProyectos };
   }
 
-  return { calculateReporteHoras, migrationHoursAtCutoff, migrationHoursByProject, migrationCutoffDate, migrationWorkdays, portalTaskStatus, portalDateKey, ORION_LABEL };
+  return { calculateReporteHoras, migrationHoursAtCutoff, migrationHoursByProject, migrationCutoffDate, migrationWorkdays, migrationManagementHours, portalReportedProgress, portalTaskStatus, portalDateKey, ORION_LABEL };
 });

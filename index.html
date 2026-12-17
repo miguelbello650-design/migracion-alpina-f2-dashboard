@@ -519,6 +519,7 @@
   .gantt-table .phase-row td { background: #edf5ff; font-weight: 700; color: #1e3a5f; }
   .gantt-table .phase-row td:first-child { border-left: 4px solid #06b6d4; }
   .gantt-table .phase-row .col-task { font-size: 12px; }
+  .gantt-phase-progress { margin-inline-start: 8px; color: #475569; font-weight: 600; white-space: nowrap; }
   .gantt-table .task-row td { background: rgba(255,255,255,.92); transition: background .2s ease; }
   .gantt-table .task-row:hover td { background: #f0f7ff; }
   .gantt-table .col-info, .gantt-table thead th { font-variant-numeric: tabular-nums; }
@@ -943,8 +944,8 @@
   <div id="reporte-container" style="padding:24px 40px"></div>
 </div>
 
-<script src="reporte-horas.js?v=20261216-avance"></script>
-<script src="assets/migration-portal-plan.js?v=20261216-avance"></script>
+<script src="reporte-horas.js?v=20261217-monita-avance"></script>
+<script src="assets/migration-portal-plan.js?v=20261217-monita-avance"></script>
 <script>
 function formatHours(value) {
   return Number(value || 0).toFixed(1).replace(/\.0$/, '');
@@ -1173,6 +1174,9 @@ Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task === 'Pruebas UAT'), { hou
   Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Entrega')), { fixedIdx:160, fixedEndIdx:160 });
   Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.milestone), { fixedIdx:161, fixedEndIdx:161 });
 Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Soporte post')), { fixedIdx:135, fixedEndIdx:139 });
+const ROBOTINA_RELEASE_HOLD_IDX = 213; // 17-Dec-26
+const ROBOTINA_RELEASE_HOLD_LABEL = "Aprobación de Ciberseguridad y Alistamiento para salida a producción";
+const ROBOTINA_CHRISTMAS_IDX = 219; // 25-Dec-26
 function applyRobotinaLatestOverrides() {
   const handover = GANTT_ROWS_ROBOTINA.find(row => row.task === 'Empalme Nuevo desarrollador');
   if (handover) handover.inProgress = false;
@@ -1201,10 +1205,10 @@ function applyRobotinaLatestOverrides() {
     documentation.hoursByIndex[documentationDay] = documentationHours;
     documentation.inProgress = false;
   }
-  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Aprobaci')), { fixedIdx:212, fixedEndIdx:212, notesIdx:[], inProgress:true });
-  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Entrega')), { fixedIdx:212, fixedEndIdx:212, inProgress:true });
-  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.milestone), { fixedIdx:213, fixedEndIdx:213 });
-  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Soporte post')), { fixedIdx:214, fixedEndIdx:218 });
+  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Aprobaci')), { fixedIdx:212, fixedEndIdx:212, notesIdx:[], inProgress:false });
+  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Entrega')), { fixedIdx:212, fixedEndIdx:212, inProgress:false });
+  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.milestone), { fixedIdx:214, fixedEndIdx:214, notesIdx:[ROBOTINA_RELEASE_HOLD_IDX] });
+  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Soporte post')), { fixedIdx:215, fixedEndIdx:220, skipIndices:[ROBOTINA_CHRISTMAS_IDX] });
   refreshReporteHorasFromCurrentState();
 }
 // The report must use the same post-override Gantt state as the cards and charts.
@@ -1515,10 +1519,11 @@ function renderRobotinaCard() {
     if (GANTT_DATES[e] <= nowH && !r.inProgress) return false;
     if (GANTT_DATES[s] > nowH) return false;
     return true;
-  });
+  }).map(r => r.task);
+  if (todayIdx === ROBOTINA_RELEASE_HOLD_IDX) curRobotina.push(ROBOTINA_RELEASE_HOLD_LABEL);
   const sr = document.getElementById('robotina-curso-section');
   const br = document.getElementById('robotina-curso-tasks');
-  if (curRobotina.length) { sr.style.display = ''; br.innerHTML = curRobotina.map(t => '<span class="curso-task">' + t.task + '</span>').join(''); }
+  if (curRobotina.length) { sr.style.display = ''; br.innerHTML = curRobotina.map(t => '<span class="curso-task">' + t + '</span>').join(''); }
   else { sr.style.display = 'none'; }
 }
 
@@ -1585,12 +1590,6 @@ function migrationTaskProgress(task, status) {
   return status === 'done' ? 100 : task.progress;
 }
 
-function migrationManagementHours(plan) {
-  const detailedCents = [...plan.tasks, ...(plan.undatedTasks || [])]
-    .reduce((sum, task) => sum + Math.round(task.hours * 100), 0);
-  return Math.max(0, Math.round(plan.budget * 100) - detailedCents) / 100;
-}
-
 function getMigrationProgress(key) {
   const plan = MIGRATION_PORTAL_PLAN[key];
   const today = migrationCutoffDate();
@@ -1626,21 +1625,32 @@ function renderMigrationCard(key) {
   const totalPct = card.querySelector('.total-pct');
   totalPct.textContent = result.total + '%';
   totalPct.title = 'Avance reportado en el portal';
-  const current = plan.tasks.filter(task => statusOf(task) === 'inProgress');
-  const completed = plan.tasks.filter(task => statusOf(task) === 'done');
-  const hoursAtCutoff = migrationHoursAtCutoff(plan.tasks, GANTT_DATES, today);
-  const taskHours = tasks => tasks.reduce((sum, task) => sum + (hoursAtCutoff.get(task) || 0), 0) / 100;
+  const byReportedProgress = plan.hoursFromProgress;
+  const cardStatus = byReportedProgress ? task => {
+    const progress = portalReportedProgress(task, today, plan.progressDate);
+    return progress === 100 ? 'done' : progress > 0 ? 'inProgress' : 'pending';
+  } : statusOf;
+  const current = plan.tasks.filter(task => cardStatus(task) === 'inProgress');
+  const completed = plan.tasks.filter(task => cardStatus(task) === 'done');
   const ganttFinished = completed.length === plan.tasks.length
     && (!plan.undatedTasks?.length || result.total >= 100);
-  const completedHours = taskHours(completed) + (ganttFinished ? migrationManagementHours(plan) : 0);
-  const inProgressHours = taskHours(current);
+  let completedHours, inProgressHours;
+  if (byReportedProgress) {
+    ({ completed:completedHours, inProgress:inProgressHours } = orionProjectHours(getDashboardHoursReport(), key, 'all'));
+  } else {
+    const hoursAtCutoff = migrationHoursAtCutoff(plan.tasks, GANTT_DATES, today);
+    const taskHours = tasks => tasks.reduce((sum, task) => sum + (hoursAtCutoff.get(task) || 0), 0) / 100;
+    completedHours = taskHours(completed) + (ganttFinished ? migrationManagementHours(plan) : 0);
+    inProgressHours = taskHours(current);
+  }
   const displayHours = hours => (ganttFinished ? formatReportHours(hours) : hours.toFixed(2)) + ' h';
   const executed = document.getElementById(prefix + '-ejec');
   executed.textContent = displayHours(completedHours);
   const activeHours = document.getElementById(prefix + '-curso');
   activeHours.previousElementSibling.textContent = 'En curso:';
   activeHours.textContent = inProgressHours.toFixed(2) + ' h';
-  activeHours.title = 'Horas planificadas hasta el día de corte, con un máximo de 8 h por día';
+  activeHours.title = byReportedProgress ? 'Horas proporcionales al avance reportado de las tareas en curso'
+    : 'Horas planificadas hasta el día de corte, con un máximo de 8 h por día';
   const totalHours = document.getElementById(prefix + '-total-h');
   totalHours.previousElementSibling.textContent = 'Total:';
   totalHours.textContent = displayHours(completedHours + inProgressHours);
@@ -1826,8 +1836,10 @@ function buildGantt(rows, dates, title, grayDays, notes, { showProductionLegend 
   rows.forEach(r => {
     if (r.phase && r.phase !== currentPhase) {
       currentPhase = r.phase;
+      const phaseProgress = Number.isFinite(r.reportedPhaseProgress)
+        ? '<span class="gantt-phase-progress" title="Avance reportado en el portal">' + r.reportedPhaseProgress + '%</span>' : '';
       html += '<tr class="phase-row">';
-      html += '<td class="col-task" style="padding:6px 8px;font-size:12px;font-weight:700;color:#1e3a5f">' + currentPhase + '</td>';
+      html += '<td class="col-task" style="padding:6px 8px;font-size:12px;font-weight:700;color:#1e3a5f">' + currentPhase + phaseProgress + '</td>';
       html += '<td class="col-resp"></td><td class="col-hours"></td><td class="col-days"></td>';
       for (let d = 0; d < totalDays; d++) {
         const isGrayDay = grayDays && grayDays.includes(d);
@@ -1842,7 +1854,7 @@ function buildGantt(rows, dates, title, grayDays, notes, { showProductionLegend 
     const barColor = r.portalStatus ? (r.portalStatus === 'done' ? COLOR_DONE : r.portalStatus === 'inProgress' ? COLOR_PROG : COLOR_PEND) : hasDates ? (r.milestone ? COLOR_MILESTONE : !r.inProgress && dates[r.endIdx] <= cutDate ? COLOR_DONE : dates[r.startIdx] > cutDate ? COLOR_PEND : COLOR_PROG) : COLOR_PROG;
     const respShort = r.portalStatus ? r.resp : r.resp.includes('ALPINA') ? (r.resp.includes('2NV')?'2NV+ALPINA':'Alpina') : '2NV';
     html += '<tr class="task-row">';
-    html += '<td class="col-task" style="padding:4px 8px;font-size:11px;color:#334155">' + r.task + '</td>';
+    html += '<td class="col-task"' + (r.progressNote ? ' title="' + r.progressNote + '"' : '') + ' style="padding:4px 8px;font-size:11px;color:#334155">' + r.task + '</td>';
     html += '<td style="font-size:10px;padding:4px">' + respShort + '</td>';
     const cutoffHours = r.excelHours !== undefined ? r.excelHours : (r.plannedHours !== undefined ? r.plannedHours : (r.inProgress || (r.endIdx !== undefined && dates[r.endIdx] > cutDate) ? hoursThroughCutoff(r, dates, cutDate) : (r.startIdx !== undefined && dates[r.startIdx] > cutDate ? 0 : effectiveRowHours(r))));
     html += '<td style="font-size:10px;padding:4px">' + Number(cutoffHours.toFixed(2)) + '</td>';
@@ -1851,7 +1863,7 @@ function buildGantt(rows, dates, title, grayDays, notes, { showProductionLegend 
       const fmtDate = d => d.toLocaleDateString('es-CO', { day:'numeric', month:'short', year:'numeric' });
       const startStr = fmtDate(dates[r.startIdx]);
       const endStr = fmtDate(dates[r.endIdx]);
-      const tooltip = r.task + ' | ' + startStr + ' → ' + endStr + (r.note ? ' ⚠ ' + r.note : '');
+      const tooltip = r.task + ' | ' + startStr + ' → ' + endStr + (r.progressNote ? ' | ' + r.progressNote : '') + (r.note ? ' ⚠ ' + r.note : '');
       const skipSet = r.skipIndices ? new Set(r.skipIndices) : new Set();
       if (r.hoursByIndex && typeof r.hoursByIndex === 'object') {
         for (let i = r.startIdx; i <= r.endIdx; i++) {
@@ -1992,7 +2004,7 @@ function renderGanttFeli() {
 function renderGanttRobotina() {
   const container = document.getElementById('gantt-robotina');
   const startIdx = 11;
-  const ROBOTINA_HOLIDAYS = [125, 165, 180, 190, 206]; // 17-Aug-26, 12-Oct-26, 2-Nov-26, 16-Nov-26 y 8-Dec-26; festivos excluidos de este Gantt
+  const ROBOTINA_HOLIDAYS = [125, 165, 180, 190, 206, ROBOTINA_CHRISTMAS_IDX];
   const dates = GANTT_DATES.slice(startIdx).filter((_, i) => !ROBOTINA_HOLIDAYS.includes(i + startIdx));
   const toRobotinaIdx = globalIdx => globalIdx - startIdx - ROBOTINA_HOLIDAYS.filter(i => i < globalIdx).length;
   const GRAY_DAYS_ROBOTINA = [25, 26, 31, 60, 76, 89, 94, 96, 98, 99, 100, 101, 120, 121, 122, 123, 124, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 163, 164, 166, 167, 168, 169, 170, 174, 175, 176, 177, 178, 179, 182, 183, 184, 185, 186, 187, 188, 189, 192, 193, 194, 195, 196, 197, 198, 199, 200, 204, 205, 206, 207, 208, 209];
@@ -2075,6 +2087,7 @@ function renderGanttRobotina() {
   robotinaNotes[204] = "No se realizan pruebas UAT porque no se cuentan con casos para procesar";
   robotinaNotes[206] = "No se realizan pruebas UAT porque no se cuentan con casos para procesar";
   robotinaNotes[209] = "No se realizan pruebas UAT porque no se cuentan con casos para procesar";
+  robotinaNotes[ROBOTINA_RELEASE_HOLD_IDX] = ROBOTINA_RELEASE_HOLD_LABEL;
   robotinaNotes["Pruebas UAT|121"] = "Cat\u00e1strofe Nacional, p\u00e9rdida de conectividad y energ\u00eda en donde vive Javier";
   robotinaNotes["Pruebas UAT|122"] = "Cat\u00e1strofe Nacional, p\u00e9rdida de conectividad y energ\u00eda en donde vive Javier";
   robotinaNotes["Pruebas UAT|123"] = "Cat\u00e1strofe Nacional, p\u00e9rdida de conectividad y energ\u00eda en donde vive Javier";
@@ -2088,7 +2101,7 @@ function renderGanttRobotina() {
     const copy = { ...r };
     if (copy.fixedIdx !== undefined) copy.fixedIdx = toRobotinaIdx(copy.fixedIdx);
     if (copy.fixedEndIdx !== undefined) copy.fixedEndIdx = toRobotinaIdx(copy.fixedEndIdx);
-    if (copy.skipIndices) copy.skipIndices = copy.skipIndices.map(toRobotinaIdx).filter(i => i >= 0);
+    if (copy.skipIndices) copy.skipIndices = copy.skipIndices.filter(i => i !== ROBOTINA_CHRISTMAS_IDX).map(toRobotinaIdx).filter(i => i >= 0);
     if (copy.hoursByIndex) copy.hoursByIndex = Object.fromEntries(Object.entries(copy.hoursByIndex).map(([idx, hours]) => [toRobotinaIdx(Number(idx)), hours]).filter(([idx]) => idx >= 0));
     if (copy.notesIdx) copy.notesIdx = copy.notesIdx.map(toRobotinaIdx).filter(i => i >= 0);
     return copy;
@@ -2159,7 +2172,7 @@ function renderMigrationGantt(containerId, rows, title) {
   const innerHtml = buildGantt(localRows, dates, title, [], {});
   container.innerHTML = '<div class="gantt-wrap" id="gantt-wrap-' + containerId + '">' + innerHtml + '</div>';
 }
-const { portalDateKey, migrationCutoffDate, migrationHoursAtCutoff, portalTaskStatus } = ReporteHoras;
+const { portalDateKey, migrationCutoffDate, migrationHoursAtCutoff, migrationManagementHours, portalReportedProgress, portalTaskStatus } = ReporteHoras;
 const ORION_PROJECT_NAMES = { alpinacore:'Núcleo común', novapython:'Migración Nova - Python', felipython:'Migración Feli - Python', lamonitapython:'Migración La Monita - Python' };
 
 function formatReportHours(hours) {
@@ -2192,6 +2205,8 @@ function renderPortalMigrationGantt(key, title) {
     return {
       phase: esc(task.phase), task: esc(task.task), resp: esc(task.owner), hours: task.hours,
       days: task.hours / 8, plannedHours: task.hours, portalStatus: status,
+      reportedPhaseProgress: plan.reportedPhases?.[task.phase],
+      progressNote: task.progressNote ? esc(task.progressNote) : '',
       fixedIdx: indices.get(task.start), fixedEndIdx: indices.get(task.end)
     };
   });
@@ -2296,7 +2311,7 @@ function loadState() {
 }
 async function loadServerState() {
   try {
-    const publicStateUrl = './public-state.json?version=20261216-avance-' + Date.now();
+    const publicStateUrl = './public-state.json?version=20261217-avance-' + Date.now();
     const r = await fetch(IS_SERVER ? '/api/data' : publicStateUrl, { cache: 'no-store' });
     const data = await r.json();
     SERVER_REPORTE_HORAS = data.reporteHoras || null;
@@ -3616,7 +3631,7 @@ function loadSupportHtml(input) {
   };
   reader.readAsText(file);
 }
-const SUPPORT_HTML_URL = 'assets/support/dashboard_alpina_2.html?version=20261214-soporte';
+const SUPPORT_HTML_URL = 'assets/support/dashboard_alpina_2.html?version=20261217-soporte';
 function resetSupportHtml() {
   if (!IS_SERVER) return;
   localStorage.removeItem(SUPPORT_HTML_STORAGE_KEY);
