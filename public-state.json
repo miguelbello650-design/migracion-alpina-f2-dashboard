@@ -1933,11 +1933,12 @@
         "resp": "2NV - ALPINA",
         "hours": 0,
         "days": 0,
-        "fixedIdx": 214,
-        "fixedEndIdx": 214,
+        "fixedIdx": 215,
+        "fixedEndIdx": 215,
         "hourAdjustments": {},
         "notesIdx": [
-          213
+          213,
+          214
         ],
         "milestone": true
       },
@@ -1947,8 +1948,8 @@
         "resp": "2NV - ALPINA",
         "hours": 40,
         "days": 5,
-        "fixedIdx": 215,
-        "fixedEndIdx": 220,
+        "fixedIdx": 216,
+        "fixedEndIdx": 221,
         "hourAdjustments": {},
         "skipIndices": [
           219
@@ -3708,7 +3709,7 @@
   ],
   "reporteHoras": {
     "contratadas": 4320,
-    "consumidas": 4699.91,
+    "consumidas": 4736.61,
     "restantes": 0,
     "porcentaje": 100,
     "contratos": [
@@ -3722,8 +3723,8 @@
       {
         "numero": 2,
         "horas": 1300,
-        "consumidas": 379.91,
-        "porcentaje": 29.2,
+        "consumidas": 416.61,
+        "porcentaje": 32,
         "estado": "Horas hasta diciembre de 2026"
       },
       {
@@ -3738,7 +3739,7 @@
     "soporte": 1023,
     "bloques": {
       "Desarrollo": 3436.3,
-      "Migración Orión": 107.31,
+      "Migración Orión": 144.01,
       "Soporte": 1023,
       "Actualización PDD": 39,
       "Actividades adicionales": 94.3
@@ -3864,11 +3865,11 @@
       {
         "month": "2026-12",
         "desarrollo": 45,
-        "migracionOrion": 107.31,
+        "migracionOrion": 144.01,
         "soporte": 14.5,
         "actualizacion": 0,
         "actividades": 0.5,
-        "total": 167.31
+        "total": 204.01
       }
     ],
     "bots": {
@@ -3979,38 +3980,38 @@
         }
       },
       "novapython": {
-        "completed": 35.67,
-        "inProgress": 5.59,
-        "total": 41.26,
+        "completed": 39.81,
+        "inProgress": 9.45,
+        "total": 49.26,
         "monthly": {
           "2026-12": {
-            "completed": 35.67,
-            "inProgress": 5.59,
-            "total": 41.26
+            "completed": 39.81,
+            "inProgress": 9.45,
+            "total": 49.26
           }
         }
       },
       "lamonitapython": {
-        "completed": 12.09,
-        "inProgress": 5.17,
-        "total": 17.26,
+        "completed": 29.36,
+        "inProgress": 3.8,
+        "total": 33.16,
         "monthly": {
           "2026-12": {
-            "completed": 12.09,
-            "inProgress": 5.17,
-            "total": 17.26
+            "completed": 29.36,
+            "inProgress": 3.8,
+            "total": 33.16
           }
         }
       },
       "felipython": {
-        "completed": 19.57,
-        "inProgress": 12.43,
-        "total": 32,
+        "completed": 44.32,
+        "inProgress": 0.48,
+        "total": 44.8,
         "monthly": {
           "2026-12": {
-            "completed": 19.57,
-            "inProgress": 12.43,
-            "total": 32
+            "completed": 44.32,
+            "inProgress": 0.48,
+            "total": 44.8
           }
         }
       }

@@ -944,8 +944,8 @@
   <div id="reporte-container" style="padding:24px 40px"></div>
 </div>
 
-<script src="reporte-horas.js?v=20261217-monita-avance"></script>
-<script src="assets/migration-portal-plan.js?v=20261217-monita-avance"></script>
+<script src="reporte-horas.js?v=20261217-feli-horas"></script>
+<script src="assets/migration-portal-plan.js?v=20261218-monita-avance"></script>
 <script>
 function formatHours(value) {
   return Number(value || 0).toFixed(1).replace(/\.0$/, '');
@@ -1174,7 +1174,7 @@ Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task === 'Pruebas UAT'), { hou
   Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Entrega')), { fixedIdx:160, fixedEndIdx:160 });
   Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.milestone), { fixedIdx:161, fixedEndIdx:161 });
 Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Soporte post')), { fixedIdx:135, fixedEndIdx:139 });
-const ROBOTINA_RELEASE_HOLD_IDX = 213; // 17-Dec-26
+const ROBOTINA_RELEASE_HOLD_DAYS = [213, 214]; // 17-18 Dec 2026
 const ROBOTINA_RELEASE_HOLD_LABEL = "Aprobación de Ciberseguridad y Alistamiento para salida a producción";
 const ROBOTINA_CHRISTMAS_IDX = 219; // 25-Dec-26
 function applyRobotinaLatestOverrides() {
@@ -1207,8 +1207,8 @@ function applyRobotinaLatestOverrides() {
   }
   Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Aprobaci')), { fixedIdx:212, fixedEndIdx:212, notesIdx:[], inProgress:false });
   Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Entrega')), { fixedIdx:212, fixedEndIdx:212, inProgress:false });
-  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.milestone), { fixedIdx:214, fixedEndIdx:214, notesIdx:[ROBOTINA_RELEASE_HOLD_IDX] });
-  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Soporte post')), { fixedIdx:215, fixedEndIdx:220, skipIndices:[ROBOTINA_CHRISTMAS_IDX] });
+  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.milestone), { fixedIdx:215, fixedEndIdx:215, notesIdx:[...ROBOTINA_RELEASE_HOLD_DAYS] });
+  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Soporte post')), { fixedIdx:216, fixedEndIdx:221, skipIndices:[ROBOTINA_CHRISTMAS_IDX] });
   refreshReporteHorasFromCurrentState();
 }
 // The report must use the same post-override Gantt state as the cards and charts.
@@ -1520,7 +1520,7 @@ function renderRobotinaCard() {
     if (GANTT_DATES[s] > nowH) return false;
     return true;
   }).map(r => r.task);
-  if (todayIdx === ROBOTINA_RELEASE_HOLD_IDX) curRobotina.push(ROBOTINA_RELEASE_HOLD_LABEL);
+  if (ROBOTINA_RELEASE_HOLD_DAYS.includes(todayIdx)) curRobotina.push(ROBOTINA_RELEASE_HOLD_LABEL);
   const sr = document.getElementById('robotina-curso-section');
   const br = document.getElementById('robotina-curso-tasks');
   if (curRobotina.length) { sr.style.display = ''; br.innerHTML = curRobotina.map(t => '<span class="curso-task">' + t + '</span>').join(''); }
@@ -1586,10 +1586,6 @@ function renderGoogleNovaCard() {
 
 renderGoogleNovaCard();
 
-function migrationTaskProgress(task, status) {
-  return status === 'done' ? 100 : task.progress;
-}
-
 function getMigrationProgress(key) {
   const plan = MIGRATION_PORTAL_PLAN[key];
   const today = migrationCutoffDate();
@@ -1597,7 +1593,7 @@ function getMigrationProgress(key) {
   const phases = [...new Set(plan.tasks.map(task => task.phase))].map(phase => {
     const tasks = plan.tasks.filter(task => task.phase === phase);
     const hours = tasks.reduce((sum, task) => sum + task.hours, 0);
-    const progress = tasks.map(task => migrationTaskProgress(task, statusOf(task)));
+    const progress = tasks.map(task => statusOf(task) === 'done' ? 100 : portalReportedProgress(task, today, plan.progressDate));
     const pct = hours ? Math.round(tasks.reduce((sum, task, i) => sum + task.hours * progress[i], 0) / hours) : 0;
     const state = progress.every(value => value === 100) ? 'completado'
       : progress.some(value => value > 0) ? 'en_progreso' : 'pendiente';
@@ -1625,7 +1621,7 @@ function renderMigrationCard(key) {
   const totalPct = card.querySelector('.total-pct');
   totalPct.textContent = result.total + '%';
   totalPct.title = 'Avance reportado en el portal';
-  const byReportedProgress = plan.hoursFromProgress;
+  const byReportedProgress = migrationUsesReportedHours(plan, today);
   const cardStatus = byReportedProgress ? task => {
     const progress = portalReportedProgress(task, today, plan.progressDate);
     return progress === 100 ? 'done' : progress > 0 ? 'inProgress' : 'pending';
@@ -2087,7 +2083,7 @@ function renderGanttRobotina() {
   robotinaNotes[204] = "No se realizan pruebas UAT porque no se cuentan con casos para procesar";
   robotinaNotes[206] = "No se realizan pruebas UAT porque no se cuentan con casos para procesar";
   robotinaNotes[209] = "No se realizan pruebas UAT porque no se cuentan con casos para procesar";
-  robotinaNotes[ROBOTINA_RELEASE_HOLD_IDX] = ROBOTINA_RELEASE_HOLD_LABEL;
+  for (const day of ROBOTINA_RELEASE_HOLD_DAYS) robotinaNotes[day] = ROBOTINA_RELEASE_HOLD_LABEL;
   robotinaNotes["Pruebas UAT|121"] = "Cat\u00e1strofe Nacional, p\u00e9rdida de conectividad y energ\u00eda en donde vive Javier";
   robotinaNotes["Pruebas UAT|122"] = "Cat\u00e1strofe Nacional, p\u00e9rdida de conectividad y energ\u00eda en donde vive Javier";
   robotinaNotes["Pruebas UAT|123"] = "Cat\u00e1strofe Nacional, p\u00e9rdida de conectividad y energ\u00eda en donde vive Javier";
@@ -2172,7 +2168,7 @@ function renderMigrationGantt(containerId, rows, title) {
   const innerHtml = buildGantt(localRows, dates, title, [], {});
   container.innerHTML = '<div class="gantt-wrap" id="gantt-wrap-' + containerId + '">' + innerHtml + '</div>';
 }
-const { portalDateKey, migrationCutoffDate, migrationHoursAtCutoff, migrationManagementHours, portalReportedProgress, portalTaskStatus } = ReporteHoras;
+const { portalDateKey, migrationCutoffDate, migrationHoursAtCutoff, migrationManagementHours, migrationUsesReportedHours, portalReportedProgress, portalTaskStatus } = ReporteHoras;
 const ORION_PROJECT_NAMES = { alpinacore:'Núcleo común', novapython:'Migración Nova - Python', felipython:'Migración Feli - Python', lamonitapython:'Migración La Monita - Python' };
 
 function formatReportHours(hours) {
@@ -2311,7 +2307,7 @@ function loadState() {
 }
 async function loadServerState() {
   try {
-    const publicStateUrl = './public-state.json?version=20261217-avance-' + Date.now();
+    const publicStateUrl = './public-state.json?version=20261218-avance-' + Date.now();
     const r = await fetch(IS_SERVER ? '/api/data' : publicStateUrl, { cache: 'no-store' });
     const data = await r.json();
     SERVER_REPORTE_HORAS = data.reporteHoras || null;

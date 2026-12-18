@@ -55,9 +55,9 @@ const MIGRATION_PORTAL_PLAN = {
   },
   "novapython": {
     "owner": "Equipo Orión",
-    "progress": 60,
+    "progress": 65,
     "progressDate": "2026-12-16",
-    "reportedPhases": { "Análisis": 100, "Construcción": 100, "Pruebas unitarias": 67 },
+    "reportedPhases": { "Análisis": 100, "Construcción": 100, "Pruebas unitarias": 100 },
     "status": "En curso",
     "budget": 64.4,
     "tasks": [
@@ -149,8 +149,10 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-17",
         "end": "2026-12-17",
         "owner": "Laura Quintero",
-        "progress": 67,
-        "progressNote": "HU02, HU03, HU04 y HU05: pruebas unitarias al 100 % cada una."
+        "progress": 100,
+        "progressDate": "2026-12-17",
+        "previousProgress": 67,
+        "progressNote": "Fase completada al 100 % al 17 de diciembre. HU02, HU03, HU04 y HU05: pruebas unitarias al 100 % cada una."
       },
       {
         "phase": "Pruebas con el cliente",
@@ -174,10 +176,10 @@ const MIGRATION_PORTAL_PLAN = {
   },
   "lamonitapython": {
     "owner": "Equipo Orión",
-    "progress": 25,
+    "progress": 46,
     "progressDate": "2026-12-16",
     "hoursFromProgress": true,
-    "reportedPhases": { "Análisis": 50, "Construcción": 50 },
+    "reportedPhases": { "Análisis": 50, "Construcción": 100, "Pruebas unitarias": 25 },
     "status": "En curso",
     "budget": 64.1,
     "tasks": [
@@ -215,7 +217,9 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-22",
         "end": "2026-12-22",
         "owner": "Laura Quintero",
-        "progress": 64
+        "progress": 100,
+        "progressDate": "2026-12-18",
+        "previousProgress": 64
       },
       {
         "phase": "Construcción",
@@ -224,7 +228,8 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-22",
         "end": "2026-12-23",
         "owner": "Laura Quintero",
-        "progress": 0.0
+        "progress": 100,
+        "progressDate": "2026-12-18"
       },
       {
         "phase": "Construcción",
@@ -233,7 +238,8 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-23",
         "end": "2026-12-23",
         "owner": "Laura Quintero",
-        "progress": 0.0
+        "progress": 100,
+        "progressDate": "2026-12-18"
       },
       {
         "phase": "Construcción",
@@ -242,7 +248,8 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-23",
         "end": "2026-12-24",
         "owner": "Laura Quintero",
-        "progress": 0.0
+        "progress": 100,
+        "progressDate": "2026-12-18"
       },
       {
         "phase": "Construcción",
@@ -251,7 +258,8 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-24",
         "end": "2026-12-24",
         "owner": "Laura Quintero",
-        "progress": 0.0
+        "progress": 100,
+        "progressDate": "2026-12-18"
       },
       {
         "phase": "Pruebas unitarias",
@@ -260,7 +268,9 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-24",
         "end": "2026-12-24",
         "owner": "Laura Quintero",
-        "progress": 0.0
+        "progress": 25,
+        "progressDate": "2026-12-18",
+        "progressNote": "Avance reportado al 18 de diciembre: 25 %."
       },
       {
         "phase": "Pruebas con el cliente",
@@ -284,9 +294,11 @@ const MIGRATION_PORTAL_PLAN = {
   },
   "felipython": {
     "owner": "Equipo Orión",
-    "progress": 23,
+    "progress": 47,
     "progressDate": "2026-12-16",
-    "reportedPhases": { "Análisis": 100, "Construcción": 50 },
+    "hoursFromProgress": true,
+    "hoursFromProgressSince": "2026-12-17",
+    "reportedPhases": { "Análisis": 100, "Construcción": 100, "Pruebas unitarias": 10 },
     "status": "En curso",
     "budget": 73.9,
     "tasks": [
@@ -315,7 +327,9 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-16",
         "end": "2026-12-17",
         "owner": "Mario Paz",
-        "progress": 75
+        "progress": 100,
+        "progressDate": "2026-12-17",
+        "previousProgress": 75
       },
       {
         "phase": "Construcción",
@@ -324,7 +338,8 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-17",
         "end": "2026-12-18",
         "owner": "Mario Paz",
-        "progress": 0.0
+        "progress": 100,
+        "progressDate": "2026-12-17"
       },
       {
         "phase": "Construcción",
@@ -333,7 +348,8 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-18",
         "end": "2026-12-18",
         "owner": "Mario Paz",
-        "progress": 0.0
+        "progress": 100,
+        "progressDate": "2026-12-17"
       },
       {
         "phase": "Construcción",
@@ -342,7 +358,8 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-18",
         "end": "2026-12-18",
         "owner": "Mario Paz",
-        "progress": 0.0
+        "progress": 100,
+        "progressDate": "2026-12-17"
       },
       {
         "phase": "Construcción",
@@ -351,7 +368,8 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-18",
         "end": "2026-12-21",
         "owner": "Mario Paz",
-        "progress": 0.0
+        "progress": 100,
+        "progressDate": "2026-12-17"
       },
       {
         "phase": "Construcción",
@@ -360,7 +378,8 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-21",
         "end": "2026-12-21",
         "owner": "Mario Paz",
-        "progress": 0.0
+        "progress": 100,
+        "progressDate": "2026-12-17"
       },
       {
         "phase": "Construcción",
@@ -369,7 +388,8 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-21",
         "end": "2026-12-21",
         "owner": "Mario Paz",
-        "progress": 0.0
+        "progress": 100,
+        "progressDate": "2026-12-17"
       },
       {
         "phase": "Pruebas unitarias",
@@ -378,7 +398,9 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-21",
         "end": "2026-12-22",
         "owner": "Mario Paz",
-        "progress": 0.0
+        "progress": 10,
+        "progressDate": "2026-12-17",
+        "progressNote": "Avance reportado al 17 de diciembre: 10 %."
       },
       {
         "phase": "Pruebas con el cliente",

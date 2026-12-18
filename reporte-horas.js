@@ -157,7 +157,9 @@
   }
 
   function portalReportedProgress(task, cutoff, progressDate) {
-    return progressDate && progressDate <= cutoff ? task.progress : 0;
+    const reportedOn = task.progressDate || progressDate;
+    if (reportedOn && reportedOn <= cutoff) return task.progress;
+    return progressDate && progressDate <= cutoff ? (task.previousProgress ?? 0) : 0;
   }
 
   function portalTaskStatus(task, cutoff, progressDate) {
@@ -204,10 +206,14 @@
     return Math.max(0, Math.round(project.budget * 100) - detailedCents) / 100;
   }
 
+  function migrationUsesReportedHours(project, cutoff) {
+    return project.hoursFromProgress && (!project.hoursFromProgressSince || project.hoursFromProgressSince <= cutoff);
+  }
+
   function migrationHoursByProject(plan, dates, cutoff) {
     return Object.fromEntries(Object.entries(plan).map(([key, project]) => {
       const monthly = {};
-      if (project.hoursFromProgress) {
+      if (migrationUsesReportedHours(project, cutoff)) {
         if (project.progressDate && project.progressDate <= cutoff) {
           // The export reports cumulative progress, not the dates the work was performed.
           const [year, month] = project.progressDate.split('-');
@@ -370,5 +376,5 @@
     return { contratadas, consumidas, restantes, porcentaje, contratos, desarrollo: Number(desarrolloRaw.toFixed(1)), soporte: Number(soporteRaw.toFixed(1)), bloques, mensuales: monthlyBlocks, bots, migracionProyectos };
   }
 
-  return { calculateReporteHoras, migrationHoursAtCutoff, migrationHoursByProject, migrationCutoffDate, migrationWorkdays, migrationManagementHours, portalReportedProgress, portalTaskStatus, portalDateKey, ORION_LABEL };
+  return { calculateReporteHoras, migrationHoursAtCutoff, migrationHoursByProject, migrationCutoffDate, migrationWorkdays, migrationManagementHours, migrationUsesReportedHours, portalReportedProgress, portalTaskStatus, portalDateKey, ORION_LABEL };
 });

@@ -36,13 +36,12 @@ test('Core tests close after their end date without changing accumulated hours',
 
 test('Feli fits client testing and deployment into the schedule through December 24', () => {
   const ganttDates = Array.from({ length: 15 }, (_, i) => new Date(2026, 11, i + 14));
-  const feliAt = day => calculateReporteHoras({
-    ganttDates, migrationPlan, now:new Date(2026, 11, day)
-  }).migracionProyectos.felipython;
-  assert.equal(feliAt(15).total, 16);
-  assert.equal(feliAt(22).total, 53.76);
-  assert.equal(feliAt(23).total, 61.76);
-  assert.equal(feliAt(24).total, 66.42);
+  const scheduledAt = day => [...migrationHoursAtCutoff(migrationPlan.felipython.tasks, ganttDates, '2026-12-' + day).values()]
+    .reduce((sum, hours) => sum + hours, 0) / 100;
+  assert.equal(scheduledAt(15), 16);
+  assert.equal(scheduledAt(22), 53.76);
+  assert.equal(scheduledAt(23), 61.76);
+  assert.equal(scheduledAt(24), 66.42);
 });
 
 test('Nova closes December 21 and La Monita runs from December 17 to 29 on business days', () => {
@@ -88,17 +87,19 @@ test('La Monita reports the latest task progress in all totals without also bill
   const reportAt = (day, plan = migrationPlan, dates = ganttDates) => calculateReporteHoras({
     ganttDates:dates, migrationPlan:plan, now:new Date(2026, 11, day)
   });
-  const expected = { completed:12.09, inProgress:5.17, total:17.26 };
+  const previous = { completed:12.09, inProgress:5.17, total:17.26 };
+  const latest = { completed:29.36, inProgress:3.8, total:33.16 };
   assert.equal(reportAt(15).migracionProyectos.lamonitapython.total, 0);
-  for (const day of [16, 17, 29]) {
+  for (const day of [16, 17, 18, 29]) {
+    const expected = day < 18 ? previous : latest;
     const before = reportAt(day, { ...migrationPlan, lamonitapython: { ...migrationPlan.lamonitapython, progressDate: null } });
     const report = reportAt(day);
     assert.deepEqual(report.migracionProyectos.lamonitapython, { ...expected, monthly:{ '2026-12':expected } });
-    assert.equal(report.bloques[ORION_LABEL], Number((before.bloques[ORION_LABEL] + 17.26).toFixed(2)));
-    assert.equal(report.consumidas, Number((before.consumidas + 17.26).toFixed(2)));
+    assert.equal(report.bloques[ORION_LABEL], Number((before.bloques[ORION_LABEL] + expected.total).toFixed(2)));
+    assert.equal(report.consumidas, Number((before.consumidas + expected.total).toFixed(2)));
   }
-  const monthlyOnly = reportAt(17, { lamonitapython:migrationPlan.lamonitapython }, []);
-  assert.equal(monthlyOnly.mensuales.find(month => month.month === '2026-12').migracionOrion, 17.26);
+  const monthlyOnly = reportAt(18, { lamonitapython:migrationPlan.lamonitapython }, []);
+  assert.equal(monthlyOnly.mensuales.find(month => month.month === '2026-12').migracionOrion, 33.16);
 });
 
 test('Early progress is visible without charging the task before its scheduled date', () => {
@@ -108,4 +109,38 @@ test('Early progress is visible without charging the task before its scheduled d
   assert.equal(portalTaskStatus(unitTests, '2026-12-15', nova.progressDate), 'pending');
   assert.equal(portalTaskStatus(unitTests, '2026-12-16', nova.progressDate), 'inProgress');
   assert.equal(migrationHoursAtCutoff(nova.tasks, dates, '2026-12-16').get(unitTests), 0);
+});
+
+test('Nova completes unit testing on December 17 without moving dates or charging future work', () => {
+  const nova = migrationPlan.novapython;
+  const unitTests = nova.tasks.find(task => task.task === 'Pruebas unitarias');
+  const ganttDates = Array.from({ length: 22 }, (_, i) => new Date(2026, 11, i + 10));
+  assert.equal(nova.progress, 65);
+  assert.equal(nova.reportedPhases['Pruebas unitarias'], 100);
+  assert.equal(portalTaskStatus(unitTests, '2026-12-17', nova.progressDate), 'done');
+  const report = calculateReporteHoras({ ganttDates, migrationPlan, now:new Date(2026, 11, 17) });
+  const { completed, inProgress, total } = report.migracionProyectos.novapython;
+  assert.deepEqual([completed, inProgress, total], [39.81, 1.45, 41.26]);
+});
+
+test('Feli uses reported hours from December 17 in project, month and contract totals', () => {
+  const feli = migrationPlan.felipython;
+  const cutoff = '2026-12-17';
+  const statusOf = task => portalTaskStatus(task, cutoff, feli.progressDate);
+  const unitTests = feli.tasks.find(task => task.phase === 'Pruebas unitarias');
+  const ganttDates = Array.from({ length: 22 }, (_, i) => new Date(2026, 11, i + 10));
+  assert.equal(feli.progress, 47);
+  assert.equal(feli.tasks.filter(task => statusOf(task) === 'done').length, 9);
+  assert.equal(unitTests.progress, 10);
+  assert.equal(statusOf(unitTests), 'inProgress');
+  assert.equal(migrationHoursAtCutoff(feli.tasks, ganttDates, cutoff).get(unitTests), 0);
+  const input = { ganttDates, migrationPlan, now:new Date(2026, 11, 17), contratadas:100 };
+  const report = calculateReporteHoras(input);
+  const calendar = calculateReporteHoras({ ...input, migrationPlan:{ ...migrationPlan, felipython:{ ...feli, hoursFromProgress:false } } });
+  const expected = { completed:44.32, inProgress:0.48, total:44.8 };
+  assert.deepEqual(report.migracionProyectos.felipython, { ...expected, monthly:{ '2026-12':expected } });
+  assert.equal(report.bloques[ORION_LABEL], Number((calendar.bloques[ORION_LABEL] + 12.8).toFixed(2)));
+  assert.equal(report.consumidas, Number((calendar.consumidas + 12.8).toFixed(2)));
+  assert.equal(report.contratos[1].consumidas, Number((report.consumidas - 100).toFixed(2)));
+  assert.equal(report.mensuales.at(-1).migracionOrion, report.bloques[ORION_LABEL]);
 });
