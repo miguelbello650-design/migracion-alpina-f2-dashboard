@@ -44,14 +44,17 @@ test('Feli fits client testing and deployment into the schedule through December
   assert.equal(scheduledAt(24), 66.42);
 });
 
-test('Nova closes December 21 and La Monita runs from December 17 to 29 on business days', () => {
+test('Nova starts client testing December 21 and La Monita keeps its business-day schedule', () => {
   const ganttDates = Array.from({ length: 22 }, (_, i) => new Date(2026, 11, i + 10));
   const at = day => calculateReporteHoras({
     ganttDates, migrationPlan, now:new Date(2026, 11, day)
   }).migracionProyectos;
   assert.equal(at(15).novapython.total, 25.26);
-  assert.equal(at(18).novapython.total, 49.26);
-  assert.equal(at(21).novapython.total, 57.07);
+  assert.equal(at(18).novapython.total, 39.81);
+  assert.equal(at(20).novapython.total, 39.81);
+  assert.equal(at(21).novapython.total, 44.41);
+  assert.equal(at(22).novapython.total, 52.41);
+  assert.equal(at(23).novapython.total, 57.07);
   const monita = migrationPlan.lamonitapython;
   const plannedAt = day => [...migrationHoursAtCutoff(monita.tasks, ganttDates, '2026-12-' + day).values()]
     .reduce((sum, hours) => sum + hours, 0) / 100;
@@ -88,18 +91,19 @@ test('La Monita reports the latest task progress in all totals without also bill
     ganttDates:dates, migrationPlan:plan, now:new Date(2026, 11, day)
   });
   const previous = { completed:12.09, inProgress:5.17, total:17.26 };
-  const latest = { completed:29.36, inProgress:3.8, total:33.16 };
+  const intermediate = { completed:29.36, inProgress:3.8, total:33.16 };
+  const latest = { completed:29.36, inProgress:6.22, total:35.58 };
   assert.equal(reportAt(15).migracionProyectos.lamonitapython.total, 0);
-  for (const day of [16, 17, 18, 29]) {
-    const expected = day < 18 ? previous : latest;
+  for (const day of [16, 17, 18, 20, 21, 29]) {
+    const expected = day < 18 ? previous : day < 21 ? intermediate : latest;
     const before = reportAt(day, { ...migrationPlan, lamonitapython: { ...migrationPlan.lamonitapython, progressDate: null } });
     const report = reportAt(day);
     assert.deepEqual(report.migracionProyectos.lamonitapython, { ...expected, monthly:{ '2026-12':expected } });
     assert.equal(report.bloques[ORION_LABEL], Number((before.bloques[ORION_LABEL] + expected.total).toFixed(2)));
     assert.equal(report.consumidas, Number((before.consumidas + expected.total).toFixed(2)));
   }
-  const monthlyOnly = reportAt(18, { lamonitapython:migrationPlan.lamonitapython }, []);
-  assert.equal(monthlyOnly.mensuales.find(month => month.month === '2026-12').migracionOrion, 33.16);
+  const monthlyOnly = reportAt(21, { lamonitapython:migrationPlan.lamonitapython }, []);
+  assert.equal(monthlyOnly.mensuales.find(month => month.month === '2026-12').migracionOrion, 35.58);
 });
 
 test('Early progress is visible without charging the task before its scheduled date', () => {
@@ -120,7 +124,7 @@ test('Nova completes unit testing on December 17 without moving dates or chargin
   assert.equal(portalTaskStatus(unitTests, '2026-12-17', nova.progressDate), 'done');
   const report = calculateReporteHoras({ ganttDates, migrationPlan, now:new Date(2026, 11, 17) });
   const { completed, inProgress, total } = report.migracionProyectos.novapython;
-  assert.deepEqual([completed, inProgress, total], [39.81, 1.45, 41.26]);
+  assert.deepEqual([completed, inProgress, total], [39.81, 0, 39.81]);
 });
 
 test('Feli uses reported hours from December 17 in project, month and contract totals', () => {
@@ -129,18 +133,22 @@ test('Feli uses reported hours from December 17 in project, month and contract t
   const statusOf = task => portalTaskStatus(task, cutoff, feli.progressDate);
   const unitTests = feli.tasks.find(task => task.phase === 'Pruebas unitarias');
   const ganttDates = Array.from({ length: 22 }, (_, i) => new Date(2026, 11, i + 10));
-  assert.equal(feli.progress, 47);
+  assert.equal(feli.progress, 65);
   assert.equal(feli.tasks.filter(task => statusOf(task) === 'done').length, 9);
-  assert.equal(unitTests.progress, 10);
+  assert.equal(unitTests.progress, 97);
   assert.equal(statusOf(unitTests), 'inProgress');
   assert.equal(migrationHoursAtCutoff(feli.tasks, ganttDates, cutoff).get(unitTests), 0);
-  const input = { ganttDates, migrationPlan, now:new Date(2026, 11, 17), contratadas:100 };
-  const report = calculateReporteHoras(input);
-  const calendar = calculateReporteHoras({ ...input, migrationPlan:{ ...migrationPlan, felipython:{ ...feli, hoursFromProgress:false } } });
-  const expected = { completed:44.32, inProgress:0.48, total:44.8 };
-  assert.deepEqual(report.migracionProyectos.felipython, { ...expected, monthly:{ '2026-12':expected } });
-  assert.equal(report.bloques[ORION_LABEL], Number((calendar.bloques[ORION_LABEL] + 12.8).toFixed(2)));
-  assert.equal(report.consumidas, Number((calendar.consumidas + 12.8).toFixed(2)));
-  assert.equal(report.contratos[1].consumidas, Number((report.consumidas - 100).toFixed(2)));
-  assert.equal(report.mensuales.at(-1).migracionOrion, report.bloques[ORION_LABEL]);
+  for (const day of [17, 20, 21, 23]) {
+    const input = { ganttDates, migrationPlan, now:new Date(2026, 11, day), contratadas:100 };
+    const report = calculateReporteHoras(input);
+    const calendar = calculateReporteHoras({ ...input, migrationPlan:{ ...migrationPlan, felipython:{ ...feli, hoursFromProgress:false } } });
+    const expected = day < 21 ? { completed:44.32, inProgress:0.48, total:44.8 }
+      : { completed:44.32, inProgress:4.69, total:49.01 };
+    assert.deepEqual(report.migracionProyectos.felipython, { ...expected, monthly:{ '2026-12':expected } });
+    const delta = expected.total - calendar.migracionProyectos.felipython.total;
+    assert.equal(report.bloques[ORION_LABEL], Number((calendar.bloques[ORION_LABEL] + delta).toFixed(2)));
+    assert.equal(report.consumidas, Number((calendar.consumidas + delta).toFixed(2)));
+    assert.equal(report.contratos[1].consumidas, Number((report.consumidas - 100).toFixed(2)));
+    assert.equal(report.mensuales.at(-1).migracionOrion, report.bloques[ORION_LABEL]);
+  }
 });

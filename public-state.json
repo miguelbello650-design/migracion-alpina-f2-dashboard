@@ -1933,12 +1933,13 @@
         "resp": "2NV - ALPINA",
         "hours": 0,
         "days": 0,
-        "fixedIdx": 215,
-        "fixedEndIdx": 215,
+        "fixedIdx": 216,
+        "fixedEndIdx": 216,
         "hourAdjustments": {},
         "notesIdx": [
           213,
-          214
+          214,
+          215
         ],
         "milestone": true
       },
@@ -1948,8 +1949,8 @@
         "resp": "2NV - ALPINA",
         "hours": 40,
         "days": 5,
-        "fixedIdx": 216,
-        "fixedEndIdx": 221,
+        "fixedIdx": 217,
+        "fixedEndIdx": 222,
         "hourAdjustments": {},
         "skipIndices": [
           219
@@ -3102,7 +3103,7 @@
       "2026-9": 43.5,
       "2026-10": 37,
       "2026-11": 46.5,
-      "2026-12": 14.5
+      "2026-12": 17
     },
     "actualizacion_feli": {
       "2025-11": 0,
@@ -3709,7 +3710,7 @@
   ],
   "reporteHoras": {
     "contratadas": 4320,
-    "consumidas": 4736.61,
+    "consumidas": 4740.89,
     "restantes": 0,
     "porcentaje": 100,
     "contratos": [
@@ -3723,8 +3724,8 @@
       {
         "numero": 2,
         "horas": 1300,
-        "consumidas": 416.61,
-        "porcentaje": 32,
+        "consumidas": 420.89,
+        "porcentaje": 32.4,
         "estado": "Horas hasta diciembre de 2026"
       },
       {
@@ -3736,11 +3737,11 @@
       }
     ],
     "desarrollo": 3569.6,
-    "soporte": 1023,
+    "soporte": 1025.5,
     "bloques": {
       "Desarrollo": 3436.3,
-      "Migración Orión": 144.01,
-      "Soporte": 1023,
+      "Migración Orión": 145.79,
+      "Soporte": 1025.5,
       "Actualización PDD": 39,
       "Actividades adicionales": 94.3
     },
@@ -3865,11 +3866,11 @@
       {
         "month": "2026-12",
         "desarrollo": 45,
-        "migracionOrion": 144.01,
-        "soporte": 14.5,
+        "migracionOrion": 145.79,
+        "soporte": 17,
         "actualizacion": 0,
         "actividades": 0.5,
-        "total": 204.01
+        "total": 208.29
       }
     ],
     "bots": {
@@ -3981,37 +3982,37 @@
       },
       "novapython": {
         "completed": 39.81,
-        "inProgress": 9.45,
-        "total": 49.26,
+        "inProgress": 4.6,
+        "total": 44.41,
         "monthly": {
           "2026-12": {
             "completed": 39.81,
-            "inProgress": 9.45,
-            "total": 49.26
+            "inProgress": 4.6,
+            "total": 44.41
           }
         }
       },
       "lamonitapython": {
         "completed": 29.36,
-        "inProgress": 3.8,
-        "total": 33.16,
+        "inProgress": 6.22,
+        "total": 35.58,
         "monthly": {
           "2026-12": {
             "completed": 29.36,
-            "inProgress": 3.8,
-            "total": 33.16
+            "inProgress": 6.22,
+            "total": 35.58
           }
         }
       },
       "felipython": {
         "completed": 44.32,
-        "inProgress": 0.48,
-        "total": 44.8,
+        "inProgress": 4.69,
+        "total": 49.01,
         "monthly": {
           "2026-12": {
             "completed": 44.32,
-            "inProgress": 0.48,
-            "total": 44.8
+            "inProgress": 4.69,
+            "total": 49.01
           }
         }
       }

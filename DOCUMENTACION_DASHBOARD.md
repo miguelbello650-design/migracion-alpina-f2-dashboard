@@ -771,3 +771,12 @@ Pruebas Python:
 - **Feli** queda en **47%**, con Análisis y Construcción al 100% y Pruebas unitarias al 10%. Desde el corte del 17 usa el avance por tarea para calcular las horas, igual que La Monita: **44.32 h ejecutadas** y **0.48 h en curso**, sin duplicar horas del calendario ni recalcular cortes anteriores.
 - **La Monita** queda en **46%** calculado con la ponderación del portal y los hitos no actualizados sin cambios. Análisis está al 50%, Construcción al 100% y Pruebas unitarias al 25%. El reporte suma **29.36 h ejecutadas** y **3.80 h en curso** (**33.16 h**), con entrega el **29 de diciembre** y **64.1 h** planificadas.
 - El estado público se sincroniza con el 3000. Diciembre suma **204.01 h**, incluidas **144.01 h** de Migración Orión y **14.5 h** de Soporte. El acumulado es **4736.61 h** y el Contrato 2 registra **416.61 h consumidas (32.0%)**.
+
+## Corte del 21 de diciembre de 2026
+
+- **Robotina**: la alerta de ciberseguridad y alistamiento abarca el **17, 18 y 21**, con columnas grises y sin horas. La salida a producción queda el **22** y la estabilización el **23, 24, 28, 29 y 30 de diciembre**. Se mantiene el **90%** de avance.
+- **Nova (65%)**: el **18** queda en gris, con la alerta de espera para la reunión de UAT. Las UAT quedan el **21 y 22** y la entrega el **23**. El cálculo por calendario registra **39.81 h ejecutadas** y **4.60 h en curso** (**44.41 h**) al corte.
+- **La Monita (54%)**: Análisis **50%**, Construcción **100%** y Pruebas unitarias **75%**. Acumula **29.36 h ejecutadas** y **6.22 h en curso** (**35.58 h**). Mantiene la entrega del **29** y el plan de **64.1 h**.
+- **Feli (65%)**: Análisis y Construcción **100%**, y Pruebas unitarias **97%**. Acumula **44.32 h ejecutadas** y **4.69 h en curso** (**49.01 h**). Mantiene la entrega del **24** y el plan de **73.9 h**.
+- En los Gantt de migración Python, **Actividad / Tarea** muestra solo los nombres. Las tarjetas de avance conservan los porcentajes; en Feli y La Monita, los estados y las horas reflejan el avance reportado por tarea.
+- Se sincronizan el estado público y el HTML de soporte con el 3000. Diciembre suma **208.29 h**, incluidas **145.79 h** de Migración Orión y **17.00 h** de Soporte. El acumulado es **4740.89 h** y el Contrato 2 registra **420.89 h consumidas (32.4%)**.

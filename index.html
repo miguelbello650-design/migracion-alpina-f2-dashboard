@@ -501,6 +501,8 @@
   .gantt-current-column-marker { position:absolute; top:34px; bottom:0; width:26px; background:rgba(239,68,68,0.25); pointer-events:none; z-index:4; }
   th.gray-header.today-header { background: #ef4444 !important; }
   th.gray-header { background: #94a3b8 !important; color: #fff !important; }
+  #gantt-robotina th.gray-header.today-header,
+  #gantt-novapython th.gray-header.today-header { background: #94a3b8 !important; }
   .gantt-scrollbar { overflow-x: auto; height: 12px; position: fixed; bottom: 0; left: 0; right: 0; z-index: 999; background: #e8eef6; box-shadow: 0 -1px 4px rgba(0,0,0,0.1); }
   .gantt-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 14px 16px; border: 1px solid #dbe5f1; border-left: 4px solid #06b6d4; border-radius: 6px; background: #f8fbff; }
   .gantt-header h2 { font-size: 17px; color: #0f172a; }
@@ -519,7 +521,6 @@
   .gantt-table .phase-row td { background: #edf5ff; font-weight: 700; color: #1e3a5f; }
   .gantt-table .phase-row td:first-child { border-left: 4px solid #06b6d4; }
   .gantt-table .phase-row .col-task { font-size: 12px; }
-  .gantt-phase-progress { margin-inline-start: 8px; color: #475569; font-weight: 600; white-space: nowrap; }
   .gantt-table .task-row td { background: rgba(255,255,255,.92); transition: background .2s ease; }
   .gantt-table .task-row:hover td { background: #f0f7ff; }
   .gantt-table .col-info, .gantt-table thead th { font-variant-numeric: tabular-nums; }
@@ -944,8 +945,8 @@
   <div id="reporte-container" style="padding:24px 40px"></div>
 </div>
 
-<script src="reporte-horas.js?v=20261217-feli-horas"></script>
-<script src="assets/migration-portal-plan.js?v=20261218-monita-avance"></script>
+<script src="reporte-horas.js?v=20261221-monita-avance"></script>
+<script src="assets/migration-portal-plan.js?v=20261221-feli-avance"></script>
 <script>
 function formatHours(value) {
   return Number(value || 0).toFixed(1).replace(/\.0$/, '');
@@ -1174,7 +1175,7 @@ Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task === 'Pruebas UAT'), { hou
   Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Entrega')), { fixedIdx:160, fixedEndIdx:160 });
   Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.milestone), { fixedIdx:161, fixedEndIdx:161 });
 Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Soporte post')), { fixedIdx:135, fixedEndIdx:139 });
-const ROBOTINA_RELEASE_HOLD_DAYS = [213, 214]; // 17-18 Dec 2026
+const ROBOTINA_RELEASE_HOLD_DAYS = [213, 214, 215]; // 17, 18, 21 Dec 2026
 const ROBOTINA_RELEASE_HOLD_LABEL = "Aprobación de Ciberseguridad y Alistamiento para salida a producción";
 const ROBOTINA_CHRISTMAS_IDX = 219; // 25-Dec-26
 function applyRobotinaLatestOverrides() {
@@ -1207,8 +1208,8 @@ function applyRobotinaLatestOverrides() {
   }
   Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Aprobaci')), { fixedIdx:212, fixedEndIdx:212, notesIdx:[], inProgress:false });
   Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Entrega')), { fixedIdx:212, fixedEndIdx:212, inProgress:false });
-  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.milestone), { fixedIdx:215, fixedEndIdx:215, notesIdx:[...ROBOTINA_RELEASE_HOLD_DAYS] });
-  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Soporte post')), { fixedIdx:216, fixedEndIdx:221, skipIndices:[ROBOTINA_CHRISTMAS_IDX] });
+  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.milestone), { fixedIdx:216, fixedEndIdx:216, notesIdx:[...ROBOTINA_RELEASE_HOLD_DAYS] });
+  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Soporte post')), { fixedIdx:217, fixedEndIdx:222, skipIndices:[ROBOTINA_CHRISTMAS_IDX] });
   refreshReporteHorasFromCurrentState();
 }
 // The report must use the same post-override Gantt state as the cards and charts.
@@ -1589,22 +1590,28 @@ renderGoogleNovaCard();
 function getMigrationProgress(key) {
   const plan = MIGRATION_PORTAL_PLAN[key];
   const today = migrationCutoffDate();
-  const statusOf = task => portalTaskStatus(task, today, plan.progressDate);
+  const progressOf = task => portalReportedProgress(task, today, plan.progressDate);
+  const reportedStatusOf = task => {
+    const pct = progressOf(task);
+    return pct === 100 ? 'done' : pct > 0 ? 'inProgress' : 'pending';
+  };
+  const statusOf = plan.statusFromProgress && migrationUsesReportedHours(plan, today)
+    ? reportedStatusOf : task => portalTaskStatus(task, today, plan.progressDate);
   const phases = [...new Set(plan.tasks.map(task => task.phase))].map(phase => {
     const tasks = plan.tasks.filter(task => task.phase === phase);
     const hours = tasks.reduce((sum, task) => sum + task.hours, 0);
-    const progress = tasks.map(task => statusOf(task) === 'done' ? 100 : portalReportedProgress(task, today, plan.progressDate));
+    const progress = tasks.map(task => statusOf(task) === 'done' ? 100 : progressOf(task));
     const pct = hours ? Math.round(tasks.reduce((sum, task, i) => sum + task.hours * progress[i], 0) / hours) : 0;
     const state = progress.every(value => value === 100) ? 'completado'
       : progress.some(value => value > 0) ? 'en_progreso' : 'pendiente';
     return [phase, pct, state];
   });
-  return { plan, today, statusOf, phases, total: plan.progress };
+  return { plan, today, statusOf, reportedStatusOf, phases, total: plan.progress };
 }
 
 function renderMigrationCard(key) {
   const result = getMigrationProgress(key);
-  const { plan, today, statusOf } = result;
+  const { plan, today, statusOf, reportedStatusOf } = result;
   const prefix = key;
   const body = document.getElementById(prefix + '-body');
   if (!body) return;
@@ -1622,10 +1629,7 @@ function renderMigrationCard(key) {
   totalPct.textContent = result.total + '%';
   totalPct.title = 'Avance reportado en el portal';
   const byReportedProgress = migrationUsesReportedHours(plan, today);
-  const cardStatus = byReportedProgress ? task => {
-    const progress = portalReportedProgress(task, today, plan.progressDate);
-    return progress === 100 ? 'done' : progress > 0 ? 'inProgress' : 'pending';
-  } : statusOf;
+  const cardStatus = byReportedProgress ? reportedStatusOf : statusOf;
   const current = plan.tasks.filter(task => cardStatus(task) === 'inProgress');
   const completed = plan.tasks.filter(task => cardStatus(task) === 'done');
   const ganttFinished = completed.length === plan.tasks.length
@@ -1832,10 +1836,8 @@ function buildGantt(rows, dates, title, grayDays, notes, { showProductionLegend 
   rows.forEach(r => {
     if (r.phase && r.phase !== currentPhase) {
       currentPhase = r.phase;
-      const phaseProgress = Number.isFinite(r.reportedPhaseProgress)
-        ? '<span class="gantt-phase-progress" title="Avance reportado en el portal">' + r.reportedPhaseProgress + '%</span>' : '';
       html += '<tr class="phase-row">';
-      html += '<td class="col-task" style="padding:6px 8px;font-size:12px;font-weight:700;color:#1e3a5f">' + currentPhase + phaseProgress + '</td>';
+      html += '<td class="col-task" style="padding:6px 8px;font-size:12px;font-weight:700;color:#1e3a5f">' + currentPhase + '</td>';
       html += '<td class="col-resp"></td><td class="col-hours"></td><td class="col-days"></td>';
       for (let d = 0; d < totalDays; d++) {
         const isGrayDay = grayDays && grayDays.includes(d);
@@ -1850,7 +1852,7 @@ function buildGantt(rows, dates, title, grayDays, notes, { showProductionLegend 
     const barColor = r.portalStatus ? (r.portalStatus === 'done' ? COLOR_DONE : r.portalStatus === 'inProgress' ? COLOR_PROG : COLOR_PEND) : hasDates ? (r.milestone ? COLOR_MILESTONE : !r.inProgress && dates[r.endIdx] <= cutDate ? COLOR_DONE : dates[r.startIdx] > cutDate ? COLOR_PEND : COLOR_PROG) : COLOR_PROG;
     const respShort = r.portalStatus ? r.resp : r.resp.includes('ALPINA') ? (r.resp.includes('2NV')?'2NV+ALPINA':'Alpina') : '2NV';
     html += '<tr class="task-row">';
-    html += '<td class="col-task"' + (r.progressNote ? ' title="' + r.progressNote + '"' : '') + ' style="padding:4px 8px;font-size:11px;color:#334155">' + r.task + '</td>';
+    html += '<td class="col-task" style="padding:4px 8px;font-size:11px;color:#334155">' + r.task + '</td>';
     html += '<td style="font-size:10px;padding:4px">' + respShort + '</td>';
     const cutoffHours = r.excelHours !== undefined ? r.excelHours : (r.plannedHours !== undefined ? r.plannedHours : (r.inProgress || (r.endIdx !== undefined && dates[r.endIdx] > cutDate) ? hoursThroughCutoff(r, dates, cutDate) : (r.startIdx !== undefined && dates[r.startIdx] > cutDate ? 0 : effectiveRowHours(r))));
     html += '<td style="font-size:10px;padding:4px">' + Number(cutoffHours.toFixed(2)) + '</td>';
@@ -1859,7 +1861,7 @@ function buildGantt(rows, dates, title, grayDays, notes, { showProductionLegend 
       const fmtDate = d => d.toLocaleDateString('es-CO', { day:'numeric', month:'short', year:'numeric' });
       const startStr = fmtDate(dates[r.startIdx]);
       const endStr = fmtDate(dates[r.endIdx]);
-      const tooltip = r.task + ' | ' + startStr + ' → ' + endStr + (r.progressNote ? ' | ' + r.progressNote : '') + (r.note ? ' ⚠ ' + r.note : '');
+      const tooltip = r.task + ' | ' + startStr + ' → ' + endStr + (r.note ? ' ⚠ ' + r.note : '');
       const skipSet = r.skipIndices ? new Set(r.skipIndices) : new Set();
       if (r.hoursByIndex && typeof r.hoursByIndex === 'object') {
         for (let i = r.startIdx; i <= r.endIdx; i++) {
@@ -1967,9 +1969,9 @@ function buildGantt(rows, dates, title, grayDays, notes, { showProductionLegend 
     + '<td class="col-task" style="padding:6px 8px;color:#1e3a5f">Total</td><td></td>'
     + '<td style="padding:6px 4px;color:#1e3a5f">' + totalPlannedHours.toFixed(1) + '</td>'
     + '<td style="padding:6px 4px;color:#1e3a5f">' + (totalPlannedHours / 8).toFixed(2) + '</td>'
-    + '<td style="border:1px solid #d1d9e6;padding:0;background:#eef4ff"></td>'.repeat(totalDays) + '</tr>';
+    + dates.map((_, i) => '<td' + (grayDays?.includes(i) ? ' class="gray-col"' : '') + ' style="border:1px solid #d1d9e6;padding:0;background:#eef4ff"></td>').join('') + '</tr>';
   html += '</tbody></table>';
-  if (title === 'ROBOTINA' && currentDayIdx >= 0) {
+  if (title === 'ROBOTINA' && currentDayIdx >= 0 && !grayDays?.includes(currentDayIdx)) {
     html += '<div class="gantt-current-column-marker" style="left:' + (350 + currentDayIdx * 26) + 'px"></div>';
   }
   html += '</div>';
@@ -2102,7 +2104,7 @@ function renderGanttRobotina() {
     if (copy.notesIdx) copy.notesIdx = copy.notesIdx.map(toRobotinaIdx).filter(i => i >= 0);
     return copy;
   });
-  const grayDays = GRAY_DAYS_ROBOTINA.map(toRobotinaIdx).filter(i => i >= 0);
+  const grayDays = [...GRAY_DAYS_ROBOTINA, ...ROBOTINA_RELEASE_HOLD_DAYS].map(toRobotinaIdx).filter(i => i >= 0);
   const notes = {};
   Object.keys(robotinaNotes).forEach(key => {
     const parts = key.split('|');
@@ -2190,19 +2192,28 @@ function orionProjectHours(report, key, month) {
 }
 
 function renderPortalMigrationGantt(key, title) {
-  const plan = MIGRATION_PORTAL_PLAN[key];
+  const { plan, statusOf } = getMigrationProgress(key);
   const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
-  const today = migrationCutoffDate();
   const scheduled = plan.tasks.flatMap(task => [task.start, task.end]).sort();
   const dates = GANTT_DATES.filter((date, idx) => migrationIsWorkday(idx) && portalDateKey(date) >= scheduled[0] && portalDateKey(date) <= scheduled.at(-1));
   const indices = new Map(dates.map((date, idx) => [portalDateKey(date), idx]));
+  const grayDays = new Set();
+  const notes = {};
   const rows = plan.tasks.map(task => {
-    const status = portalTaskStatus(task, today, plan.progressDate);
+    const status = statusOf(task);
+    const taskName = esc(task.task);
+    const notesIdx = [];
+    for (const [day, note] of Object.entries(task.blockedNotes || {})) {
+      const idx = indices.get(day);
+      if (idx === undefined) continue;
+      grayDays.add(idx);
+      notesIdx.push(idx);
+      notes[taskName + '|' + idx] = esc(note);
+    }
     return {
-      phase: esc(task.phase), task: esc(task.task), resp: esc(task.owner), hours: task.hours,
+      phase: esc(task.phase), task: taskName, resp: esc(task.owner), hours: task.hours,
       days: task.hours / 8, plannedHours: task.hours, portalStatus: status,
-      reportedPhaseProgress: plan.reportedPhases?.[task.phase],
-      progressNote: task.progressNote ? esc(task.progressNote) : '',
+      notesIdx,
       fixedIdx: indices.get(task.start), fixedEndIdx: indices.get(task.end)
     };
   });
@@ -2221,7 +2232,7 @@ function renderPortalMigrationGantt(key, title) {
       days: task.hours / 8, plannedHours: task.hours, portalStatus: 'pending'
     });
   }
-  document.getElementById('gantt-' + key).innerHTML = buildGantt(rows, dates, title, [], {}, { showProductionLegend: false });
+  document.getElementById('gantt-' + key).innerHTML = buildGantt(rows, dates, title, [...grayDays], notes, { showProductionLegend: false });
 }
 function renderGanttNovaPython() { renderPortalMigrationGantt('novapython', 'MIGRACIÓN NOVA - PYTHON'); }
 function renderGanttFeliPython() { renderPortalMigrationGantt('felipython', 'MIGRACIÓN FELI - PYTHON'); }
@@ -2307,7 +2318,7 @@ function loadState() {
 }
 async function loadServerState() {
   try {
-    const publicStateUrl = './public-state.json?version=20261218-avance-' + Date.now();
+    const publicStateUrl = './public-state.json?version=20261221-avance-' + Date.now();
     const r = await fetch(IS_SERVER ? '/api/data' : publicStateUrl, { cache: 'no-store' });
     const data = await r.json();
     SERVER_REPORTE_HORAS = data.reporteHoras || null;
@@ -3627,7 +3638,7 @@ function loadSupportHtml(input) {
   };
   reader.readAsText(file);
 }
-const SUPPORT_HTML_URL = 'assets/support/dashboard_alpina_2.html?version=20261217-soporte';
+const SUPPORT_HTML_URL = 'assets/support/dashboard_alpina_2.html?version=20261221-soporte';
 function resetSupportHtml() {
   if (!IS_SERVER) return;
   localStorage.removeItem(SUPPORT_HTML_STORAGE_KEY);
