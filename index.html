@@ -945,8 +945,8 @@
   <div id="reporte-container" style="padding:24px 40px"></div>
 </div>
 
-<script src="reporte-horas.js?v=20261221-monita-avance"></script>
-<script src="assets/migration-portal-plan.js?v=20261221-feli-avance"></script>
+<script src="reporte-horas.js?v=20261222-feli-avance"></script>
+<script src="assets/migration-portal-plan.js?v=20261222-feli-uat"></script>
 <script>
 function formatHours(value) {
   return Number(value || 0).toFixed(1).replace(/\.0$/, '');
@@ -1175,7 +1175,7 @@ Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task === 'Pruebas UAT'), { hou
   Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Entrega')), { fixedIdx:160, fixedEndIdx:160 });
   Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.milestone), { fixedIdx:161, fixedEndIdx:161 });
 Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Soporte post')), { fixedIdx:135, fixedEndIdx:139 });
-const ROBOTINA_RELEASE_HOLD_DAYS = [213, 214, 215]; // 17, 18, 21 Dec 2026
+const ROBOTINA_RELEASE_HOLD_DAYS = [213, 214, 215, 216]; // 17, 18, 21, 22 Dec 2026
 const ROBOTINA_RELEASE_HOLD_LABEL = "Aprobación de Ciberseguridad y Alistamiento para salida a producción";
 const ROBOTINA_CHRISTMAS_IDX = 219; // 25-Dec-26
 function applyRobotinaLatestOverrides() {
@@ -1208,8 +1208,8 @@ function applyRobotinaLatestOverrides() {
   }
   Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Aprobaci')), { fixedIdx:212, fixedEndIdx:212, notesIdx:[], inProgress:false });
   Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Entrega')), { fixedIdx:212, fixedEndIdx:212, inProgress:false });
-  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.milestone), { fixedIdx:216, fixedEndIdx:216, notesIdx:[...ROBOTINA_RELEASE_HOLD_DAYS] });
-  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Soporte post')), { fixedIdx:217, fixedEndIdx:222, skipIndices:[ROBOTINA_CHRISTMAS_IDX] });
+  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.milestone), { fixedIdx:217, fixedEndIdx:217, notesIdx:[...ROBOTINA_RELEASE_HOLD_DAYS] });
+  Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Soporte post')), { fixedIdx:218, fixedEndIdx:223, skipIndices:[ROBOTINA_CHRISTMAS_IDX] });
   refreshReporteHorasFromCurrentState();
 }
 // The report must use the same post-override Gantt state as the cards and charts.
@@ -1593,17 +1593,18 @@ function getMigrationProgress(key) {
   const progressOf = task => portalReportedProgress(task, today, plan.progressDate);
   const reportedStatusOf = task => {
     const pct = progressOf(task);
-    return pct === 100 ? 'done' : pct > 0 ? 'inProgress' : 'pending';
+    const started = task.startedOn && task.startedOn <= today;
+    return pct === 100 ? 'done' : (pct > 0 || started) ? 'inProgress' : 'pending';
   };
-  const statusOf = plan.statusFromProgress && migrationUsesReportedHours(plan, today)
-    ? reportedStatusOf : task => portalTaskStatus(task, today, plan.progressDate);
+  const byReportedStatus = plan.statusFromProgress && migrationUsesReportedHours(plan, today);
+  const statusOf = byReportedStatus ? reportedStatusOf : task => portalTaskStatus(task, today, plan.progressDate);
   const phases = [...new Set(plan.tasks.map(task => task.phase))].map(phase => {
     const tasks = plan.tasks.filter(task => task.phase === phase);
     const hours = tasks.reduce((sum, task) => sum + task.hours, 0);
     const progress = tasks.map(task => statusOf(task) === 'done' ? 100 : progressOf(task));
     const pct = hours ? Math.round(tasks.reduce((sum, task, i) => sum + task.hours * progress[i], 0) / hours) : 0;
-    const state = progress.every(value => value === 100) ? 'completado'
-      : progress.some(value => value > 0) ? 'en_progreso' : 'pendiente';
+    const hasProgress = progress.some(value => value > 0) || (byReportedStatus && tasks.some(task => statusOf(task) === 'inProgress'));
+    const state = progress.every(value => value === 100) ? 'completado' : hasProgress ? 'en_progreso' : 'pendiente';
     return [phase, pct, state];
   });
   return { plan, today, statusOf, reportedStatusOf, phases, total: plan.progress };
@@ -2318,7 +2319,7 @@ function loadState() {
 }
 async function loadServerState() {
   try {
-    const publicStateUrl = './public-state.json?version=20261221-avance-' + Date.now();
+    const publicStateUrl = './public-state.json?version=20261222-avance-' + Date.now();
     const r = await fetch(IS_SERVER ? '/api/data' : publicStateUrl, { cache: 'no-store' });
     const data = await r.json();
     SERVER_REPORTE_HORAS = data.reporteHoras || null;

@@ -1933,13 +1933,14 @@
         "resp": "2NV - ALPINA",
         "hours": 0,
         "days": 0,
-        "fixedIdx": 216,
-        "fixedEndIdx": 216,
+        "fixedIdx": 217,
+        "fixedEndIdx": 217,
         "hourAdjustments": {},
         "notesIdx": [
           213,
           214,
-          215
+          215,
+          216
         ],
         "milestone": true
       },
@@ -1949,8 +1950,8 @@
         "resp": "2NV - ALPINA",
         "hours": 40,
         "days": 5,
-        "fixedIdx": 217,
-        "fixedEndIdx": 222,
+        "fixedIdx": 218,
+        "fixedEndIdx": 223,
         "hourAdjustments": {},
         "skipIndices": [
           219
@@ -3710,7 +3711,7 @@
   ],
   "reporteHoras": {
     "contratadas": 4320,
-    "consumidas": 4740.89,
+    "consumidas": 4736.44,
     "restantes": 0,
     "porcentaje": 100,
     "contratos": [
@@ -3724,8 +3725,8 @@
       {
         "numero": 2,
         "horas": 1300,
-        "consumidas": 420.89,
-        "porcentaje": 32.4,
+        "consumidas": 416.44,
+        "porcentaje": 32,
         "estado": "Horas hasta diciembre de 2026"
       },
       {
@@ -3740,7 +3741,7 @@
     "soporte": 1025.5,
     "bloques": {
       "Desarrollo": 3436.3,
-      "Migración Orión": 145.79,
+      "Migración Orión": 141.34,
       "Soporte": 1025.5,
       "Actualización PDD": 39,
       "Actividades adicionales": 94.3
@@ -3866,11 +3867,11 @@
       {
         "month": "2026-12",
         "desarrollo": 45,
-        "migracionOrion": 145.79,
+        "migracionOrion": 141.34,
         "soporte": 17,
         "actualizacion": 0,
         "actividades": 0.5,
-        "total": 208.29
+        "total": 203.84
       }
     ],
     "bots": {
@@ -3982,13 +3983,13 @@
       },
       "novapython": {
         "completed": 39.81,
-        "inProgress": 4.6,
-        "total": 44.41,
+        "inProgress": 0,
+        "total": 39.81,
         "monthly": {
           "2026-12": {
             "completed": 39.81,
-            "inProgress": 4.6,
-            "total": 44.41
+            "inProgress": 0,
+            "total": 39.81
           }
         }
       },
@@ -4005,14 +4006,14 @@
         }
       },
       "felipython": {
-        "completed": 44.32,
-        "inProgress": 4.69,
-        "total": 49.01,
+        "completed": 49.16,
+        "inProgress": 0,
+        "total": 49.16,
         "monthly": {
           "2026-12": {
-            "completed": 44.32,
-            "inProgress": 4.69,
-            "total": 49.01
+            "completed": 49.16,
+            "inProgress": 0,
+            "total": 49.16
           }
         }
       }

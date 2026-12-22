@@ -159,6 +159,8 @@
   function portalReportedProgress(task, cutoff, progressDate) {
     const reportedOn = task.progressDate || progressDate;
     if (reportedOn && reportedOn <= cutoff) return task.progress;
+    const historical = task.progressHistory?.findLast(entry => entry.date <= cutoff);
+    if (historical) return historical.progress;
     const previousOn = task.previousProgressDate || progressDate;
     return previousOn && previousOn <= cutoff ? (task.previousProgress ?? 0) : 0;
   }

@@ -780,3 +780,10 @@ Pruebas Python:
 - **Feli (65%)**: Análisis y Construcción **100%**, y Pruebas unitarias **97%**. Acumula **44.32 h ejecutadas** y **4.69 h en curso** (**49.01 h**). Mantiene la entrega del **24** y el plan de **73.9 h**.
 - En los Gantt de migración Python, **Actividad / Tarea** muestra solo los nombres. Las tarjetas de avance conservan los porcentajes; en Feli y La Monita, los estados y las horas reflejan el avance reportado por tarea.
 - Se sincronizan el estado público y el HTML de soporte con el 3000. Diciembre suma **208.29 h**, incluidas **145.79 h** de Migración Orión y **17.00 h** de Soporte. El acumulado es **4740.89 h** y el Contrato 2 registra **420.89 h consumidas (32.4%)**.
+
+## Corte del 22 de diciembre de 2026
+
+- **Robotina**: el **22** repite la alerta de ciberseguridad y alistamiento, con columna gris y sin horas. La salida a producción queda el **23** y la estabilización el **24, 28, 29, 30 y 31 de diciembre**.
+- **Nova (65%)**: los días **18, 21 y 22** quedan en gris, con la alerta de espera para la reunión de UAT y sin horas asignadas. Las UAT se reprograman al **23 y 24**; el despliegue y la estabilización quedan el **24 y 28**, con entrega el **28**. Al corte quedan **39.81 h ejecutadas** y **0 h en curso**.
+- **Feli (78%)**: Análisis, Construcción y Pruebas unitarias están al **100%**. Las **Pruebas funcionales con el cliente** figuran **En curso** desde el 22. Al no tener porcentaje reportado, todavía no aportan horas. El corte registra **49.16 h ejecutadas** y conserva la entrega del **24**.
+- Se sincroniza el estado público con el 3000. Diciembre suma **203.84 h**, incluidas **141.34 h** de Migración Orión y **17.00 h** de Soporte. El acumulado es **4736.44 h** y el Contrato 2 registra **416.44 h consumidas (32.0%)**. La diferencia frente al corte publicado del 21 corresponde a **4.60 h** de UAT de Nova reprogramadas y **0.15 h** adicionales de Pruebas unitarias de Feli.

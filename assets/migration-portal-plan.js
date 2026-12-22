@@ -158,20 +158,22 @@ const MIGRATION_PORTAL_PLAN = {
         "phase": "Pruebas con el cliente",
         "task": "Pruebas funcionales con el cliente",
         "hours": 4.6,
-        "start": "2026-12-21",
-        "end": "2026-12-22",
+        "start": "2026-12-23",
+        "end": "2026-12-24",
         "owner": "Laura Quintero / Equipo Alpina",
         "progress": 0,
         "blockedNotes": {
-          "2026-12-18": "Espera a la reunión con la persona experta para las pruebas UAT"
+          "2026-12-18": "Espera a la reunión con la persona experta para las pruebas UAT",
+          "2026-12-21": "Espera a la reunión con la persona experta para las pruebas UAT",
+          "2026-12-22": "Espera a la reunión con la persona experta para las pruebas UAT"
         }
       },
       {
         "phase": "Entrega",
         "task": "Despliegue, estabilización y entrega",
         "hours": 12.66,
-        "start": "2026-12-22",
-        "end": "2026-12-23",
+        "start": "2026-12-24",
+        "end": "2026-12-28",
         "owner": "Laura Quintero / Equipo Alpina",
         "progress": 0
       }
@@ -300,12 +302,12 @@ const MIGRATION_PORTAL_PLAN = {
   },
   "felipython": {
     "owner": "Equipo Orión",
-    "progress": 65,
+    "progress": 78,
     "progressDate": "2026-12-16",
     "hoursFromProgress": true,
     "hoursFromProgressSince": "2026-12-17",
     "statusFromProgress": true,
-    "reportedPhases": { "Análisis": 100, "Construcción": 100, "Pruebas unitarias": 97 },
+    "reportedPhases": { "Análisis": 100, "Construcción": 100, "Pruebas unitarias": 100 },
     "status": "En curso",
     "budget": 73.9,
     "tasks": [
@@ -405,11 +407,13 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-21",
         "end": "2026-12-22",
         "owner": "Mario Paz",
-        "progress": 97,
-        "progressDate": "2026-12-21",
-        "previousProgress": 10,
-        "previousProgressDate": "2026-12-17",
-        "progressNote": "Avance reportado al 21 de diciembre: 97 %."
+        "progress": 100,
+        "progressDate": "2026-12-22",
+        "progressHistory": [
+          { "date": "2026-12-17", "progress": 10 },
+          { "date": "2026-12-21", "progress": 97 }
+        ],
+        "progressNote": "Pruebas unitarias completadas al 22 de diciembre."
       },
       {
         "phase": "Pruebas con el cliente",
@@ -418,6 +422,7 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-22",
         "end": "2026-12-22",
         "owner": "Mario Paz / Equipo Alpina",
+        "startedOn": "2026-12-22",
         "progress": 0
       },
       {
