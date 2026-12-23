@@ -423,14 +423,17 @@ const MIGRATION_PORTAL_PLAN = {
         "end": "2026-12-22",
         "owner": "Mario Paz / Equipo Alpina",
         "startedOn": "2026-12-22",
-        "progress": 0
+        "progress": 0,
+        "blockedNotes": {
+          "2026-12-23": "A la espera de insumos para hacer pruebas funcionales"
+        }
       },
       {
         "phase": "Entrega",
         "task": "Despliegue, estabilización y entrega",
         "hours": 12.66,
-        "start": "2026-12-23",
-        "end": "2026-12-24",
+        "start": "2026-12-24",
+        "end": "2026-12-28",
         "owner": "Mario Paz / Equipo Alpina",
         "progress": 0
       }

@@ -787,3 +787,10 @@ Pruebas Python:
 - **Nova (65%)**: los días **18, 21 y 22** quedan en gris, con la alerta de espera para la reunión de UAT y sin horas asignadas. Las UAT se reprograman al **23 y 24**; el despliegue y la estabilización quedan el **24 y 28**, con entrega el **28**. Al corte quedan **39.81 h ejecutadas** y **0 h en curso**.
 - **Feli (78%)**: Análisis, Construcción y Pruebas unitarias están al **100%**. Las **Pruebas funcionales con el cliente** figuran **En curso** desde el 22. Al no tener porcentaje reportado, todavía no aportan horas. El corte registra **49.16 h ejecutadas** y conserva la entrega del **24**.
 - Se sincroniza el estado público con el 3000. Diciembre suma **203.84 h**, incluidas **141.34 h** de Migración Orión y **17.00 h** de Soporte. El acumulado es **4736.44 h** y el Contrato 2 registra **416.44 h consumidas (32.0%)**. La diferencia frente al corte publicado del 21 corresponde a **4.60 h** de UAT de Nova reprogramadas y **0.15 h** adicionales de Pruebas unitarias de Feli.
+
+## Corte del 23 de diciembre de 2026
+
+- **Robotina**: el **23** repite la alerta de ciberseguridad y alistamiento, con columna gris y sin horas. La salida a producción queda el **24**; la estabilización abarca el **28, 29, 30 y 31 de diciembre** y el **4 de enero de 2027**. El calendario conserva el año de cada fecha al cruzar a enero.
+- **Feli (78%)**: se conserva el inicio de las pruebas funcionales el **22**. El **23** queda en gris y sin horas, con la alerta **A la espera de insumos para hacer pruebas funcionales**. El despliegue y la estabilización se mueven al **24 y 28**, con entrega el **28**. El corte registra **49.16 h ejecutadas**.
+- **Nova (65%)**: inicia las UAT el **23**. El cálculo por calendario registra **39.81 h ejecutadas** y **4.60 h en curso** (**44.41 h**), sin cambio en la entrega del **28**.
+- Se sincroniza el estado público con el 3000. Diciembre suma **208.44 h**, incluidas **145.94 h** de Migración Orión y **17.00 h** de Soporte. El acumulado es **4741.04 h** y el Contrato 2 registra **421.04 h consumidas (32.4%)**.

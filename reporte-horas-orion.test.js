@@ -34,14 +34,17 @@ test('Core tests close after their end date without changing accumulated hours',
   assert.deepEqual([nextDay.completed, nextDay.inProgress, nextDay.total], [16.79, 0, 16.79]);
 });
 
-test('Feli fits client testing and deployment into the schedule through December 24', () => {
+test('Feli skips the blocked day and the holiday before closing December 28', () => {
   const ganttDates = Array.from({ length: 15 }, (_, i) => new Date(2026, 11, i + 14));
   const scheduledAt = day => [...migrationHoursAtCutoff(migrationPlan.felipython.tasks, ganttDates, '2026-12-' + day).values()]
     .reduce((sum, hours) => sum + hours, 0) / 100;
   assert.equal(scheduledAt(15), 16);
   assert.equal(scheduledAt(22), 53.76);
-  assert.equal(scheduledAt(23), 61.76);
-  assert.equal(scheduledAt(24), 66.42);
+  assert.equal(scheduledAt(23), 53.76);
+  assert.equal(scheduledAt(24), 61.76);
+  assert.equal(scheduledAt(25), 61.76);
+  assert.equal(scheduledAt(27), 61.76);
+  assert.equal(scheduledAt(28), 66.42);
 });
 
 test('Nova starts client testing December 23 and La Monita keeps its business-day schedule', () => {

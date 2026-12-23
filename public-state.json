@@ -1933,14 +1933,15 @@
         "resp": "2NV - ALPINA",
         "hours": 0,
         "days": 0,
-        "fixedIdx": 217,
-        "fixedEndIdx": 217,
+        "fixedIdx": 218,
+        "fixedEndIdx": 218,
         "hourAdjustments": {},
         "notesIdx": [
           213,
           214,
           215,
-          216
+          216,
+          217
         ],
         "milestone": true
       },
@@ -1950,12 +1951,9 @@
         "resp": "2NV - ALPINA",
         "hours": 40,
         "days": 5,
-        "fixedIdx": 218,
-        "fixedEndIdx": 223,
-        "hourAdjustments": {},
-        "skipIndices": [
-          219
-        ]
+        "fixedIdx": 220,
+        "fixedEndIdx": 224,
+        "hourAdjustments": {}
       }
     ],
     "googlenova": [
@@ -3707,11 +3705,12 @@
     "28-Dec-26",
     "29-Dec-26",
     "30-Dec-26",
-    "31-Dec-26"
+    "31-Dec-26",
+    "4-Jan-27"
   ],
   "reporteHoras": {
     "contratadas": 4320,
-    "consumidas": 4736.44,
+    "consumidas": 4741.04,
     "restantes": 0,
     "porcentaje": 100,
     "contratos": [
@@ -3725,8 +3724,8 @@
       {
         "numero": 2,
         "horas": 1300,
-        "consumidas": 416.44,
-        "porcentaje": 32,
+        "consumidas": 421.04,
+        "porcentaje": 32.4,
         "estado": "Horas hasta diciembre de 2026"
       },
       {
@@ -3741,7 +3740,7 @@
     "soporte": 1025.5,
     "bloques": {
       "Desarrollo": 3436.3,
-      "Migración Orión": 141.34,
+      "Migración Orión": 145.94,
       "Soporte": 1025.5,
       "Actualización PDD": 39,
       "Actividades adicionales": 94.3
@@ -3867,11 +3866,11 @@
       {
         "month": "2026-12",
         "desarrollo": 45,
-        "migracionOrion": 141.34,
+        "migracionOrion": 145.94,
         "soporte": 17,
         "actualizacion": 0,
         "actividades": 0.5,
-        "total": 203.84
+        "total": 208.44
       }
     ],
     "bots": {
@@ -3983,13 +3982,13 @@
       },
       "novapython": {
         "completed": 39.81,
-        "inProgress": 0,
-        "total": 39.81,
+        "inProgress": 4.6,
+        "total": 44.41,
         "monthly": {
           "2026-12": {
             "completed": 39.81,
-            "inProgress": 0,
-            "total": 39.81
+            "inProgress": 4.6,
+            "total": 44.41
           }
         }
       },
