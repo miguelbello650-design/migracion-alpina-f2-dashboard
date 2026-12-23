@@ -168,7 +168,9 @@
   function portalTaskStatus(task, cutoff, progressDate) {
     if (!task.start || !task.end) return 'pending';
     const reported = portalReportedProgress(task, cutoff, progressDate);
-    if (task.end < cutoff || reported === 100) return 'done';
+    if (reported === 100) return 'done';
+    if (task.startedOn && task.startedOn <= cutoff) return 'inProgress';
+    if (task.end < cutoff) return 'done';
     return task.start <= cutoff || reported > 0 ? 'inProgress' : 'pending';
   }
 
@@ -214,22 +216,24 @@
   }
 
   function migrationHoursByProject(plan, dates, cutoff) {
+    const monthOf = day => day.slice(0, 4) + '-' + Number(day.slice(5, 7));
     return Object.fromEntries(Object.entries(plan).map(([key, project]) => {
       const monthly = {};
+      let managementDate = project.managementCompletedOn;
       if (migrationUsesReportedHours(project, cutoff)) {
         if (project.progressDate && project.progressDate <= cutoff) {
           // The export reports cumulative progress, not the dates the work was performed.
-          const [year, month] = project.progressDate.split('-');
           const progress = project.tasks.map(task => portalReportedProgress(task, cutoff, project.progressDate));
           const sums = { completed:0, inProgress:0 };
           project.tasks.forEach((task, i) => {
             if (progress[i] > 0) sums[progress[i] === 100 ? 'completed' : 'inProgress'] += Math.round(task.hours * 100) * progress[i];
           });
           const finished = progress.every(pct => pct === 100) && (!project.undatedTasks?.length || project.progress >= 100);
-          monthly[year + '-' + Number(month)] = {
-            completed: Math.round(sums.completed / 100) + (finished ? Math.round(migrationManagementHours(project) * 100) : 0),
+          monthly[monthOf(project.progressDate)] = {
+            completed: Math.round(sums.completed / 100),
             inProgress: Math.round(sums.inProgress / 100)
           };
+          if (finished) managementDate ||= project.progressDate;
         }
       } else {
         migrationHoursAtCutoff(project.tasks, dates, cutoff, (task, day, hours) => {
@@ -239,6 +243,10 @@
           const entry = monthly[month] ||= { completed:0, inProgress:0 };
           entry[status === 'done' ? 'completed' : 'inProgress'] += hours;
         });
+      }
+      if (managementDate && managementDate <= cutoff) {
+        const entry = monthly[monthOf(managementDate)] ||= { completed:0, inProgress:0 };
+        entry.completed += Math.round(migrationManagementHours(project) * 100);
       }
       const total = { completed:0, inProgress:0 };
       for (const entry of Object.values(monthly)) {

@@ -946,8 +946,8 @@
   <div id="reporte-container" style="padding:24px 40px"></div>
 </div>
 
-<script src="reporte-horas.js?v=20261222-feli-avance"></script>
-<script src="assets/migration-portal-plan.js?v=20261223-feli-uat"></script>
+<script src="reporte-horas.js?v=20261223-orion-gestion"></script>
+<script src="assets/migration-portal-plan.js?v=20261223-feli-83"></script>
 <script>
 function formatHours(value) {
   return Number(value || 0).toFixed(1).replace(/\.0$/, '');
@@ -1604,7 +1604,7 @@ function getMigrationProgress(key) {
     const hours = tasks.reduce((sum, task) => sum + task.hours, 0);
     const progress = tasks.map(task => statusOf(task) === 'done' ? 100 : progressOf(task));
     const pct = hours ? Math.round(tasks.reduce((sum, task, i) => sum + task.hours * progress[i], 0) / hours) : 0;
-    const hasProgress = progress.some(value => value > 0) || (byReportedStatus && tasks.some(task => statusOf(task) === 'inProgress'));
+    const hasProgress = progress.some(value => value > 0) || tasks.some(task => task.startedOn && statusOf(task) === 'inProgress');
     const state = progress.every(value => value === 100) ? 'completado' : hasProgress ? 'en_progreso' : 'pendiente';
     return [phase, pct, state];
   });
@@ -1619,7 +1619,8 @@ function renderMigrationCard(key) {
   if (!body) return;
   body.innerHTML = '';
   result.phases.forEach(([name, pct, state]) => {
-    const statusLabel = 'Avance de la fase: las tareas finalizadas cuentan al 100 %';
+    const awaitingProgress = state === 'en_progreso' && pct === 0;
+    const statusLabel = awaitingProgress ? 'En curso, sin porcentaje reportado' : 'Avance de la fase: las tareas finalizadas cuentan al 100 %';
     const indicator = '<div class="bar-track" title="' + statusLabel + '"><div class="bar-fill ' + state + '" style="width:' + pct + '%"></div></div><span class="pct ' + state + '">' + pct + '%</span>';
     const row = document.createElement('div'); row.className = 'fase';
     row.innerHTML = '<span class="dot ' + state + '"></span><span class="name" title="' + name + '">' + name + '</span>' + indicator;
@@ -1637,7 +1638,7 @@ function renderMigrationCard(key) {
   const ganttFinished = completed.length === plan.tasks.length
     && (!plan.undatedTasks?.length || result.total >= 100);
   let completedHours, inProgressHours;
-  if (byReportedProgress) {
+  if (byReportedProgress || (plan.managementCompletedOn && plan.managementCompletedOn <= today)) {
     ({ completed:completedHours, inProgress:inProgressHours } = orionProjectHours(getDashboardHoursReport(), key, 'all'));
   } else {
     const hoursAtCutoff = migrationHoursAtCutoff(plan.tasks, GANTT_DATES, today);
@@ -2320,7 +2321,7 @@ function loadState() {
 }
 async function loadServerState() {
   try {
-    const publicStateUrl = './public-state.json?version=20261223-avance-' + Date.now();
+    const publicStateUrl = './public-state.json?version=20261223-migraciones-' + Date.now();
     const r = await fetch(IS_SERVER ? '/api/data' : publicStateUrl, { cache: 'no-store' });
     const data = await r.json();
     SERVER_REPORTE_HORAS = data.reporteHoras || null;

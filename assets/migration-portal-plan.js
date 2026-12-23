@@ -55,9 +55,10 @@ const MIGRATION_PORTAL_PLAN = {
   },
   "novapython": {
     "owner": "Equipo Orión",
-    "progress": 65,
+    "progress": 90,
     "progressDate": "2026-12-16",
-    "reportedPhases": { "Análisis": 100, "Construcción": 100, "Pruebas unitarias": 100 },
+    "managementCompletedOn": "2026-12-23",
+    "reportedPhases": { "Análisis": 100, "Construcción": 100, "Pruebas unitarias": 100, "Pruebas con el cliente": 100 },
     "status": "En curso",
     "budget": 64.4,
     "tasks": [
@@ -161,7 +162,9 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-23",
         "end": "2026-12-24",
         "owner": "Laura Quintero / Equipo Alpina",
-        "progress": 0,
+        "startedOn": "2026-12-23",
+        "progress": 100,
+        "progressDate": "2026-12-23",
         "blockedNotes": {
           "2026-12-18": "Espera a la reunión con la persona experta para las pruebas UAT",
           "2026-12-21": "Espera a la reunión con la persona experta para las pruebas UAT",
@@ -181,11 +184,12 @@ const MIGRATION_PORTAL_PLAN = {
   },
   "lamonitapython": {
     "owner": "Equipo Orión",
-    "progress": 54,
+    "progress": 90,
     "progressDate": "2026-12-16",
     "hoursFromProgress": true,
     "statusFromProgress": true,
-    "reportedPhases": { "Análisis": 50, "Construcción": 100, "Pruebas unitarias": 75 },
+    "managementCompletedOn": "2026-12-23",
+    "reportedPhases": { "Análisis": 100, "Construcción": 100, "Pruebas unitarias": 100, "Pruebas con el cliente": 100 },
     "status": "En curso",
     "budget": 64.1,
     "tasks": [
@@ -196,7 +200,9 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-17",
         "end": "2026-12-18",
         "owner": "Laura Quintero",
-        "progress": 50
+        "progress": 100,
+        "progressDate": "2026-12-23",
+        "previousProgress": 50
       },
       {
         "phase": "Construcción",
@@ -274,11 +280,13 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-24",
         "end": "2026-12-24",
         "owner": "Laura Quintero",
-        "progress": 75,
-        "progressDate": "2026-12-21",
-        "previousProgress": 25,
-        "previousProgressDate": "2026-12-18",
-        "progressNote": "Avance reportado al 21 de diciembre: 75 %."
+        "progress": 100,
+        "progressDate": "2026-12-23",
+        "progressHistory": [
+          { "date": "2026-12-18", "progress": 25 },
+          { "date": "2026-12-21", "progress": 75 }
+        ],
+        "progressNote": "Pruebas unitarias completadas al 23 de diciembre."
       },
       {
         "phase": "Pruebas con el cliente",
@@ -287,7 +295,8 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-24",
         "end": "2026-12-28",
         "owner": "Laura Quintero / Equipo Alpina",
-        "progress": 0
+        "progress": 100,
+        "progressDate": "2026-12-23"
       },
       {
         "phase": "Entrega",
@@ -302,12 +311,13 @@ const MIGRATION_PORTAL_PLAN = {
   },
   "felipython": {
     "owner": "Equipo Orión",
-    "progress": 78,
+    "progress": 83,
     "progressDate": "2026-12-16",
     "hoursFromProgress": true,
     "hoursFromProgressSince": "2026-12-17",
     "statusFromProgress": true,
-    "reportedPhases": { "Análisis": 100, "Construcción": 100, "Pruebas unitarias": 100 },
+    "managementCompletedOn": "2026-12-23",
+    "reportedPhases": { "Análisis": 100, "Construcción": 100, "Pruebas unitarias": 100, "Pruebas con el cliente": 50 },
     "status": "En curso",
     "budget": 73.9,
     "tasks": [
@@ -423,7 +433,8 @@ const MIGRATION_PORTAL_PLAN = {
         "end": "2026-12-22",
         "owner": "Mario Paz / Equipo Alpina",
         "startedOn": "2026-12-22",
-        "progress": 0,
+        "progress": 50,
+        "progressDate": "2026-12-23",
         "blockedNotes": {
           "2026-12-23": "A la espera de insumos para hacer pruebas funcionales"
         }

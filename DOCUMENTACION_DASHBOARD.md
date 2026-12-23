@@ -794,3 +794,11 @@ Pruebas Python:
 - **Feli (78%)**: se conserva el inicio de las pruebas funcionales el **22**. El **23** queda en gris y sin horas, con la alerta **A la espera de insumos para hacer pruebas funcionales**. El despliegue y la estabilización se mueven al **24 y 28**, con entrega el **28**. El corte registra **49.16 h ejecutadas**.
 - **Nova (65%)**: inicia las UAT el **23**. El cálculo por calendario registra **39.81 h ejecutadas** y **4.60 h en curso** (**44.41 h**), sin cambio en la entrega del **28**.
 - Se sincroniza el estado público con el 3000. Diciembre suma **208.44 h**, incluidas **145.94 h** de Migración Orión y **17.00 h** de Soporte. El acumulado es **4741.04 h** y el Contrato 2 registra **421.04 h consumidas (32.4%)**.
+
+## Actualización de las migraciones Python al corte del 23 de diciembre de 2026
+
+- **Nova (90%)**: las pruebas funcionales con el cliente quedan completadas al **100%**. La tarjeta y el reporte registran **51.74 h ejecutadas** y **0 h en curso**, incluidas **7.33 h** de gestiones internas. La entrega se mantiene el **28 de diciembre**.
+- **Feli (83%)**: Pruebas unitarias al **100%** y pruebas funcionales con el cliente al **50%**, con barra amarilla. Registra **56.64 h ejecutadas**, incluidas **7.48 h** de gestiones internas, y **2.30 h en curso** (**58.94 h**). La entrega se mantiene el **28 de diciembre**.
+- **La Monita (90%)**: las pruebas funcionales con el cliente quedan completadas al **100%**. Registra **51.44 h ejecutadas** y **0 h en curso**, incluidas **7.46 h** de gestiones internas. La entrega se mantiene el **29 de diciembre**.
+- Las gestiones internas de los tres proyectos se incluyen como ejecutadas desde el **23**, sin esperar al cierre ni duplicarse al finalizar. No se modifica el **Núcleo común**, que aporta **16.79 h** a Orión.
+- El corte público actualizado registra **241.41 h** en diciembre, incluidas **178.91 h** de Migración Orión y **17.00 h** de Soporte. El acumulado es **4774.01 h** y el Contrato 2 registra **454.01 h consumidas (34.9%)**.
