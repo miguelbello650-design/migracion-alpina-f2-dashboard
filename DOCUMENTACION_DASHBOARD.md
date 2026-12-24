@@ -802,3 +802,10 @@ Pruebas Python:
 - **La Monita (90%)**: las pruebas funcionales con el cliente quedan completadas al **100%**. Registra **51.44 h ejecutadas** y **0 h en curso**, incluidas **7.46 h** de gestiones internas. La entrega se mantiene el **29 de diciembre**.
 - Las gestiones internas de los tres proyectos se incluyen como ejecutadas desde el **23**, sin esperar al cierre ni duplicarse al finalizar. No se modifica el **Núcleo común**, que aporta **16.79 h** a Orión.
 - El corte público actualizado registra **241.41 h** en diciembre, incluidas **178.91 h** de Migración Orión y **17.00 h** de Soporte. El acumulado es **4774.01 h** y el Contrato 2 registra **454.01 h consumidas (34.9%)**.
+
+## Corte operativo del 24 de diciembre de 2026
+
+- **Robotina**: el 24 se agrega a los días de espera por **Aprobación de Ciberseguridad y Alistamiento para salida a producción**. La columna queda gris y sin horas. La salida a producción se desplaza al siguiente día hábil, el **28 de diciembre**, porque el 25 es festivo y después sigue el fin de semana. La estabilización queda del **29 de diciembre al 5 de enero de 2027**, en días hábiles.
+- **Migración Nova, Python**: el 24 se agrega en la tarea **Despliegue, estabilización y entrega** la alerta **Alistamiento Para Salida a Producción**; la columna queda gris y ese día no añade duración. La tarea se desplaza al **28 y 29 de diciembre** y conserva sus **12.66 h** planificadas.
+- **Migración Feli, Python**: las **Pruebas funcionales con el cliente** conservan el **50%** y la alerta **A la espera de insumos para hacer pruebas funcionales** se repite el 24 en columna gris, sin horas para ese día. **Despliegue, estabilización y entrega** se desplaza al **28 y 29 de diciembre** y mantiene **12.66 h** planificadas. No cambian el avance general reportado (**83%**) ni las horas de la tarjeta (**56.64 h ejecutadas + 2.30 h en curso = 58.94 h**).
+- Se actualizó el parámetro de versión del plan para que el navegador solicite la información vigente y no reutilice la versión anterior en caché.

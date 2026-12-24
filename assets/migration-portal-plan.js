@@ -175,10 +175,13 @@ const MIGRATION_PORTAL_PLAN = {
         "phase": "Entrega",
         "task": "Despliegue, estabilización y entrega",
         "hours": 12.66,
-        "start": "2026-12-24",
-        "end": "2026-12-28",
+        "start": "2026-12-28",
+        "end": "2026-12-29",
         "owner": "Laura Quintero / Equipo Alpina",
-        "progress": 0
+        "progress": 0,
+        "blockedNotes": {
+          "2026-12-24": "Alistamiento Para Salida a Producción"
+        }
       }
     ]
   },
@@ -436,15 +439,16 @@ const MIGRATION_PORTAL_PLAN = {
         "progress": 50,
         "progressDate": "2026-12-23",
         "blockedNotes": {
-          "2026-12-23": "A la espera de insumos para hacer pruebas funcionales"
+          "2026-12-23": "A la espera de insumos para hacer pruebas funcionales",
+          "2026-12-24": "A la espera de insumos para hacer pruebas funcionales"
         }
       },
       {
         "phase": "Entrega",
         "task": "Despliegue, estabilización y entrega",
         "hours": 12.66,
-        "start": "2026-12-24",
-        "end": "2026-12-28",
+        "start": "2026-12-28",
+        "end": "2026-12-29",
         "owner": "Mario Paz / Equipo Alpina",
         "progress": 0
       }
