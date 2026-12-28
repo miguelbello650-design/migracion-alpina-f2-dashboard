@@ -835,3 +835,15 @@ Pruebas Python:
 - **Respaldo diario**: la tarea programada fallaba porque usaba Node 22 y `better-sqlite3` está compilado para Node 24. Ahora usa Node 24, con el mismo horario (8:00 p. m.) y el mismo script. La ejecución manual terminó correctamente y el respaldo generado pasó la revisión de integridad de SQLite.
 - Los 23 respaldos anteriores se conservan en `backups/historico-hasta-2026-10-15`, subcarpeta que la retención de 30 días no elimina. Los respaldos no se versionan.
 - Validación: **13 pruebas de Orión** y **3 pruebas del reporte semanal** aprobadas. La única diferencia de datos de origen frente al estado publicado es el soporte de noviembre. No cambian los scripts del dashboard, por lo que no se modifican sus versiones de caché.
+
+## Mejoras visuales y correcciones de Proyectos, 28 de diciembre de 2026
+
+- **Proyectos**: las barras de progreso de las migraciones Nova, Feli y La Monita ahora son visibles, con el color de cada una.
+- **% Avance**: en pantallas de 1280 px o más, los cuatro proyectos en curso van en una sola fila. Los nombres largos de fases y tareas se muestran completos.
+- **Reporte de horas**: el bloque Actividades adicionales ocupa todo el ancho.
+- **Gantt**: al abrir o recargar se posiciona en la fecha de hoy y la columna de actividad queda fija al desplazarse, también en celular. Los cronogramas que no incluyen la fecha de hoy abren desde el inicio.
+- **Lectura**: más contraste, texto del Gantt más grande, una sola tipografía para las cifras y foco visible al navegar con teclado.
+- **NOVA**: % Avance muestra la salida a producción el **19 de mayo de 2026**, fecha confirmada e igual a la de Proyectos. En el Gantt la tarea conserva el 19 y 20 de mayo, con sus **16 h**.
+- **ROBOTINA**: en Proyectos figura **En Proceso**, con 90%. Un proyecto ya iniciado y con tareas por terminar permanece en ese grupo aunque hoy sea un día de espera.
+- No cambian datos, horas, fórmulas ni tipos de gráfica. `public-state.json` ya coincidía con la API del 3000: diciembre **265.87 h**, acumulado **4798.97 h** y Contrato 2 **478.97 h consumidas (36.8%)**. Solo cambia `index.html`, por lo que se conservan las versiones de caché de scripts y estado.
+- Validación: **13 pruebas de Orión** y **3 pruebas del reporte semanal** aprobadas. Comparación de textos antes y después en escritorio y celular para las mejoras visuales; las dos correcciones de datos visibles se compararon en escritorio.
