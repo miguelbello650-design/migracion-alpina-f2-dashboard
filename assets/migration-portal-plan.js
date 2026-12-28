@@ -465,6 +465,125 @@ const MIGRATION_PORTAL_PLAN = {
         "previousProgress": 0
       }
     ]
+  },
+  "robotinapython": {
+    "owner": "Equipo Orión",
+    "progress": 22,
+    "progressDate": "2026-12-28",
+    "hoursFromProgress": true,
+    "statusFromProgress": true,
+    "managementCompletedOn": "2026-12-28",
+    "status": "En curso",
+    "budget": 72.8,
+    "start": "2026-12-25",
+    // Solo este proyecto cuenta estos días como hábiles.
+    "extraWorkdays": ["2026-12-25", "2026-12-26", "2026-12-27"],
+    "tasks": [
+      {
+        "phase": "Análisis",
+        "task": "Análisis y diseño",
+        "hours": 5.2,
+        "start": "2026-12-26",
+        "end": "2026-12-26",
+        "owner": "Mario Paz",
+        "progress": 100
+      },
+      {
+        "phase": "Construcción",
+        "task": "Base de datos, orquestación y excepciones (HU00)",
+        "hours": 6.9,
+        "start": "2026-12-26",
+        "end": "2026-12-27",
+        "owner": "Mario Paz",
+        "progress": 100
+      },
+      {
+        "phase": "Construcción",
+        "task": "Referencias e ingresos de SuccessFactors (HU01, HU02)",
+        "hours": 4,
+        "start": "2026-12-27",
+        "end": "2026-12-28",
+        "owner": "Mario Paz",
+        "progress": 4
+      },
+      {
+        "phase": "Construcción",
+        "task": "Casos en Helix (HU03, HU10)",
+        "hours": 1.7,
+        "start": "2026-12-28",
+        "end": "2026-12-28",
+        "owner": "Mario Paz",
+        "progress": 0
+      },
+      {
+        "phase": "Construcción",
+        "task": "SAP SU01D · jefe inmediato (HU04)",
+        "hours": 2.3,
+        "start": "2026-12-28",
+        "end": "2026-12-28",
+        "owner": "Mario Paz",
+        "progress": 0
+      },
+      {
+        "phase": "Construcción",
+        "task": "Directorio Activo (HU05 a HU07)",
+        "hours": 8.6,
+        "start": "2026-12-28",
+        "end": "2026-12-29",
+        "owner": "Mario Paz",
+        "progress": 0
+      },
+      {
+        "phase": "Construcción",
+        "task": "SAP SU01 · usuarios (HU08)",
+        "hours": 6.9,
+        "start": "2026-12-29",
+        "end": "2026-12-30",
+        "owner": "Mario Paz",
+        "progress": 0
+      },
+      {
+        "phase": "Construcción",
+        "task": "SUSI, credenciales y reportes (HU09, HU11, HU12)",
+        "hours": 3.5,
+        "start": "2026-12-30",
+        "end": "2026-12-30",
+        "owner": "Mario Paz",
+        "progress": 0
+      },
+      {
+        "phase": "Pruebas unitarias",
+        "task": "Pruebas unitarias",
+        "hours": 8.3,
+        "start": "2026-12-30",
+        "end": "2026-12-31",
+        "owner": "Mario Paz",
+        "progress": 0
+      }
+    ],
+    // El plan suma 17,3 h para estas dos tareas y no les asigna fecha.
+    "undatedTasks": [
+      {
+        "phase": "Pruebas con el cliente",
+        "task": "Pruebas funcionales con el cliente",
+        "hours": 4.6,
+        "owner": "Mario Paz / Equipo Alpina",
+        "progress": 0
+      },
+      {
+        "phase": "Entrega",
+        "task": "Despliegue, estabilización y entrega",
+        "hours": 12.66,
+        "owner": "Mario Paz / Equipo Alpina",
+        "progress": 0
+      }
+    ],
+    // Horas extras del portal: las marcadas inPlan son el mismo trabajo del plan y no suman otra vez al consumo.
+    "overtime": [
+      { "date": "2026-12-25", "start": "14:00", "hours": 2.5, "owner": "Mario Paz", "note": "Reunión de contextualización y muestra de código actual en Rocketbot" },
+      { "date": "2026-12-26", "start": "08:00", "hours": 6, "inPlan": true, "owner": "Mario Paz", "note": "Contextualización, revisión de documentación del proceso, revisión de la carpeta de migración y códigos de Python" },
+      { "date": "2026-12-27", "start": "08:00", "hours": 6, "inPlan": true, "owner": "Mario Paz", "note": "Revisión de código de Python desde las HU01-HU06, preparación de la máquina con el código, documentación config y todo lo necesario para iniciar las pruebas" }
+    ]
   }
 };
 if (typeof module === 'object' && module.exports) module.exports = MIGRATION_PORTAL_PLAN;

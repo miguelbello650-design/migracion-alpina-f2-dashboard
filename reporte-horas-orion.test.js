@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const { calculateReporteHoras, migrationHoursAtCutoff, portalTaskStatus, ORION_LABEL } = require('./reporte-horas');
+const { calculateReporteHoras, migrationHoursAtCutoff, migrationManagementHours, portalTaskStatus, ORION_LABEL } = require('./reporte-horas');
 const migrationPlan = require('./assets/migration-portal-plan');
 
 test('Orión uses the four calendars at the cut-off without counting legacy development rows', () => {
@@ -14,7 +14,7 @@ test('Orión uses the four calendars at the cut-off without counting legacy deve
   });
   const projects = report.migracionProyectos;
   assert.deepEqual(Object.fromEntries(Object.entries(projects).map(([k, v]) => [k, v.total])), {
-    alpinacore:16.79, novapython:17.26, lamonitapython:0, felipython:8
+    alpinacore:16.79, novapython:17.26, lamonitapython:0, felipython:8, robotinapython:0
   });
   assert.equal(projects.felipython.inProgress, 8);
   assert.equal(projects.novapython.completed, 5.18);
@@ -219,6 +219,32 @@ test('The three Python migrations include internal management hours before closi
   const ganttDates = Array.from({ length: 22 }, (_, i) => new Date(2026, 11, i + 10));
   const report = calculateReporteHoras({ ganttDates, migrationPlan, now:new Date(2026, 11, 23) });
   const totals = Object.fromEntries(Object.entries(report.migracionProyectos).map(([key, {completed, inProgress}]) => [key, [completed, inProgress]]));
-  assert.deepEqual(totals, { alpinacore:[16.79, 0], novapython:[51.74, 0], lamonitapython:[51.44, 0], felipython:[56.64, 2.3] });
+  assert.deepEqual(totals, { alpinacore:[16.79, 0], novapython:[51.74, 0], lamonitapython:[51.44, 0], felipython:[56.64, 2.3], robotinapython:[0, 0] });
   assert.equal(report.bloques[ORION_LABEL], 178.91);
+});
+
+test('Robotina Python charges progress, management and only the overtime outside the plan', () => {
+  const ganttDates = Array.from({ length: 22 }, (_, i) => new Date(2026, 11, i + 10));
+  const at = (day, plan = migrationPlan) => calculateReporteHoras({ ganttDates, migrationPlan:plan, now:new Date(2026, 11, day), contratadas:100 });
+  const { robotinapython, ...others } = migrationPlan;
+  const hoursAt = day => at(day).migracionProyectos.robotinapython.total;
+  assert.deepEqual([24, 25, 26, 27].map(hoursAt), [0, 2.5, 2.5, 2.5]);
+  const report = at(28);
+  const { completed, inProgress, total } = report.migracionProyectos.robotinapython;
+  assert.deepEqual([completed, inProgress, total], [22.74, 0.16, 22.9]);
+  const without = at(28, others);
+  assert.equal(report.consumidas, Number((without.consumidas + 22.9).toFixed(2)));
+  assert.equal(report.contratos[1].consumidas, Number((without.contratos[1].consumidas + 22.9).toFixed(2)));
+  assert.equal(report.bloques[ORION_LABEL], Number((without.bloques[ORION_LABEL] + 22.9).toFixed(2)));
+  assert.equal(report.bloques.Desarrollo, without.bloques.Desarrollo);
+});
+
+test('Robotina Python keeps the 72.8 h of the plan with overtime apart', () => {
+  const plan = migrationPlan.robotinapython;
+  const sum = rows => Number(rows.reduce((total, row) => total + row.hours, 0).toFixed(2));
+  assert.equal(sum(plan.tasks), 47.4);
+  assert.equal(sum(plan.undatedTasks), 17.26);
+  assert.equal(migrationManagementHours(plan), 8.14);
+  assert.equal(sum(plan.overtime), 14.5);
+  for (const key of ['alpinacore', 'novapython', 'felipython', 'lamonitapython']) assert.equal(migrationPlan[key].extraWorkdays, undefined);
 });

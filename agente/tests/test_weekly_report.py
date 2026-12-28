@@ -32,7 +32,7 @@ class WeeklyReportTest(TestCase):
         groups, orion = collect_sections(self.data, self.cutoff)
         self.assertEqual(groups["Javier Gonzalez"][0][1][0][0], "Documentación")
         self.assertEqual(len(groups["Javier Gonzalez"][0][1]), 2)
-        self.assertEqual(len(orion), 4)
+        self.assertEqual(len(orion), 5)
         core = dict(orion)[ORION["alpinacore"]][0]
         nova = dict(orion)[ORION["novapython"]][0]
         self.assertEqual(core[1:], (date(2026, 12, 14), date(2026, 12, 14), "Finalizada", "Mario Paz"))

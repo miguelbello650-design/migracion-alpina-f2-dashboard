@@ -26,6 +26,7 @@ ORION = {
     "novapython": "Migración Nova - Python",
     "felipython": "Migración Feli - Python",
     "lamonitapython": "Migración La Monita - Python",
+    "robotinapython": "Migración Robotina - Python",
 }
 
 

@@ -97,7 +97,9 @@ body{font-family:"Segoe UI",Roboto,sans-serif!important}
 function activarMovimiento() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   document.documentElement.classList.add('con-movimiento');
-  const SUAVE = 'cubic-bezier(.3,.3,.2,1)';
+  const SUAVE = 'cubic-bezier(.35,.1,.25,1)';
+  const RITMO = 1.6;             // mas alto = mas lento
+  const CONTEO = 2300 * RITMO;
   const crecer = eje => [{ transform: 'scale' + eje + '(0)' }, { transform: 'scale' + eje + '(1)' }];
   const aparecer = [{ opacity: 0 }, { opacity: 1 }];
   const subir = [{ opacity: 0, transform: 'translateY(28px)' }, { opacity: 1, transform: 'none' }];
@@ -117,12 +119,9 @@ function activarMovimiento() {
       ...barras(el, ':scope > div .contract-bar-fill')], ':scope > div > div:first-child > div, .contract-metrics strong'],
     ['.reporte-contracts article', el => [[el, subir, 700, 0], ...barras(el, '.contract-bar-fill')], ':scope > div:first-child strong, :scope > div:first-child > div > div:last-child'],
     ['.entregas article', el => [[el, subir, 700, 0], ...anillo(el, '.anillo')], '.anillo'],
-    ['.reporte-charts > div:not(.monthly-panel):not(.chart-row-break), #proyectos-chart', el => [[el, subir, 700, 0], ...dona(el, '.report-donut-reveal, .project-chart-reveal'),
-      ...todos(el, '.chart-legend-row').map((f, i) => [f, aparecer, 600, 350 + i * 110])], '.chart-donut-total, .chart-legend-hours'],
-    ['.monthly-panel', el => [[el, subir, 700, 0], ...todos(el, '.report-month-bar').map((b, i) => [b, crecer('Y'), 1300, 200 + i * 90]),
-      ...todos(el, '.report-month-value').map((v, i) => [v, aparecer, 500, 700 + i * 90]), ...todos(el, '.report-month-line').map(l => [l, trazar, 2600, 500])], '.report-month-value, .monthly-period strong'],
+    ['.reporte-charts > div:not(.monthly-panel):not(.chart-row-break), #proyectos-chart', el => [[el, subir, 700, 0], ...dona(el, '.report-donut-reveal, .project-chart-reveal')], '.chart-donut-total, .chart-legend-hours'],
+    ['.monthly-panel', el => [[el, subir, 700, 0], ...todos(el, '.report-month-bar').map((b, i) => [b, crecer('Y'), 1300, 200 + i * 90]), ...todos(el, '.report-month-line').map(l => [l, trazar, 2600, 500])], '.report-month-value, .monthly-period strong'],
     ['#development-focus-chart', el => [[el, subir, 700, 0], ...todos(el, '.development-trend-reveal').map(l => [l, trazar, 2600, 200]),
-      ...todos(el, '.development-focus-point').map((p, i) => [p, aparecer, 400, 300 + i * 130]),
       ...todos(el, '.is-featured .development-focus-value').map(v => [v, aparecer, 500, 1900])], '.development-metrics dd'],
     ['.card', el => [[el, subir, 700, 0], ...anillo(el, '.total-pct'), ...barras(el, '.bar-fill')], '.total-pct, .pct, .pct-value'],
     ['.avance-final-card', el => [[el, subir, 700, 0]], 'strong'],
@@ -153,9 +152,12 @@ function activarMovimiento() {
     c.nodo.data = c.escrito = k >= 1 ? c.texto : c.pinta(k);
     return k < 1;
   }
+  let ultimo = 0;
   function cuadro(ahora) {
+    if (ahora - ultimo < 30) { requestAnimationFrame(cuadro); return; }
+    ultimo = ahora;
     contando.forEach(c => {
-      const t = Math.min(1, Math.max(0, (ahora - c.inicio - 200) / 2300));
+      const t = Math.min(1, Math.max(0, (ahora - c.inicio - 200) / CONTEO));
       if (!escribir(c, 1 - Math.pow(1 - t, 3))) contando.delete(c);
     });
     if (contando.size) requestAnimationFrame(cuadro);
@@ -165,25 +167,25 @@ function activarMovimiento() {
   function enEspera(panel) {
     cerrarCifras(panel);
     panel.anims.forEach(a => a.cancel());
-    panel.anims = panel.crear(panel.el).map(([nodo, cuadros, duration, delay]) => {
-      const a = nodo.animate(cuadros, { duration, delay, easing: SUAVE, fill: 'both' });
-      a.pause();
-      a.onfinish = () => a.cancel();
-      return a;
-    });
+    panel.anims = [];
+    panel.el.classList.add('en-espera');
     panel.viendo = false;
   }
   function animar(panel, orden = 0) {
     const previo = vistos.get(panel.clave), ahora = performance.now();
-    const avance = previo && previo.firma === panel.firma ? ahora - previo.inicio : -Math.min(orden, 5) * 90;
+    const avance = previo && previo.firma === panel.firma ? ahora - previo.inicio : -Math.min(orden, 5) * 160;
     vistos.set(panel.clave, { firma: panel.firma, inicio: ahora - avance });
     panel.viendo = true;
-    panel.anims.forEach(a => {
-      if (avance >= a.effect.getComputedTiming().endTime) { a.cancel(); return; }
+    panel.el.classList.remove('en-espera');
+    // Las animaciones se crean solo al entrar en pantalla: prepararlas todas por adelantado trababa la pagina.
+    panel.anims = panel.crear(panel.el).map(([nodo, cuadros, duration, delay]) => {
+      const tiempos = { duration: duration * RITMO, delay: delay * RITMO, easing: SUAVE, fill: 'backwards' };
+      if (avance >= tiempos.duration + tiempos.delay) return null;
+      const a = nodo.animate(cuadros, tiempos);
       a.currentTime = avance;
-      a.play();
-    });
-    if (avance < 2500) contar(panel, avance);
+      return a;
+    }).filter(Boolean);
+    if (avance < CONTEO) contar(panel, avance);
   }
 
   const entra = new IntersectionObserver(cambios => cambios.filter(c => c.isIntersecting).forEach((c, i) => {
@@ -244,7 +246,15 @@ function activarMovimiento() {
   };
   openTab = alPulsar(openTab);
   openGantt = alPulsar(openGantt);
-  addEventListener('beforeprint', () => { cerrarCifras(); paneles.forEach(p => { p.anims.forEach(a => a.cancel()); p.viendo = true; }); });
+  // El video y los efectos continuos descansan mientras se baja la pagina.
+  const video = document.querySelector('.dashboard-video video');
+  let fin = 0, continuos = [];
+  addEventListener('scroll', () => {
+    if (!fin) { continuos = document.getAnimations().filter(a => a instanceof CSSAnimation && a.effect.getTiming().iterations === Infinity); continuos.forEach(a => a.pause()); video?.pause(); }
+    clearTimeout(fin);
+    fin = setTimeout(() => { fin = 0; continuos.forEach(a => { if (a.playState === 'paused') a.play(); }); video?.play().catch(() => {}); }, 220);
+  }, { passive: true });
+  addEventListener('beforeprint', () => { cerrarCifras(); paneles.forEach(p => { p.anims.forEach(a => a.cancel()); p.el.classList.remove('en-espera'); p.viendo = true; }); });
 }
 
 // Movimiento dentro de los marcos de soporte. No cuenta las cifras: el dashboard las lee de ahi.
@@ -252,10 +262,10 @@ const MOVIMIENTO_SOPORTE = `(function(){
 if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
 var CAJAS='.kpi-card,.chart-card,.table-card,.section-intro,.lic-hero,.lic-card,.vig-card,.nota-box';
 var grafica=function(el){var c=el.querySelector('canvas');return c&&window.Chart?Chart.getChart(c):null};
-function espera(el){el._a&&el._a.cancel();el._a=el.animate([{opacity:0,transform:'translateY(28px)'},{opacity:1,transform:'none'}],{duration:700,easing:'cubic-bezier(.16,.84,.3,1)',fill:'both'});el._a.pause();el._a.onfinish=function(){this.cancel()};var g=grafica(el);if(g){g.stop();g.reset()}el._v=false}
+function espera(el){el._a&&el._a.cancel();el._a=el.animate([{opacity:0,transform:'translateY(28px)'},{opacity:1,transform:'none'}],{duration:1150,easing:'cubic-bezier(.35,.1,.25,1)',fill:'both'});el._a.pause();el._a.onfinish=function(){this.cancel()};var g=grafica(el);if(g){g.stop();g.reset()}el._v=false}
 function anima(el,i){el._v=true;el._a.effect.updateTiming({delay:Math.min(i,5)*90});el._a.play();var g=grafica(el);if(g){g.reset();g.update()}
-[].slice.call(el.querySelectorAll('tbody tr'),0,14).forEach(function(f,n){f.animate([{opacity:0,transform:'translateX(-14px)'},{opacity:1,transform:'none'}],{duration:500,delay:200+n*60,easing:'ease-out',fill:'backwards'})})}
+[].slice.call(el.querySelectorAll('tbody tr'),0,14).forEach(function(f,n){f.animate([{opacity:0,transform:'translateX(-14px)'},{opacity:1,transform:'none'}],{duration:800,delay:300+n*90,easing:'ease-out',fill:'backwards'})})}
 var io=new IntersectionObserver(function(cs){var i=0;cs.forEach(function(c){if(c.isIntersecting){if(!c.target._v)anima(c.target,i++)}else if(c.target._v&&c.target.isConnected)espera(c.target)})});
 function registrar(){document.querySelectorAll(CAJAS).forEach(function(el){if(el._a)return;espera(el);io.observe(el)})}
-document.addEventListener('DOMContentLoaded',function(){if(window.Chart){Chart.defaults.animation.duration=2000;Chart.defaults.animation.easing='easeOutQuart'}registrar();new MutationObserver(registrar).observe(document.body,{childList:true,subtree:true})});
+document.addEventListener('DOMContentLoaded',function(){if(window.Chart){Chart.defaults.animation.duration=3200;Chart.defaults.animation.easing='easeOutQuart'}registrar();new MutationObserver(registrar).observe(document.body,{childList:true,subtree:true})});
 })();`;

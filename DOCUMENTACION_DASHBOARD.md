@@ -859,3 +859,21 @@ Pruebas Python:
 - El fondo reutiliza `assets/video/dashboard-background.mp4`, teñido de azul noche. El contraste mínimo medido de los textos secundarios sobre el video es 5,4 a 1.
 - Cifras del corte sin cambios: contrato 2 con 478.97 h consumidas y 821.03 h restantes; 4798.97 h acumuladas. `public-state.json` se comparó con `/api/data` y es idéntico.
 - Validación: textos y cifras de 14 vistas comparados antes y después (la única diferencia es Próximas entregas), revisión en escritorio y celular, 13 pruebas de horas y 3 del reporte semanal.
+
+## Movimiento más lento y fluido, 28 de diciembre de 2026
+
+- Las animaciones de las gráficas duran un 60% más. La velocidad se controla con `RITMO` en `assets/visual-futurista.js`: un valor más alto es más lento.
+- El fondo usa `assets/video/dashboard-background-azul.mp4`, copia del video original ya teñida de azul. Antes el color se aplicaba con filtros en vivo y trababa la página.
+- El video y los destellos continuos se detienen mientras se baja la página, y cada gráfica crea su animación solo al entrar en pantalla.
+- Los Gantt siguen estáticos. No cambian datos ni cálculos.
+
+## Migración Robotina - Python, 28 de diciembre de 2026
+
+- Proyecto nuevo `robotinapython` en `assets/migration-portal-plan.js`, con Gantt, tarjeta, fases, Proyectos, Próximas entregas, bloque Migración Orión y correo semanal. No se mezcla con el bot histórico ROBOTINA. Responsable de tarjeta: Equipo Orión.
+- Avance reportado: 22% al 28 de diciembre. Presupuesto: 72.8 h, con 47.4 h de tareas programadas, 17.26 h de pruebas con el cliente y despliegue sin fecha (`undatedTasks`), repartidas de forma estimada en 4.6 y 12.66 h, y 8.14 h de gestión interna.
+- El 25, 26 y 27 de diciembre cuentan como hábiles solo en este Gantt (`extraWorkdays`). El calendario de los demás proyectos no cambia.
+- Las horas se calculan por progreso reportado. La gestión interna suma completa desde el 28 de diciembre, una sola vez.
+- Horas extras (`overtime`): se registran 14.5 h y se muestran en una tabla bajo el Gantt. Las 12 h del 26 y 27 llevan `inPlan` porque son el mismo trabajo del plan y no suman otra vez. Las 2.5 h del 25 sí suman.
+- Aporte al consumo: 12.26 h de avance, 8.14 h de gestión y 2.5 h extras, para un total de 22.90 h.
+- Cifras del corte: contrato 2 con 501.87 h consumidas (38.6%) y 798.13 h restantes; 4821.87 h acumuladas. `public-state.json` se exportó desde `/api/data`.
+- Validación: 15 pruebas de horas y 3 del reporte semanal aprobadas.

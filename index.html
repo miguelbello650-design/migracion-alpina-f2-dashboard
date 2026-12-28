@@ -172,8 +172,11 @@
   .card.felipython .card-header { border-bottom: 3px solid #6366f1; }
   .card.felipython .card-header h2, .card.felipython .card-header .total-pct, .card.felipython .card-footer.total .pct-value { color: #6366f1; }
   .card.lamonitapython .bot-icon { background: #dc2626; }
+  .card.robotinapython .bot-icon { background: #0891b2; }
   .card.lamonitapython .card-header { border-bottom: 3px solid #dc2626; }
+  .card.robotinapython .card-header { border-bottom: 3px solid #0891b2; }
   .card.lamonitapython .card-header h2, .card.lamonitapython .card-header .total-pct, .card.lamonitapython .card-footer.total .pct-value { color: #dc2626; }
+  .card.robotinapython .card-header h2, .card.robotinapython .card-header .total-pct, .card.robotinapython .card-footer.total .pct-value { color: #0891b2; }
   .avance-group-title { margin: 20px 40px 12px; color: #1e3a5f; font-size: 17px; font-weight: 700; }
   .avance-finalizados { margin: 0 40px 24px; display: grid; grid-template-columns: repeat(3, minmax(240px, 1fr)); gap: 16px; }
   .avance-finalizados-compactos { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
@@ -288,6 +291,7 @@
   .p-fill.feli, .p-fill.felipython { background: #6366f1; }
   .p-fill.robotina { background: #0891b2; }
   .p-fill.lamonitapython { background: #dc2626; }
+  .p-fill.robotinapython { background: #0891b2; }
   .p-fill.googlenova { background: #4285F4; }
   .p-fill.completed { background: #10b981; }
 
@@ -681,11 +685,11 @@
   .dashboard-video::after { content:''; position:absolute; inset:0; background:rgba(232,238,246,.58); }
   .topbar, .header, .tabs, .tab-content, .main-footer { position:relative; z-index:1; }
 </style>
-<link rel="stylesheet" href="assets/visual-futurista.css?v=20261228-gantt-fijo">
+<link rel="stylesheet" href="assets/visual-futurista.css?v=20261228-suave">
 </head>
 <body>
 
-<div class="dashboard-video" aria-hidden="true"><video autoplay muted loop playsinline><source src="assets/video/dashboard-background.mp4" type="video/mp4"></video></div>
+<div class="dashboard-video" aria-hidden="true"><video autoplay muted loop playsinline><source src="assets/video/dashboard-background-azul.mp4" type="video/mp4"></video></div>
 
 <div class="topbar">
   <div class="logos">
@@ -884,6 +888,13 @@
       <div class="card-footer total"><span><span class="label">Fases:</span> <span class="value" id="lamonitapython-fases">0</span></span><span><span class="label">% Total de Avance</span> <span class="value pct-value">0%</span></span></div>
       <div class="card-curso" id="lamonitapython-curso-section" style="display:none"><div class="curso-header">🔄 En Curso</div><div class="curso-body" id="lamonitapython-curso-tasks"></div></div>
     </div>
+    <div class="card robotinapython">
+      <div class="card-header"><div class="top-row"><div class="bot-info"><div class="bot-icon">R</div><div class="bot-name-wrap"><h2 class="clickable" onclick="openGantt('tab-gantt-robotinapython')">Migración Robotina - Python</h2><div class="bot-responsable">Responsable: Equipo Orión</div></div></div><span class="total-pct">0%</span></div><div class="milestone-info" id="robotinapython-milestone"></div></div>
+      <div class="card-body" id="robotinapython-body"></div>
+      <div class="card-footer"><span><span class="label">Ejecutadas:</span> <span class="value" id="robotinapython-ejec">0 h</span></span><span><span class="label">En Curso:</span> <span class="value" id="robotinapython-curso">0 h</span></span><span><span class="label">Total:</span> <span class="value" id="robotinapython-total-h">0 h</span></span></div>
+      <div class="card-footer total"><span><span class="label">Fases:</span> <span class="value" id="robotinapython-fases">0</span></span><span><span class="label">% Total de Avance</span> <span class="value pct-value">0%</span></span></div>
+      <div class="card-curso" id="robotinapython-curso-section" style="display:none"><div class="curso-header">🔄 En Curso</div><div class="curso-body" id="robotinapython-curso-tasks"></div></div>
+    </div>
   </div>
 
   <h3 class="avance-group-title">Finalizados</h3>
@@ -927,6 +938,7 @@
 <div class="tab-content" id="tab-gantt-novapython"><div style="padding:12px 40px 0"><button class="back-btn" onclick="openTab('tab-avance')">Volver a % Avance</button></div><div class="gantt-wrap" id="gantt-novapython"></div></div>
 <div class="tab-content" id="tab-gantt-felipython"><div style="padding:12px 40px 0"><button class="back-btn" onclick="openTab('tab-avance')">Volver a % Avance</button></div><div class="gantt-wrap" id="gantt-felipython"></div></div>
 <div class="tab-content" id="tab-gantt-lamonitapython"><div style="padding:12px 40px 0"><button class="back-btn" onclick="openTab('tab-avance')">Volver a % Avance</button></div><div class="gantt-wrap" id="gantt-lamonitapython"></div></div>
+<div class="tab-content" id="tab-gantt-robotinapython"><div style="padding:12px 40px 0"><button class="back-btn" onclick="openTab('tab-avance')">Volver a % Avance</button></div><div class="gantt-wrap" id="gantt-robotinapython"></div></div>
 <div class="tab-content" id="tab-gantt-alpinacore"><div style="padding:12px 40px 0"><button class="back-btn" onclick="openTab('tab-avance')">Volver a % Avance</button></div><div class="gantt-wrap" id="gantt-alpinacore"></div></div>
 
 <div id="admin-overlay">
@@ -961,9 +973,9 @@
   <div id="reporte-container" style="padding:24px 40px"></div>
 </div>
 
-<script src="reporte-horas.js?v=20261228-monita-horas-curso"></script>
-<script src="assets/migration-portal-plan.js?v=20261228-feli-95"></script>
-<script src="assets/visual-futurista.js?v=20261228-gantt-fijo"></script>
+<script src="reporte-horas.js?v=20261228-robotina-python-2"></script>
+<script src="assets/migration-portal-plan.js?v=20261228-robotina-python-2"></script>
+<script src="assets/visual-futurista.js?v=20261228-suave"></script>
 <script>
 aplicarVisualFuturista();
 function formatHours(value) {
@@ -1616,8 +1628,9 @@ function getMigrationProgress(key) {
   };
   const byReportedStatus = plan.statusFromProgress && migrationUsesReportedHours(plan, today);
   const statusOf = byReportedStatus ? reportedStatusOf : task => portalTaskStatus(task, today, plan.progressDate);
-  const phases = [...new Set(plan.tasks.map(task => task.phase))].map(phase => {
-    const tasks = plan.tasks.filter(task => task.phase === phase);
+  const allTasks = [...plan.tasks, ...(plan.undatedTasks || [])];
+  const phases = [...new Set(allTasks.map(task => task.phase))].map(phase => {
+    const tasks = allTasks.filter(task => task.phase === phase);
     const hours = tasks.reduce((sum, task) => sum + task.hours, 0);
     const progress = tasks.map(task => statusOf(task) === 'done' ? 100 : progressOf(task));
     const pct = hours ? Math.round(tasks.reduce((sum, task, i) => sum + task.hours * progress[i], 0) / hours) : 0;
@@ -2191,7 +2204,7 @@ function renderMigrationGantt(containerId, rows, title) {
   container.innerHTML = '<div class="gantt-wrap" id="gantt-wrap-' + containerId + '">' + innerHtml + '</div>';
 }
 const { portalDateKey, migrationCutoffDate, migrationHoursAtCutoff, migrationManagementHours, migrationUsesReportedHours, portalReportedProgress, portalTaskStatus } = ReporteHoras;
-const ORION_PROJECT_NAMES = { alpinacore:'Núcleo común', novapython:'Migración Nova - Python', felipython:'Migración Feli - Python', lamonitapython:'Migración La Monita - Python' };
+const ORION_PROJECT_NAMES = { alpinacore:'Núcleo común', novapython:'Migración Nova - Python', felipython:'Migración Feli - Python', lamonitapython:'Migración La Monita - Python', robotinapython:'Migración Robotina - Python' };
 
 function formatReportHours(hours) {
   return Number(hours).toFixed(2).replace(/0$/, '');
@@ -2214,8 +2227,11 @@ function orionProjectHours(report, key, month) {
 function renderPortalMigrationGantt(key, title) {
   const { plan, statusOf } = getMigrationProgress(key);
   const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
-  const scheduled = plan.tasks.flatMap(task => [task.start, task.end]).sort();
-  const dates = GANTT_DATES.filter((date, idx) => migrationIsWorkday(idx) && portalDateKey(date) >= scheduled[0] && portalDateKey(date) <= scheduled.at(-1));
+  const scheduled = [...plan.tasks.flatMap(task => [task.start, task.end]), ...(plan.start ? [plan.start] : [])].sort();
+  const extraDays = plan.extraWorkdays || [];
+  const dates = [...GANTT_DATES.filter((date, idx) => migrationIsWorkday(idx) && !extraDays.includes(portalDateKey(date))),
+    ...extraDays.map(day => new Date(day + 'T00:00:00'))]
+    .filter(date => portalDateKey(date) >= scheduled[0] && portalDateKey(date) <= scheduled.at(-1)).sort((a, b) => a - b);
   const indices = new Map(dates.map((date, idx) => [portalDateKey(date), idx]));
   const grayDays = new Set();
   const notes = {};
@@ -2240,7 +2256,7 @@ function renderPortalMigrationGantt(key, title) {
   const undatedTasks = [...(plan.undatedTasks || [])];
   const managementHours = migrationManagementHours(plan);
   if (managementHours > 0) {
-    const owners = [...new Set(plan.tasks.map(task => task.owner).filter(Boolean))];
+    const owners = [...new Set([...plan.tasks, ...undatedTasks].map(task => task.owner).filter(Boolean))];
     undatedTasks.push({
       phase:'Gestión (GP)', task:'Gestiones internas de la migración', hours:managementHours,
       owner: owners.length === 1 ? owners[0] : plan.owner
@@ -2252,7 +2268,16 @@ function renderPortalMigrationGantt(key, title) {
       days: task.hours / 8, plannedHours: task.hours, portalStatus: 'pending'
     });
   }
-  document.getElementById('gantt-' + key).innerHTML = buildGantt(rows, dates, title, [...grayDays], notes, { showProductionLegend: false });
+  document.getElementById('gantt-' + key).innerHTML = buildGantt(rows, dates, title, [...grayDays], notes, { showProductionLegend: false }) + overtimeTable(plan.overtime, esc);
+}
+function overtimeTable(records, esc) {
+  if (!records?.length) return '';
+  const total = records.reduce((sum, record) => sum + record.hours, 0);
+  const row = cells => '<tr class="task-row">' + cells.map((cell, i) => '<td style="padding:6px 8px;font-size:11px' + (i === 4 ? ';text-align:left;white-space:normal' : '') + '">' + cell + '</td>').join('') + '</tr>';
+  return '<div class="gantt-header" style="margin-top:24px"><h2>Horas extras</h2><div class="stats">' + formatReportHours(total) + ' h registradas</div></div>'
+    + '<div style="position:sticky;left:0;width:100cqw;overflow-x:auto"><table class="gantt-table"><thead><tr>' + ['Día', 'Inicio', 'Horas', 'Registró', 'Descripción'].map(label => '<th style="padding:6px 8px">' + label + '</th>').join('') + '</tr></thead><tbody>'
+    + records.map(record => row([new Date(record.date + 'T00:00:00').toLocaleDateString('es-CO', { weekday:'short', day:'numeric', month:'short', year:'numeric' }),
+      esc(record.start), formatReportHours(record.hours), esc(record.owner), esc(record.note)])).join('') + '</tbody></table></div>';
 }
 function renderGanttNovaPython() { renderPortalMigrationGantt('novapython', 'MIGRACIÓN NOVA - PYTHON'); }
 function renderGanttFeliPython() { renderPortalMigrationGantt('felipython', 'MIGRACIÓN FELI - PYTHON'); }
@@ -2352,7 +2377,7 @@ async function loadServerState() {
     }
     if (data.staticMonthly) STATIC_MONTHLY = data.staticMonthly;
     if (data.proyectos) {
-      const localProjectDefinitions = new Map(PROYECTOS.filter(project => ['novapython','felipython','lamonitapython'].includes(project.key)).map(project => [project.key, project]));
+      const localProjectDefinitions = new Map(PROYECTOS.filter(project => ['novapython','felipython','lamonitapython','robotinapython'].includes(project.key)).map(project => [project.key, project]));
       const staticProjects = new Map(PROYECTOS.filter(project => project.staticData).map(project => [project.key, project]));
       const serverKeys = new Set(data.proyectos.map(project => project.key));
       PROYECTOS = data.proyectos.map(project => localProjectDefinitions.get(project.key) || staticProjects.get(project.key) || project);
@@ -2363,10 +2388,11 @@ async function loadServerState() {
 }
 function renderAll() {
   renderNovaCard(); renderFeliCard(); renderRobotinaCard(); renderGoogleNovaCard();
-  ['alpinacore', 'novapython', 'felipython', 'lamonitapython'].forEach(renderMigrationCard);
+  ['alpinacore', 'novapython', 'felipython', 'lamonitapython', 'robotinapython'].forEach(renderMigrationCard);
   segmentAvanceCards();
   renderGantt(); renderGanttFeli(); renderGanttRobotina(); renderGanttGoogleNova(); renderGanttNovaPython(); renderGanttFeliPython(); renderGanttLaMonitaPython();
   renderPortalMigrationGantt('alpinacore', 'NÚCLEO COMÚN DE MIGRACIÓN');
+  renderPortalMigrationGantt('robotinapython', 'MIGRACIÓN ROBOTINA - PYTHON');
   renderProyectos();
   prepareCardPercentages();
   requestAnimationFrame(animateCardPercentages);
@@ -2507,7 +2533,7 @@ let PROYECTOS = [
   { key:'novapython', name:'Migración Nova - Python', icon:'N', responsable:'Equipo Orión', color:'#0033a0', rows: null },
   { key:'feli', name:'FELI', icon:'F', responsable:'Cristian Bonilla', color:'#6366f1', rows: null },
   { key:'robotina', name:'ROBOTINA', icon:'R', responsable:'Javier Gonzalez', color:'#0891b2', rows: null },
-  { key:'robotinapython', name:'Migración Robotina - Python', icon:'R', responsable:'Angel Gabriel Sabino', color:'#0891b2', rows: null, staticData:{ status:'proximo', desc:'Migración a Python del bot actual' } },
+  { key:'robotinapython', name:'Migración Robotina - Python', icon:'R', responsable:'Equipo Orión', color:'#0891b2', rows: null },
   { key:'optimus', name:'OPTIMUS', icon:'O', responsable:'Cristian Bonilla', color:'#7c3aed', rows: null, staticData:{ status:'finalizado', progress:100, startDate:new Date(2025,10,20), productionDate:new Date(2026,0,2), endDate:new Date(2026,0,9), hours:286, desc:'Proyecto finalizado' } },
   { key:'lamonita', name:'LA MONITA', icon:'M', responsable:'Johan Sabino', color:'#dc2626', rows: null, staticData:{ status:'finalizado', progress:100, startDate:new Date(2025,10,20), productionDate:new Date(2026,0,16), endDate:new Date(2026,0,26), hours:373, desc:'Proyecto finalizado' } },
   { key:'lamonitafase2', name:'La Monita Fase 2', icon:'M', responsable:'Johan Sabino', color:'#dc2626', rows: null, staticData:{ status:'proximo', desc:'Incorporación de nuevos clientes en el flujo del Bot' } },
@@ -2569,6 +2595,7 @@ function renderProyectos() {
   PROYECTOS.find(p => p.key === 'novapython').rows = GANTT_ROWS_NOVA_PYTHON;
   PROYECTOS.find(p => p.key === 'felipython').rows = GANTT_ROWS_FELI_PYTHON;
   PROYECTOS.find(p => p.key === 'lamonitapython').rows = GANTT_ROWS_LAMONITA_PYTHON;
+  PROYECTOS.find(p => p.key === 'robotinapython').rows = portalProjectRows('robotinapython');
   const googleNova = PROYECTOS.find(p => p.key === 'googlenova');
   if (googleNova) {
     googleNova.name = 'Migracion Google - BOT NOVA';
@@ -2599,6 +2626,12 @@ function renderProyectos() {
   container.innerHTML = html || '<p style="padding:20px;color:#94a3b8">No hay proyectos registrados</p>';
   renderProyectosChart();
 }
+// Filas de Proyectos tomadas del plan del portal; un dia fuera del calendario general usa el siguiente habil.
+function portalProjectRows(key) {
+  const plan = MIGRATION_PORTAL_PLAN[key];
+  const indexOf = day => GANTT_DATES.findIndex((date, idx) => migrationIsWorkday(idx) && portalDateKey(date) >= day);
+  return plan.tasks.map(task => ({ phase:task.phase, task:task.task, hours:task.hours, fixedIdx:indexOf(task.start), fixedEndIdx:indexOf(task.end), inProgress:plan.progress < 100 }));
+}
 function formatProjectCardDate(value) {
   if (!value) return '—';
   const d = typeof value === 'string' ? new Date(value + 'T12:00:00') : new Date(value);
@@ -2607,6 +2640,10 @@ function formatProjectCardDate(value) {
 function getProjectCardDates(p) {
   if (p.staticData) {
     return { start: p.staticData.startDate || null, production: p.staticData.productionDate || null, end: p.staticData.endDate || null };
+  }
+  const portalPlan = MIGRATION_PORTAL_PLAN[p.key];
+  if (portalPlan?.start) {
+    return { start: portalPlan.start, production: null, end: portalPlan.tasks.map(task => task.end).sort().at(-1) };
   }
   const allTasks = (p.rows || []).filter(r => r.task && r.fixedIdx !== undefined);
   const firstTask = allTasks[0];
@@ -2685,7 +2722,7 @@ function renderProyectoCard(p, key, gridStyle) {
   return h;
 }
 function openProyectoAvance(key) {
-  const ganttTabs = { nova: 'tab-gantt', feli: 'tab-gantt-feli', googlenova: 'tab-gantt-googlenova', novapython:'tab-gantt-novapython', felipython:'tab-gantt-felipython', lamonitapython:'tab-gantt-lamonitapython' };
+  const ganttTabs = { nova: 'tab-gantt', feli: 'tab-gantt-feli', googlenova: 'tab-gantt-googlenova', novapython:'tab-gantt-novapython', felipython:'tab-gantt-felipython', lamonitapython:'tab-gantt-lamonitapython', robotinapython:'tab-gantt-robotinapython' };
   if (ganttTabs[key]) openGantt(ganttTabs[key]);
 }
 function showProyectoDetalle(key) {

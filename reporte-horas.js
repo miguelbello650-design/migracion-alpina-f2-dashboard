@@ -259,6 +259,12 @@
         const entry = monthly[monthOf(managementDate)] ||= { completed:0, inProgress:0 };
         entry.completed += Math.round(migrationManagementHours(project) * 100);
       }
+      // Horas extras: cuentan en su fecha, salvo las que ya son trabajo del plan.
+      for (const { date, hours, inPlan } of project.overtime || []) {
+        if (inPlan || date > cutoff) continue;
+        const entry = monthly[monthOf(date)] ||= { completed:0, inProgress:0 };
+        entry.completed += Math.round(hours * 100);
+      }
       const total = { completed:0, inProgress:0 };
       for (const entry of Object.values(monthly)) {
         total.completed += entry.completed;
