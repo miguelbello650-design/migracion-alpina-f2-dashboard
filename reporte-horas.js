@@ -234,6 +234,17 @@
             inProgress: Math.round(sums.inProgress / 100)
           };
           if (finished) managementDate ||= project.progressDate;
+          // Explicitly started tasks without reported progress use only elapsed workdays.
+          const calendarTasks = project.tasks.filter((task, i) => task.hoursFromCalendar
+            && task.startedOn && task.startedOn <= cutoff && progress[i] === 0);
+          migrationHoursAtCutoff(calendarTasks, dates.filter(date => {
+            const day = portalDateKey(date);
+            return calendarTasks.some(task => task.startedOn <= day);
+          }), cutoff, (task, day, hours) => {
+            if (portalDateKey(day) < task.startedOn || task.blockedNotes?.[portalDateKey(day)]) return;
+            const entry = monthly[monthOf(portalDateKey(day))] ||= { completed:0, inProgress:0 };
+            entry.inProgress += hours;
+          });
         }
       } else {
         migrationHoursAtCutoff(project.tasks, dates, cutoff, (task, day, hours) => {

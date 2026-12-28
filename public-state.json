@@ -1933,15 +1933,17 @@
         "resp": "2NV - ALPINA",
         "hours": 0,
         "days": 0,
-        "fixedIdx": 218,
-        "fixedEndIdx": 218,
+        "fixedIdx": 221,
+        "fixedEndIdx": 221,
         "hourAdjustments": {},
         "notesIdx": [
           213,
           214,
           215,
           216,
-          217
+          217,
+          218,
+          220
         ],
         "milestone": true
       },
@@ -1951,8 +1953,8 @@
         "resp": "2NV - ALPINA",
         "hours": 40,
         "days": 5,
-        "fixedIdx": 220,
-        "fixedEndIdx": 224,
+        "fixedIdx": 222,
+        "fixedEndIdx": 226,
         "hourAdjustments": {}
       }
     ],
@@ -3102,7 +3104,7 @@
       "2026-9": 43.5,
       "2026-10": 37,
       "2026-11": 46.5,
-      "2026-12": 17
+      "2026-12": 18.5
     },
     "actualizacion_feli": {
       "2025-11": 0,
@@ -3706,11 +3708,731 @@
     "29-Dec-26",
     "30-Dec-26",
     "31-Dec-26",
-    "4-Jan-27"
+    "4-Jan-27",
+    "5-Jan-27",
+    "6-Jan-27"
+  ],
+  "migrationPlan": {
+    "alpinacore": {
+      "owner": "Equipo Orión",
+      "progress": 100,
+      "status": "Liberado",
+      "budget": 17.6,
+      "tasks": [
+        {
+          "phase": "Construcción",
+          "task": "Logs y ACI",
+          "hours": 1.15,
+          "start": "2026-12-10",
+          "end": "2026-12-10",
+          "owner": "Mario Paz",
+          "progress": 100
+        },
+        {
+          "phase": "Construcción",
+          "task": "Cliente SAP GUI (sesión, login, esperas)",
+          "hours": 4.6,
+          "start": "2026-12-10",
+          "end": "2026-12-10",
+          "owner": "Mario Paz",
+          "progress": 100
+        },
+        {
+          "phase": "Construcción",
+          "task": "Base: estructura, config, credenciales y errores",
+          "hours": 3.45,
+          "start": "2026-12-10",
+          "end": "2026-12-11",
+          "owner": "Mario Paz",
+          "progress": 100
+        },
+        {
+          "phase": "Construcción",
+          "task": "Correo: lectura y notificador",
+          "hours": 3.45,
+          "start": "2026-12-11",
+          "end": "2026-12-11",
+          "owner": "Mario Paz",
+          "progress": 100
+        },
+        {
+          "phase": "Pruebas unitarias",
+          "task": "Pruebas unitarias del núcleo",
+          "hours": 4.14,
+          "start": "2026-12-11",
+          "end": "2026-12-14",
+          "owner": "Mario Paz",
+          "progress": 100
+        }
+      ]
+    },
+    "novapython": {
+      "owner": "Equipo Orión",
+      "progress": 95,
+      "progressDate": "2026-12-16",
+      "managementCompletedOn": "2026-12-23",
+      "reportedPhases": {
+        "Análisis": 100,
+        "Construcción": 100,
+        "Pruebas unitarias": 100,
+        "Pruebas con el cliente": 100
+      },
+      "status": "En curso",
+      "budget": 64.4,
+      "tasks": [
+        {
+          "phase": "Análisis",
+          "task": "Análisis y diseño",
+          "hours": 5.18,
+          "start": "2026-12-10",
+          "end": "2026-12-10",
+          "owner": "Laura Quintero",
+          "progress": 100
+        },
+        {
+          "phase": "Construcción",
+          "task": "Orquestación, cola y excepciones (HU05, HU06)",
+          "hours": 7.48,
+          "start": "2026-12-11",
+          "end": "2026-12-14",
+          "owner": "Laura Quintero",
+          "progress": 100
+        },
+        {
+          "phase": "Construcción",
+          "task": "SAP VA01 · nota por SKU",
+          "hours": 4.6,
+          "start": "2026-12-14",
+          "end": "2026-12-15",
+          "owner": "Laura Quintero",
+          "progress": 100
+        },
+        {
+          "phase": "Construcción",
+          "task": "SAP VA02 · nota por familia",
+          "hours": 4.6,
+          "start": "2026-12-15",
+          "end": "2026-12-15",
+          "owner": "Laura Quintero",
+          "progress": 100
+        },
+        {
+          "phase": "Construcción",
+          "task": "SAP ZSD_NC_VALOR · nota por familia",
+          "hours": 4.6,
+          "start": "2026-12-15",
+          "end": "2026-12-16",
+          "owner": "Laura Quintero",
+          "progress": 100
+        },
+        {
+          "phase": "Construcción",
+          "task": "Correo y aprobación (HU02, HU03)",
+          "hours": 2.88,
+          "start": "2026-12-16",
+          "end": "2026-12-16",
+          "owner": "Laura Quintero",
+          "progress": 100
+        },
+        {
+          "phase": "Construcción",
+          "task": "Excel y homologación (HU04)",
+          "hours": 2.88,
+          "start": "2026-12-16",
+          "end": "2026-12-16",
+          "owner": "Laura Quintero",
+          "progress": 100
+        },
+        {
+          "phase": "Construcción",
+          "task": "SAP VF01 · facturación",
+          "hours": 2.3,
+          "start": "2026-12-16",
+          "end": "2026-12-17",
+          "owner": "Laura Quintero",
+          "progress": 100
+        },
+        {
+          "phase": "Construcción",
+          "task": "Cierre operativo (HU07)",
+          "hours": 1.15,
+          "start": "2026-12-17",
+          "end": "2026-12-17",
+          "owner": "Laura Quintero",
+          "progress": 100
+        },
+        {
+          "phase": "Pruebas unitarias",
+          "task": "Pruebas unitarias",
+          "hours": 4.14,
+          "start": "2026-12-17",
+          "end": "2026-12-17",
+          "owner": "Laura Quintero",
+          "progress": 100,
+          "progressDate": "2026-12-17",
+          "previousProgress": 67,
+          "progressNote": "Fase completada al 100 % al 17 de diciembre. HU02, HU03, HU04 y HU05: pruebas unitarias al 100 % cada una."
+        },
+        {
+          "phase": "Pruebas con el cliente",
+          "task": "Pruebas funcionales con el cliente",
+          "hours": 4.6,
+          "start": "2026-12-23",
+          "end": "2026-12-24",
+          "owner": "Laura Quintero / Equipo Alpina",
+          "startedOn": "2026-12-23",
+          "progress": 100,
+          "progressDate": "2026-12-23",
+          "blockedNotes": {
+            "2026-12-18": "Espera a la reunión con la persona experta para las pruebas UAT",
+            "2026-12-21": "Espera a la reunión con la persona experta para las pruebas UAT",
+            "2026-12-22": "Espera a la reunión con la persona experta para las pruebas UAT"
+          }
+        },
+        {
+          "phase": "Entrega",
+          "task": "Despliegue, estabilización y entrega",
+          "hours": 12.66,
+          "start": "2026-12-28",
+          "end": "2026-12-29",
+          "owner": "Laura Quintero / Equipo Alpina",
+          "progress": 50,
+          "progressDate": "2026-12-28",
+          "previousProgress": 0,
+          "blockedNotes": {
+            "2026-12-24": "Alistamiento Para Salida a Producción"
+          }
+        }
+      ]
+    },
+    "lamonitapython": {
+      "owner": "Equipo Orión",
+      "progress": 95,
+      "progressDate": "2026-12-16",
+      "hoursFromProgress": true,
+      "statusFromProgress": true,
+      "managementCompletedOn": "2026-12-23",
+      "reportedPhases": {
+        "Análisis": 100,
+        "Construcción": 100,
+        "Pruebas unitarias": 100,
+        "Pruebas con el cliente": 100
+      },
+      "status": "En curso",
+      "budget": 64.1,
+      "tasks": [
+        {
+          "phase": "Análisis",
+          "task": "Análisis y diseño",
+          "hours": 5.18,
+          "start": "2026-12-17",
+          "end": "2026-12-18",
+          "owner": "Laura Quintero",
+          "progress": 100,
+          "progressDate": "2026-12-23",
+          "previousProgress": 50
+        },
+        {
+          "phase": "Construcción",
+          "task": "Orquestación, config y excepciones",
+          "hours": 6.91,
+          "start": "2026-12-18",
+          "end": "2026-12-21",
+          "owner": "Laura Quintero",
+          "progress": 100
+        },
+        {
+          "phase": "Construcción",
+          "task": "SAP VA01 · crear pedido (HU06.1)",
+          "hours": 5.18,
+          "start": "2026-12-21",
+          "end": "2026-12-22",
+          "owner": "Laura Quintero",
+          "progress": 100
+        },
+        {
+          "phase": "Construcción",
+          "task": "Ambiente, validación de archivo y estructura (HU02–HU04)",
+          "hours": 4.03,
+          "start": "2026-12-22",
+          "end": "2026-12-22",
+          "owner": "Laura Quintero",
+          "progress": 100,
+          "progressDate": "2026-12-18",
+          "previousProgress": 64
+        },
+        {
+          "phase": "Construcción",
+          "task": "7 formatos PDF · canal Droguerías",
+          "hours": 4.03,
+          "start": "2026-12-22",
+          "end": "2026-12-23",
+          "owner": "Laura Quintero",
+          "progress": 100,
+          "progressDate": "2026-12-18"
+        },
+        {
+          "phase": "Construcción",
+          "task": "7 formatos PDF · canal Institucional",
+          "hours": 4.03,
+          "start": "2026-12-23",
+          "end": "2026-12-23",
+          "owner": "Laura Quintero",
+          "progress": 100,
+          "progressDate": "2026-12-18"
+        },
+        {
+          "phase": "Construcción",
+          "task": "SAP VA02 · cancelar, cierre y ACI (HU06.2, HU07, HU08)",
+          "hours": 3.45,
+          "start": "2026-12-23",
+          "end": "2026-12-24",
+          "owner": "Laura Quintero",
+          "progress": 100,
+          "progressDate": "2026-12-18"
+        },
+        {
+          "phase": "Construcción",
+          "task": "Extracción Excel y homologación (HU05)",
+          "hours": 1.73,
+          "start": "2026-12-24",
+          "end": "2026-12-24",
+          "owner": "Laura Quintero",
+          "progress": 100,
+          "progressDate": "2026-12-18"
+        },
+        {
+          "phase": "Pruebas unitarias",
+          "task": "Pruebas unitarias",
+          "hours": 4.84,
+          "start": "2026-12-24",
+          "end": "2026-12-24",
+          "owner": "Laura Quintero",
+          "progress": 100,
+          "progressDate": "2026-12-23",
+          "progressHistory": [
+            {
+              "date": "2026-12-18",
+              "progress": 25
+            },
+            {
+              "date": "2026-12-21",
+              "progress": 75
+            }
+          ],
+          "progressNote": "Pruebas unitarias completadas al 23 de diciembre."
+        },
+        {
+          "phase": "Pruebas con el cliente",
+          "task": "Pruebas funcionales con el cliente",
+          "hours": 4.6,
+          "start": "2026-12-24",
+          "end": "2026-12-28",
+          "owner": "Laura Quintero / Equipo Alpina",
+          "progress": 100,
+          "progressDate": "2026-12-23"
+        },
+        {
+          "phase": "Entrega",
+          "task": "Despliegue, estabilización y entrega",
+          "hours": 12.66,
+          "start": "2026-12-28",
+          "end": "2026-12-29",
+          "owner": "Laura Quintero / Equipo Alpina",
+          "startedOn": "2026-12-28",
+          "hoursFromCalendar": true,
+          "progress": 50,
+          "progressDate": "2026-12-28",
+          "previousProgress": 0
+        }
+      ]
+    },
+    "felipython": {
+      "owner": "Equipo Orión",
+      "progress": 88,
+      "progressDate": "2026-12-16",
+      "hoursFromProgress": true,
+      "hoursFromProgressSince": "2026-12-17",
+      "statusFromProgress": true,
+      "managementCompletedOn": "2026-12-23",
+      "reportedPhases": {
+        "Análisis": 100,
+        "Construcción": 100,
+        "Pruebas unitarias": 100,
+        "Pruebas con el cliente": 50
+      },
+      "status": "En curso",
+      "budget": 73.9,
+      "tasks": [
+        {
+          "phase": "Análisis",
+          "task": "Análisis y diseño",
+          "hours": 5.18,
+          "start": "2026-12-14",
+          "end": "2026-12-14",
+          "owner": "Mario Paz",
+          "progress": 100
+        },
+        {
+          "phase": "Construcción",
+          "task": "Temp, orquestación, reglas y notificaciones",
+          "hours": 14.39,
+          "start": "2026-12-14",
+          "end": "2026-12-16",
+          "owner": "Mario Paz",
+          "progress": 100
+        },
+        {
+          "phase": "Construcción",
+          "task": "SAP NWBC: login y descarga (HU2)",
+          "hours": 6.91,
+          "start": "2026-12-16",
+          "end": "2026-12-17",
+          "owner": "Mario Paz",
+          "progress": 100,
+          "progressDate": "2026-12-17",
+          "previousProgress": 75
+        },
+        {
+          "phase": "Construcción",
+          "task": "Costos, ACI y trazabilidad (HU7)",
+          "hours": 6.91,
+          "start": "2026-12-17",
+          "end": "2026-12-18",
+          "owner": "Mario Paz",
+          "progress": 100,
+          "progressDate": "2026-12-17"
+        },
+        {
+          "phase": "Construcción",
+          "task": "Validación del insumo (HU2)",
+          "hours": 3.45,
+          "start": "2026-12-18",
+          "end": "2026-12-18",
+          "owner": "Mario Paz",
+          "progress": 100,
+          "progressDate": "2026-12-17"
+        },
+        {
+          "phase": "Construcción",
+          "task": "MM01 · creación y reglas por vista (HU3)",
+          "hours": 2.3,
+          "start": "2026-12-18",
+          "end": "2026-12-18",
+          "owner": "Mario Paz",
+          "progress": 100,
+          "progressDate": "2026-12-17"
+        },
+        {
+          "phase": "Construcción",
+          "task": "MM01 · extensión por centros (HU6)",
+          "hours": 2.3,
+          "start": "2026-12-18",
+          "end": "2026-12-21",
+          "owner": "Mario Paz",
+          "progress": 100,
+          "progressDate": "2026-12-17"
+        },
+        {
+          "phase": "Construcción",
+          "task": "MBC1 y MMSC (HU4, HU5)",
+          "hours": 1.73,
+          "start": "2026-12-21",
+          "end": "2026-12-21",
+          "owner": "Mario Paz",
+          "progress": 100,
+          "progressDate": "2026-12-17"
+        },
+        {
+          "phase": "Construcción",
+          "task": "Identificación del caso en Gmail (HU1)",
+          "hours": 1.15,
+          "start": "2026-12-21",
+          "end": "2026-12-21",
+          "owner": "Mario Paz",
+          "progress": 100,
+          "progressDate": "2026-12-17"
+        },
+        {
+          "phase": "Pruebas unitarias",
+          "task": "Pruebas unitarias",
+          "hours": 4.84,
+          "start": "2026-12-21",
+          "end": "2026-12-22",
+          "owner": "Mario Paz",
+          "progress": 100,
+          "progressDate": "2026-12-22",
+          "progressHistory": [
+            {
+              "date": "2026-12-17",
+              "progress": 10
+            },
+            {
+              "date": "2026-12-21",
+              "progress": 97
+            }
+          ],
+          "progressNote": "Pruebas unitarias completadas al 22 de diciembre."
+        },
+        {
+          "phase": "Pruebas con el cliente",
+          "task": "Pruebas funcionales con el cliente",
+          "hours": 4.6,
+          "start": "2026-12-22",
+          "end": "2026-12-22",
+          "owner": "Mario Paz / Equipo Alpina",
+          "startedOn": "2026-12-22",
+          "progress": 50,
+          "progressDate": "2026-12-23",
+          "blockedNotes": {
+            "2026-12-23": "A la espera de insumos para hacer pruebas funcionales",
+            "2026-12-24": "A la espera de insumos para hacer pruebas funcionales"
+          }
+        },
+        {
+          "phase": "Entrega",
+          "task": "Despliegue, estabilización y entrega",
+          "hours": 12.66,
+          "start": "2026-12-28",
+          "end": "2026-12-29",
+          "owner": "Mario Paz / Equipo Alpina",
+          "progress": 50,
+          "progressDate": "2026-12-28",
+          "previousProgress": 0
+        }
+      ]
+    }
+  },
+  "migrationWorkdays": [
+    "2026-02-06",
+    "2026-02-09",
+    "2026-02-10",
+    "2026-02-11",
+    "2026-02-12",
+    "2026-02-13",
+    "2026-02-16",
+    "2026-02-17",
+    "2026-02-18",
+    "2026-02-19",
+    "2026-02-20",
+    "2026-02-23",
+    "2026-02-24",
+    "2026-02-25",
+    "2026-02-26",
+    "2026-02-27",
+    "2026-03-02",
+    "2026-03-03",
+    "2026-03-04",
+    "2026-03-05",
+    "2026-03-06",
+    "2026-03-09",
+    "2026-03-10",
+    "2026-03-11",
+    "2026-03-12",
+    "2026-03-13",
+    "2026-03-16",
+    "2026-03-17",
+    "2026-03-18",
+    "2026-03-19",
+    "2026-03-20",
+    "2026-03-24",
+    "2026-03-25",
+    "2026-03-26",
+    "2026-03-27",
+    "2026-03-30",
+    "2026-03-31",
+    "2026-04-01",
+    "2026-04-06",
+    "2026-04-07",
+    "2026-04-08",
+    "2026-04-09",
+    "2026-04-10",
+    "2026-04-13",
+    "2026-04-14",
+    "2026-04-15",
+    "2026-04-16",
+    "2026-04-17",
+    "2026-04-20",
+    "2026-04-21",
+    "2026-04-22",
+    "2026-04-23",
+    "2026-04-24",
+    "2026-04-27",
+    "2026-04-28",
+    "2026-04-29",
+    "2026-04-30",
+    "2026-05-04",
+    "2026-05-05",
+    "2026-05-06",
+    "2026-05-07",
+    "2026-05-08",
+    "2026-05-11",
+    "2026-05-12",
+    "2026-05-13",
+    "2026-05-14",
+    "2026-05-15",
+    "2026-05-19",
+    "2026-05-20",
+    "2026-05-21",
+    "2026-05-22",
+    "2026-05-25",
+    "2026-05-26",
+    "2026-05-27",
+    "2026-05-28",
+    "2026-05-29",
+    "2026-06-01",
+    "2026-06-02",
+    "2026-06-03",
+    "2026-06-04",
+    "2026-06-05",
+    "2026-06-09",
+    "2026-06-10",
+    "2026-06-11",
+    "2026-06-12",
+    "2026-06-16",
+    "2026-06-17",
+    "2026-06-18",
+    "2026-06-19",
+    "2026-06-22",
+    "2026-06-23",
+    "2026-06-24",
+    "2026-06-25",
+    "2026-06-26",
+    "2026-06-30",
+    "2026-07-01",
+    "2026-07-02",
+    "2026-07-03",
+    "2026-07-06",
+    "2026-07-07",
+    "2026-07-08",
+    "2026-07-09",
+    "2026-07-10",
+    "2026-07-14",
+    "2026-07-15",
+    "2026-07-16",
+    "2026-07-17",
+    "2026-07-21",
+    "2026-07-22",
+    "2026-07-23",
+    "2026-07-24",
+    "2026-07-27",
+    "2026-07-28",
+    "2026-07-29",
+    "2026-07-30",
+    "2026-07-31",
+    "2026-08-03",
+    "2026-08-04",
+    "2026-08-05",
+    "2026-08-06",
+    "2026-08-10",
+    "2026-08-11",
+    "2026-08-12",
+    "2026-08-13",
+    "2026-08-14",
+    "2026-08-17",
+    "2026-08-18",
+    "2026-08-19",
+    "2026-08-20",
+    "2026-08-21",
+    "2026-08-24",
+    "2026-08-25",
+    "2026-08-26",
+    "2026-08-27",
+    "2026-08-28",
+    "2026-08-31",
+    "2026-09-01",
+    "2026-09-02",
+    "2026-09-03",
+    "2026-09-04",
+    "2026-09-07",
+    "2026-09-08",
+    "2026-09-09",
+    "2026-09-10",
+    "2026-09-11",
+    "2026-09-14",
+    "2026-09-15",
+    "2026-09-16",
+    "2026-09-17",
+    "2026-09-18",
+    "2026-09-21",
+    "2026-09-22",
+    "2026-09-23",
+    "2026-09-24",
+    "2026-09-25",
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01",
+    "2026-10-02",
+    "2026-10-05",
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-12",
+    "2026-10-13",
+    "2026-10-14",
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-07",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-04",
+    "2027-01-05",
+    "2027-01-06"
   ],
   "reporteHoras": {
     "contratadas": 4320,
-    "consumidas": 4774.01,
+    "consumidas": 4796.17,
     "restantes": 0,
     "porcentaje": 100,
     "contratos": [
@@ -3724,8 +4446,8 @@
       {
         "numero": 2,
         "horas": 1300,
-        "consumidas": 454.01,
-        "porcentaje": 34.9,
+        "consumidas": 476.17,
+        "porcentaje": 36.6,
         "estado": "Horas hasta diciembre de 2026"
       },
       {
@@ -3737,11 +4459,11 @@
       }
     ],
     "desarrollo": 3569.6,
-    "soporte": 1025.5,
+    "soporte": 1027,
     "bloques": {
       "Desarrollo": 3436.3,
-      "Migración Orión": 178.91,
-      "Soporte": 1025.5,
+      "Migración Orión": 199.57,
+      "Soporte": 1027,
       "Actualización PDD": 39,
       "Actividades adicionales": 94.3
     },
@@ -3866,11 +4588,11 @@
       {
         "month": "2026-12",
         "desarrollo": 45,
-        "migracionOrion": 178.91,
-        "soporte": 17,
+        "migracionOrion": 199.57,
+        "soporte": 18.5,
         "actualizacion": 0,
         "actividades": 0.5,
-        "total": 241.41
+        "total": 263.57
       }
     ],
     "bots": {
@@ -3982,37 +4704,37 @@
       },
       "novapython": {
         "completed": 51.74,
-        "inProgress": 0,
-        "total": 51.74,
+        "inProgress": 8,
+        "total": 59.74,
         "monthly": {
           "2026-12": {
             "completed": 51.74,
-            "inProgress": 0,
-            "total": 51.74
+            "inProgress": 8,
+            "total": 59.74
           }
         }
       },
       "lamonitapython": {
         "completed": 51.44,
-        "inProgress": 0,
-        "total": 51.44,
+        "inProgress": 6.33,
+        "total": 57.77,
         "monthly": {
           "2026-12": {
             "completed": 51.44,
-            "inProgress": 0,
-            "total": 51.44
+            "inProgress": 6.33,
+            "total": 57.77
           }
         }
       },
       "felipython": {
         "completed": 56.64,
-        "inProgress": 2.3,
-        "total": 58.94,
+        "inProgress": 8.63,
+        "total": 65.27,
         "monthly": {
           "2026-12": {
             "completed": 56.64,
-            "inProgress": 2.3,
-            "total": 58.94
+            "inProgress": 8.63,
+            "total": 65.27
           }
         }
       }
