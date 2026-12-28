@@ -847,3 +847,15 @@ Pruebas Python:
 - **ROBOTINA**: en Proyectos figura **En Proceso**, con 90%. Un proyecto ya iniciado y con tareas por terminar permanece en ese grupo aunque hoy sea un día de espera.
 - No cambian datos, horas, fórmulas ni tipos de gráfica. `public-state.json` ya coincidía con la API del 3000: diciembre **265.87 h**, acumulado **4798.97 h** y Contrato 2 **478.97 h consumidas (36.8%)**. Solo cambia `index.html`, por lo que se conservan las versiones de caché de scripts y estado.
 - Validación: **13 pruebas de Orión** y **3 pruebas del reporte semanal** aprobadas. Comparación de textos antes y después en escritorio y celular para las mejoras visuales; las dos correcciones de datos visibles se compararon en escritorio.
+
+## Rediseño visual futurista, 28 de diciembre de 2026
+
+- El dashboard pasa a un estilo oscuro tipo centro de control en todas las pestañas, incluidos los Gantt y los marcos de Soporte y Generalidades. Se conservan datos, cálculos, estados, filtros, gráficas, logos, banderas y columnas grises de espera.
+- La capa visual está en `assets/visual-futurista.css` y `assets/visual-futurista.js`. `index.html` solo enlaza ambos archivos y llama a `aplicarVisualFuturista()` al inicio de su script principal. Al modificarlos se debe cambiar el parámetro `?v=` en los dos enlaces.
+- El Resumen agrega la franja Próximas entregas. Toma el avance y la fecha de las tarjetas en curso de % Avance, sin datos propios. Las donas y las tarjetas de los contratos 1, 2 y 3 mantienen sus gráficas.
+- Movimiento: cada gráfica se anima desde cero al cargar, al pulsar una pestaña y al entrar en pantalla, y las cifras principales cuentan hasta el valor calculado. Hay efectos continuos en curvas, anillo del contrato y elementos en curso. No se simulan datos y se respeta la preferencia de movimiento reducido.
+- Los Gantt quedan estáticos por solicitud: sin animación al recargar, cambiar de pestaña o bajar.
+- Dentro de los marcos de Soporte no se anima el texto de los indicadores, porque el dashboard puede leer las horas desde ahí.
+- El fondo reutiliza `assets/video/dashboard-background.mp4`, teñido de azul noche. El contraste mínimo medido de los textos secundarios sobre el video es 5,4 a 1.
+- Cifras del corte sin cambios: contrato 2 con 478.97 h consumidas y 821.03 h restantes; 4798.97 h acumuladas. `public-state.json` se comparó con `/api/data` y es idéntico.
+- Validación: textos y cifras de 14 vistas comparados antes y después (la única diferencia es Próximas entregas), revisión en escritorio y celular, 13 pruebas de horas y 3 del reporte semanal.
