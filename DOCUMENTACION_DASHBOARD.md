@@ -827,3 +827,11 @@ Pruebas Python:
 - La tarjeta y los reportes reflejan **61.24 h ejecutadas + 6.33 h en curso = 67.57 h**. Las **4.60 h** de las pruebas funcionales cuentan completas como ejecutadas; ya no aportan horas en curso.
 - Se sincroniza `public-state.json` con la API del 3000: diciembre **265.87 h**, incluidas **201.87 h** de Migración Orión; acumulado **4798.47 h**; Contrato 2 **478.47 h consumidas (36.8%)**.
 - Validación: **13 pruebas de Orión aprobadas**, con cobertura del cierre de pruebas funcionales y del traslado de sus horas a ejecutadas. Se actualiza la versión del plan para evitar caché anterior.
+
+## Soporte de noviembre y respaldo diario, 28 de diciembre de 2026
+
+- **Soporte de noviembre de 2026** queda en **47 h**, valor confirmado y coincidente con el HTML de soporte; el estado publicado tenía 46.5 h. Noviembre suma **65 h**: Desarrollo 16, Soporte 47 y Actividades adicionales 2.
+- Se sincroniza `public-state.json` con la API del 3000: soporte **1027.5 h**; acumulado **4798.97 h**; Contrato 2 **478.97 h consumidas (36.8%)** y **821.03 h restantes**. Diciembre se mantiene en **265.87 h**, incluidas **201.87 h** de Migración Orión. No cambian avances, cronogramas, fórmulas ni visuales.
+- **Respaldo diario**: la tarea programada fallaba porque usaba Node 22 y `better-sqlite3` está compilado para Node 24. Ahora usa Node 24, con el mismo horario (8:00 p. m.) y el mismo script. La ejecución manual terminó correctamente y el respaldo generado pasó la revisión de integridad de SQLite.
+- Los 23 respaldos anteriores se conservan en `backups/historico-hasta-2026-10-15`, subcarpeta que la retención de 30 días no elimina. Los respaldos no se versionan.
+- Validación: **13 pruebas de Orión** y **3 pruebas del reporte semanal** aprobadas. La única diferencia de datos de origen frente al estado publicado es el soporte de noviembre. No cambian los scripts del dashboard, por lo que no se modifican sus versiones de caché.

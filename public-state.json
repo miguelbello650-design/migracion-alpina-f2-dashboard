@@ -3103,7 +3103,7 @@
       "2026-8": 151,
       "2026-9": 43.5,
       "2026-10": 37,
-      "2026-11": 46.5,
+      "2026-11": 47,
       "2026-12": 18.5
     },
     "actualizacion_feli": {
@@ -4439,7 +4439,7 @@
   ],
   "reporteHoras": {
     "contratadas": 4320,
-    "consumidas": 4798.47,
+    "consumidas": 4798.97,
     "restantes": 0,
     "porcentaje": 100,
     "contratos": [
@@ -4453,7 +4453,7 @@
       {
         "numero": 2,
         "horas": 1300,
-        "consumidas": 478.47,
+        "consumidas": 478.97,
         "porcentaje": 36.8,
         "estado": "Horas hasta diciembre de 2026"
       },
@@ -4466,11 +4466,11 @@
       }
     ],
     "desarrollo": 3569.6,
-    "soporte": 1027,
+    "soporte": 1027.5,
     "bloques": {
       "Desarrollo": 3436.3,
       "Migración Orión": 201.87,
-      "Soporte": 1027,
+      "Soporte": 1027.5,
       "Actualización PDD": 39,
       "Actividades adicionales": 94.3
     },
@@ -4587,10 +4587,10 @@
         "month": "2026-11",
         "desarrollo": 16,
         "migracionOrion": 0,
-        "soporte": 46.5,
+        "soporte": 47,
         "actualizacion": 0,
         "actividades": 2,
-        "total": 64.5
+        "total": 65
       },
       {
         "month": "2026-12",
