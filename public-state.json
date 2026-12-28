@@ -4049,7 +4049,7 @@
     },
     "felipython": {
       "owner": "Equipo Orión",
-      "progress": 88,
+      "progress": 95,
       "progressDate": "2026-12-16",
       "hoursFromProgress": true,
       "hoursFromProgressSince": "2026-12-17",
@@ -4059,7 +4059,7 @@
         "Análisis": 100,
         "Construcción": 100,
         "Pruebas unitarias": 100,
-        "Pruebas con el cliente": 50
+        "Pruebas con el cliente": 100
       },
       "status": "En curso",
       "budget": 73.9,
@@ -4182,8 +4182,15 @@
           "end": "2026-12-22",
           "owner": "Mario Paz / Equipo Alpina",
           "startedOn": "2026-12-22",
-          "progress": 50,
-          "progressDate": "2026-12-23",
+          "progress": 100,
+          "progressDate": "2026-12-28",
+          "previousProgress": 0,
+          "progressHistory": [
+            {
+              "date": "2026-12-23",
+              "progress": 50
+            }
+          ],
           "blockedNotes": {
             "2026-12-23": "A la espera de insumos para hacer pruebas funcionales",
             "2026-12-24": "A la espera de insumos para hacer pruebas funcionales"
@@ -4432,7 +4439,7 @@
   ],
   "reporteHoras": {
     "contratadas": 4320,
-    "consumidas": 4796.17,
+    "consumidas": 4798.47,
     "restantes": 0,
     "porcentaje": 100,
     "contratos": [
@@ -4446,8 +4453,8 @@
       {
         "numero": 2,
         "horas": 1300,
-        "consumidas": 476.17,
-        "porcentaje": 36.6,
+        "consumidas": 478.47,
+        "porcentaje": 36.8,
         "estado": "Horas hasta diciembre de 2026"
       },
       {
@@ -4462,7 +4469,7 @@
     "soporte": 1027,
     "bloques": {
       "Desarrollo": 3436.3,
-      "Migración Orión": 199.57,
+      "Migración Orión": 201.87,
       "Soporte": 1027,
       "Actualización PDD": 39,
       "Actividades adicionales": 94.3
@@ -4588,11 +4595,11 @@
       {
         "month": "2026-12",
         "desarrollo": 45,
-        "migracionOrion": 199.57,
+        "migracionOrion": 201.87,
         "soporte": 18.5,
         "actualizacion": 0,
         "actividades": 0.5,
-        "total": 263.57
+        "total": 265.87
       }
     ],
     "bots": {
@@ -4727,14 +4734,14 @@
         }
       },
       "felipython": {
-        "completed": 56.64,
-        "inProgress": 8.63,
-        "total": 65.27,
+        "completed": 61.24,
+        "inProgress": 6.33,
+        "total": 67.57,
         "monthly": {
           "2026-12": {
-            "completed": 56.64,
-            "inProgress": 8.63,
-            "total": 65.27
+            "completed": 61.24,
+            "inProgress": 6.33,
+            "total": 67.57
           }
         }
       }

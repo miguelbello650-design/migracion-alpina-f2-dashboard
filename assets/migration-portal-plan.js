@@ -320,13 +320,13 @@ const MIGRATION_PORTAL_PLAN = {
   },
   "felipython": {
     "owner": "Equipo Orión",
-    "progress": 88,
+    "progress": 95,
     "progressDate": "2026-12-16",
     "hoursFromProgress": true,
     "hoursFromProgressSince": "2026-12-17",
     "statusFromProgress": true,
     "managementCompletedOn": "2026-12-23",
-    "reportedPhases": { "Análisis": 100, "Construcción": 100, "Pruebas unitarias": 100, "Pruebas con el cliente": 50 },
+    "reportedPhases": { "Análisis": 100, "Construcción": 100, "Pruebas unitarias": 100, "Pruebas con el cliente": 100 },
     "status": "En curso",
     "budget": 73.9,
     "tasks": [
@@ -442,8 +442,12 @@ const MIGRATION_PORTAL_PLAN = {
         "end": "2026-12-22",
         "owner": "Mario Paz / Equipo Alpina",
         "startedOn": "2026-12-22",
-        "progress": 50,
-        "progressDate": "2026-12-23",
+        "progress": 100,
+        "progressDate": "2026-12-28",
+        "previousProgress": 0,
+        "progressHistory": [
+          { "date": "2026-12-23", "progress": 50 }
+        ],
         "blockedNotes": {
           "2026-12-23": "A la espera de insumos para hacer pruebas funcionales",
           "2026-12-24": "A la espera de insumos para hacer pruebas funcionales"

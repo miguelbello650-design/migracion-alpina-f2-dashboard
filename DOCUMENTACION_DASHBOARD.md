@@ -819,3 +819,11 @@ Pruebas Python:
 - El HTML de soporte incluye los registros del 22 de diciembre de La Monita (**0.5 h**) y del 23 de diciembre de Compensación de Cadenas Alkosto (**1 h**). Soporte en diciembre suma **18.50 h**.
 - Se exporta el estado vigente del 3000 para la publicación: diciembre **263.57 h**, incluidas **199.57 h** de Migración Orión; acumulado **4796.17 h**; Contrato 2 **476.17 h consumidas (36.6%)**. Las versiones de los scripts se actualizan para evitar reutilizar el código anterior en caché.
 - Validación: **12 pruebas automatizadas de Orión aprobadas**, incluidos el 50% de Entrega, el cálculo de horas y la conservación de cortes históricos.
+
+## Cierre de pruebas funcionales de Feli, 28 de diciembre de 2026
+
+- **Migración Feli, Python**: las **Pruebas funcionales con el cliente** quedan finalizadas al **100%** desde el 28. Se conserva el historial del **50% al 23 de diciembre**, así como las alertas de espera del 23 y 24, sin modificar cortes anteriores.
+- El avance general de Feli se actualiza al **95%**. **Despliegue, estabilización y entrega** permanece en curso al **50%**. No cambian fechas ni horas planificadas.
+- La tarjeta y los reportes reflejan **61.24 h ejecutadas + 6.33 h en curso = 67.57 h**. Las **4.60 h** de las pruebas funcionales cuentan completas como ejecutadas; ya no aportan horas en curso.
+- Se sincroniza `public-state.json` con la API del 3000: diciembre **265.87 h**, incluidas **201.87 h** de Migración Orión; acumulado **4798.47 h**; Contrato 2 **478.47 h consumidas (36.8%)**.
+- Validación: **13 pruebas de Orión aprobadas**, con cobertura del cierre de pruebas funcionales y del traslado de sus horas a ejecutadas. Se actualiza la versión del plan para evitar caché anterior.

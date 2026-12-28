@@ -162,9 +162,9 @@ test('Feli uses reported hours from December 17 in project, month and contract t
   const statusOf = task => portalTaskStatus(task, cutoff, feli.progressDate);
   const unitTests = feli.tasks.find(task => task.phase === 'Pruebas unitarias');
   const ganttDates = Array.from({ length: 22 }, (_, i) => new Date(2026, 11, i + 10));
-  assert.equal(feli.progress, 88);
+  assert.equal(feli.progress, 95);
   assert.equal(feli.reportedPhases['Pruebas unitarias'], 100);
-  assert.equal(feli.reportedPhases['Pruebas con el cliente'], 50);
+  assert.equal(feli.reportedPhases['Pruebas con el cliente'], 100);
   assert.equal(feli.tasks.filter(task => statusOf(task) === 'done').length, 9);
   assert.equal(unitTests.progress, 100);
   assert.equal(statusOf(unitTests), 'inProgress');
@@ -202,6 +202,17 @@ test('Python delivery phases report 50 percent from December 28 without changing
     assert.equal(portalTaskStatus(delivery, '2026-12-24', plan.progressDate), 'pending');
   }
   assert.equal(migrationPlan.lamonitapython.progress, 95);
+});
+
+test('Feli client tests close on December 28 and transfer their full hours to executed', () => {
+  const ganttDates = Array.from({ length: 22 }, (_, i) => new Date(2026, 11, i + 10));
+  const plan = migrationPlan.felipython;
+  const task = plan.tasks.find(task => task.phase === 'Pruebas con el cliente');
+  assert.equal(portalTaskStatus(task, '2026-12-23', plan.progressDate), 'inProgress');
+  assert.equal(portalTaskStatus(task, '2026-12-28', plan.progressDate), 'done');
+  const hours = calculateReporteHoras({ ganttDates, migrationPlan, now:new Date(2026, 11, 28) }).migracionProyectos.felipython;
+  assert.deepEqual([hours.completed, hours.inProgress, hours.total], [61.24, 6.33, 67.57]);
+  assert.equal(plan.progress, 95);
 });
 
 test('The three Python migrations include internal management hours before closing', () => {
