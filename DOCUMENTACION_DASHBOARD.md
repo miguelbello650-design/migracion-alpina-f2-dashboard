@@ -898,3 +898,12 @@ Pruebas Python:
 - Uso técnico: `ROBOTINA_PAUSED` en `index.html` marca `pending` en las filas desde el hito. El campo se guarda en la columna `pending` de `gantt_rows` y lo respeta `reporte-horas.js`. Para reanudar: ponerlo en `false` y asignar las fechas nuevas.
 - Cifras del corte: diciembre **291.13 h**, incluidas **227.13 h** de Migración Orión; acumulado **4824.23 h**; contrato 2 con **504.23 h consumidas (38.8%)** y **795.77 h restantes**. El aumento de 4.66 h frente al corte anterior corresponde a la jornada del 29 de Migración Nova, no a Robotina. `public-state.json` se exportó desde `/api/data`.
 - Validación: 16 pruebas de horas y 4 del reporte semanal aprobadas; Gantt y tarjeta revisados en escritorio.
+
+## Migraciones según el portal, 29 de diciembre de 2026
+
+- **Migración Feli, Python** pasa del 88% al **95%**: las **Pruebas funcionales con el cliente** quedan finalizadas al **100%** desde el 29. Se conserva el historial del 50% al 23 de diciembre. **Despliegue, estabilización y entrega** sigue en curso al 50%. Horas: **61.24 h ejecutadas + 6.33 h en curso = 67.57 h**.
+- **Migración Robotina - Python** pasa del 22% al **50%**: las 12 historias de usuario están al 100% y la fase **Construcción** queda completa desde el 29, antes de lo planificado. Las pruebas unitarias siguen en 0% y se mantiene la entrega del 31. Horas: **49.74 h ejecutadas** (39.10 h de avance, 8.14 h de gestión y 2.5 h extras).
+- **Núcleo común (100%)**, **Nova (95%)** y **La Monita (95%)** no cambian en el portal. La Monita conserva su última tarea al 50%.
+- No cambian fechas, horas planificadas ni cortes anteriores.
+- Cifras del corte: diciembre **320.27 h**, incluidas **256.27 h** de Migración Orión; acumulado **4853.37 h**; contrato 2 con **533.37 h consumidas (41%)** y **766.63 h restantes**. `public-state.json` se exportó desde `/api/data`.
+- Validación: 16 pruebas de horas y 4 del reporte semanal aprobadas; tarjetas de las migraciones revisadas en escritorio y celular.

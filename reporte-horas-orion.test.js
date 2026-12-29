@@ -162,9 +162,9 @@ test('Feli uses reported hours from December 17 in project, month and contract t
   const statusOf = task => portalTaskStatus(task, cutoff, feli.progressDate);
   const unitTests = feli.tasks.find(task => task.phase === 'Pruebas unitarias');
   const ganttDates = Array.from({ length: 22 }, (_, i) => new Date(2026, 11, i + 10));
-  assert.equal(feli.progress, 88);
+  assert.equal(feli.progress, 95);
   assert.equal(feli.reportedPhases['Pruebas unitarias'], 100);
-  assert.equal(feli.reportedPhases['Pruebas con el cliente'], 50);
+  assert.equal(feli.reportedPhases['Pruebas con el cliente'], 100);
   assert.equal(feli.tasks.filter(task => statusOf(task) === 'done').length, 9);
   assert.equal(unitTests.progress, 100);
   assert.equal(statusOf(unitTests), 'inProgress');
@@ -204,15 +204,18 @@ test('Python delivery phases report 50 percent from December 28 without changing
   assert.equal(migrationPlan.lamonitapython.progress, 95);
 });
 
-test('Feli client tests stay in progress at 50 percent as the portal reports', () => {
+test('Feli client tests stay at 50 percent until the portal closes them on December 29', () => {
   const ganttDates = Array.from({ length: 22 }, (_, i) => new Date(2026, 11, i + 10));
   const plan = migrationPlan.felipython;
   const task = plan.tasks.find(task => task.phase === 'Pruebas con el cliente');
   assert.equal(portalTaskStatus(task, '2026-12-23', plan.progressDate), 'inProgress');
   assert.equal(portalTaskStatus(task, '2026-12-28', plan.progressDate), 'inProgress');
-  const hours = calculateReporteHoras({ ganttDates, migrationPlan, now:new Date(2026, 11, 28) }).migracionProyectos.felipython;
-  assert.deepEqual([hours.completed, hours.inProgress, hours.total], [56.64, 8.63, 65.27]);
-  assert.equal(plan.progress, 88);
+  assert.equal(portalTaskStatus(task, '2026-12-29', plan.progressDate), 'done');
+  const hoursAt = day => calculateReporteHoras({ ganttDates, migrationPlan, now:new Date(2026, 11, day) }).migracionProyectos.felipython;
+  const values = day => (({ completed, inProgress, total }) => [completed, inProgress, total])(hoursAt(day));
+  assert.deepEqual(values(28), [56.64, 8.63, 65.27]);
+  assert.deepEqual(values(29), [61.24, 6.33, 67.57]);
+  assert.equal(plan.progress, 95);
 });
 
 test('The three Python migrations include internal management hours before closing', () => {
@@ -237,6 +240,9 @@ test('Robotina Python charges progress, management and only the overtime outside
   assert.equal(report.contratos[1].consumidas, Number((without.contratos[1].consumidas + 22.9).toFixed(2)));
   assert.equal(report.bloques[ORION_LABEL], Number((without.bloques[ORION_LABEL] + 22.9).toFixed(2)));
   assert.equal(report.bloques.Desarrollo, without.bloques.Desarrollo);
+  const closed = at(29).migracionProyectos.robotinapython;
+  assert.deepEqual([closed.completed, closed.inProgress, closed.total], [49.74, 0, 49.74]);
+  assert.equal(migrationPlan.robotinapython.progress, 50);
 });
 
 test('Robotina Python keeps the 72.8 h of the plan with overtime apart', () => {

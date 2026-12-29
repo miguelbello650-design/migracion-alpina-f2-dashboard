@@ -4051,7 +4051,7 @@
     },
     "felipython": {
       "owner": "Equipo Orión",
-      "progress": 88,
+      "progress": 95,
       "progressDate": "2026-12-16",
       "hoursFromProgress": true,
       "hoursFromProgressSince": "2026-12-17",
@@ -4061,7 +4061,7 @@
         "Análisis": 100,
         "Construcción": 100,
         "Pruebas unitarias": 100,
-        "Pruebas con el cliente": 50
+        "Pruebas con el cliente": 100
       },
       "status": "En curso",
       "budget": 73.9,
@@ -4184,8 +4184,15 @@
           "end": "2026-12-22",
           "owner": "Mario Paz / Equipo Alpina",
           "startedOn": "2026-12-22",
-          "progress": 50,
-          "progressDate": "2026-12-23",
+          "progress": 100,
+          "progressDate": "2026-12-29",
+          "previousProgress": 0,
+          "progressHistory": [
+            {
+              "date": "2026-12-23",
+              "progress": 50
+            }
+          ],
           "blockedNotes": {
             "2026-12-23": "A la espera de insumos para hacer pruebas funcionales",
             "2026-12-24": "A la espera de insumos para hacer pruebas funcionales"
@@ -4206,7 +4213,7 @@
     },
     "robotinapython": {
       "owner": "Equipo Orión",
-      "progress": 22,
+      "progress": 50,
       "progressDate": "2026-12-28",
       "hoursFromProgress": true,
       "statusFromProgress": true,
@@ -4245,7 +4252,14 @@
           "start": "2026-12-27",
           "end": "2026-12-28",
           "owner": "Mario Paz",
-          "progress": 4
+          "progress": 100,
+          "progressDate": "2026-12-29",
+          "progressHistory": [
+            {
+              "date": "2026-12-28",
+              "progress": 4
+            }
+          ]
         },
         {
           "phase": "Construcción",
@@ -4254,7 +4268,8 @@
           "start": "2026-12-28",
           "end": "2026-12-28",
           "owner": "Mario Paz",
-          "progress": 0
+          "progress": 100,
+          "progressDate": "2026-12-29"
         },
         {
           "phase": "Construcción",
@@ -4263,7 +4278,8 @@
           "start": "2026-12-28",
           "end": "2026-12-28",
           "owner": "Mario Paz",
-          "progress": 0
+          "progress": 100,
+          "progressDate": "2026-12-29"
         },
         {
           "phase": "Construcción",
@@ -4272,7 +4288,8 @@
           "start": "2026-12-28",
           "end": "2026-12-29",
           "owner": "Mario Paz",
-          "progress": 0
+          "progress": 100,
+          "progressDate": "2026-12-29"
         },
         {
           "phase": "Construcción",
@@ -4281,7 +4298,8 @@
           "start": "2026-12-29",
           "end": "2026-12-30",
           "owner": "Mario Paz",
-          "progress": 0
+          "progress": 100,
+          "progressDate": "2026-12-29"
         },
         {
           "phase": "Construcción",
@@ -4290,7 +4308,8 @@
           "start": "2026-12-30",
           "end": "2026-12-30",
           "owner": "Mario Paz",
-          "progress": 0
+          "progress": 100,
+          "progressDate": "2026-12-29"
         },
         {
           "phase": "Pruebas unitarias",
@@ -4574,7 +4593,7 @@
   ],
   "reporteHoras": {
     "contratadas": 4320,
-    "consumidas": 4824.23,
+    "consumidas": 4853.37,
     "restantes": 0,
     "porcentaje": 100,
     "contratos": [
@@ -4588,8 +4607,8 @@
       {
         "numero": 2,
         "horas": 1300,
-        "consumidas": 504.23,
-        "porcentaje": 38.8,
+        "consumidas": 533.37,
+        "porcentaje": 41,
         "estado": "Horas hasta diciembre de 2026"
       },
       {
@@ -4604,7 +4623,7 @@
     "soporte": 1027.5,
     "bloques": {
       "Desarrollo": 3436.3,
-      "Migración Orión": 227.13,
+      "Migración Orión": 256.27,
       "Soporte": 1027.5,
       "Actualización PDD": 39,
       "Actividades adicionales": 94.3
@@ -4730,11 +4749,11 @@
       {
         "month": "2026-12",
         "desarrollo": 45,
-        "migracionOrion": 227.13,
+        "migracionOrion": 256.27,
         "soporte": 18.5,
         "actualizacion": 0,
         "actividades": 0.5,
-        "total": 291.13
+        "total": 320.27
       }
     ],
     "bots": {
@@ -4869,26 +4888,26 @@
         }
       },
       "felipython": {
-        "completed": 56.64,
-        "inProgress": 8.63,
-        "total": 65.27,
+        "completed": 61.24,
+        "inProgress": 6.33,
+        "total": 67.57,
         "monthly": {
           "2026-12": {
-            "completed": 56.64,
-            "inProgress": 8.63,
-            "total": 65.27
+            "completed": 61.24,
+            "inProgress": 6.33,
+            "total": 67.57
           }
         }
       },
       "robotinapython": {
-        "completed": 22.74,
-        "inProgress": 0.16,
-        "total": 22.9,
+        "completed": 49.74,
+        "inProgress": 0,
+        "total": 49.74,
         "monthly": {
           "2026-12": {
-            "completed": 22.74,
-            "inProgress": 0.16,
-            "total": 22.9
+            "completed": 49.74,
+            "inProgress": 0,
+            "total": 49.74
           }
         }
       }
