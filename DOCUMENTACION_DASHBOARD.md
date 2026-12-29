@@ -915,3 +915,10 @@ Pruebas Python:
 - **Núcleo común (100%)**, **Nova (95%)**, **La Monita (95%)** y **Robotina - Python (50%)** no cambian. La entrega de Nova y La Monita sigue en curso en el portal.
 - Cifras del corte: diciembre **326.60 h**, incluidas **262.60 h** de Migración Orión; acumulado **4859.70 h**; contrato 2 con **539.70 h consumidas (41.5%)** y **760.30 h restantes**. `public-state.json` se exportó desde `/api/data`.
 - Validación: 16 pruebas de horas y 4 del reporte semanal aprobadas; % Avance, Proyectos, Próximas entregas y Gantt de Feli revisados en escritorio y celular.
+
+## Entrega de Migración Nova en curso, 29 de diciembre de 2026
+
+- **Migración Nova - Python**: **Despliegue, estabilización y entrega** se mantiene **en curso al 50%** hasta que se indique otro avance. Sin este ajuste, el cálculo por calendario la habría mostrado finalizada desde el 30 de diciembre solo por pasar su fecha. La Monita ya se comportaba así.
+- No cambian el avance general (**95%**), las fechas ni las horas: **51.74 h ejecutadas + 12.66 h en curso = 64.40 h**. El contrato 2 sigue en **539.70 h consumidas**.
+- Uso técnico: `startedOn: "2026-12-28"` en la tarea de Entrega de `novapython`. Al reportarse 100% pasa a finalizada. `public-state.json` se exportó desde `/api/data`.
+- Validación: 17 pruebas de horas y 4 del reporte semanal aprobadas; tarjeta y Próximas entregas revisadas en escritorio y celular con fecha del 29 y simulando el 30.

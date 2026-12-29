@@ -178,6 +178,7 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-28",
         "end": "2026-12-29",
         "owner": "Laura Quintero / Equipo Alpina",
+        "startedOn": "2026-12-28",
         "progress": 50,
         "progressDate": "2026-12-28",
         "previousProgress": 0,

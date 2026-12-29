@@ -205,6 +205,18 @@ test('Python delivery phases report 50 percent from December 28 without changing
   assert.equal(migrationPlan.lamonitapython.progress, 95);
 });
 
+test('Nova and La Monita deliveries stay in progress after their planned end until progress is reported', () => {
+  const ganttDates = Array.from({ length: 22 }, (_, i) => new Date(2026, 11, i + 10));
+  for (const key of ['novapython', 'lamonitapython']) {
+    const plan = migrationPlan[key];
+    const delivery = plan.tasks.find(task => task.phase === 'Entrega');
+    assert.equal(portalTaskStatus(delivery, '2026-12-27', plan.progressDate), 'pending');
+    for (const day of ['2026-12-29', '2026-12-30', '2027-01-15']) assert.equal(portalTaskStatus(delivery, day, plan.progressDate), 'inProgress');
+  }
+  const nova = calculateReporteHoras({ ganttDates, migrationPlan, now:new Date(2026, 11, 30) }).migracionProyectos.novapython;
+  assert.deepEqual([nova.completed, nova.inProgress, nova.total], [51.74, 12.66, 64.4]);
+});
+
 test('Feli client tests stay at 50 percent until the portal closes them with the delivery on December 29', () => {
   const ganttDates = Array.from({ length: 22 }, (_, i) => new Date(2026, 11, i + 10));
   const plan = migrationPlan.felipython;
