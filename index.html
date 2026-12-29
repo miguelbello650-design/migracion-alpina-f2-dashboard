@@ -974,7 +974,7 @@
 </div>
 
 <script src="reporte-horas.js?v=20261229-robotina-pausa"></script>
-<script src="assets/migration-portal-plan.js?v=20261229-portal"></script>
+<script src="assets/migration-portal-plan.js?v=20261229-feli-100"></script>
 <script src="assets/visual-futurista.js?v=20261228-suave"></script>
 <script>
 aplicarVisualFuturista();
@@ -2615,7 +2615,7 @@ function renderProyectos() {
     if (p.staticData) {
       groups[p.staticData.status].push(p);
     } else if (p.rows) {
-      const status = getBotStatus(p.rows);
+      const status = MIGRATION_PORTAL_PLAN[p.key]?.progress >= 100 ? 'finalizado' : getBotStatus(p.rows);
       groups[status].push(p);
     }
   });

@@ -907,3 +907,11 @@ Pruebas Python:
 - No cambian fechas, horas planificadas ni cortes anteriores.
 - Cifras del corte: diciembre **320.27 h**, incluidas **256.27 h** de Migración Orión; acumulado **4853.37 h**; contrato 2 con **533.37 h consumidas (41%)** y **766.63 h restantes**. `public-state.json` se exportó desde `/api/data`.
 - Validación: 16 pruebas de horas y 4 del reporte semanal aprobadas; tarjetas de las migraciones revisadas en escritorio y celular.
+
+## Cierre de Migración Feli, 29 de diciembre de 2026
+
+- **Migración Feli, Python** queda finalizada al **100%**: el portal registra el paso a producción el 29. **Despliegue, estabilización y entrega** pasa al 100% y conserva el historial del 50% al 28 de diciembre. La tarjeta pasa a Finalizados, después de Núcleo común, sin bloque de tareas en curso. Horas: **73.90 h ejecutadas**, iguales al plan.
+- **Proyectos**: una migración del portal con avance del 100% se muestra en **Finalizados**. Antes Feli seguía En Proceso porque sus filas conservaban la marca de en curso. Las fechas de esa pestaña no cambian.
+- **Núcleo común (100%)**, **Nova (95%)**, **La Monita (95%)** y **Robotina - Python (50%)** no cambian. La entrega de Nova y La Monita sigue en curso en el portal.
+- Cifras del corte: diciembre **326.60 h**, incluidas **262.60 h** de Migración Orión; acumulado **4859.70 h**; contrato 2 con **539.70 h consumidas (41.5%)** y **760.30 h restantes**. `public-state.json` se exportó desde `/api/data`.
+- Validación: 16 pruebas de horas y 4 del reporte semanal aprobadas; % Avance, Proyectos, Próximas entregas y Gantt de Feli revisados en escritorio y celular.

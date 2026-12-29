@@ -320,14 +320,14 @@ const MIGRATION_PORTAL_PLAN = {
   },
   "felipython": {
     "owner": "Equipo Orión",
-    "progress": 95,
+    "progress": 100,
     "progressDate": "2026-12-16",
     "hoursFromProgress": true,
     "hoursFromProgressSince": "2026-12-17",
     "statusFromProgress": true,
     "managementCompletedOn": "2026-12-23",
-    "reportedPhases": { "Análisis": 100, "Construcción": 100, "Pruebas unitarias": 100, "Pruebas con el cliente": 100 },
-    "status": "En curso",
+    "reportedPhases": { "Análisis": 100, "Construcción": 100, "Pruebas unitarias": 100, "Pruebas con el cliente": 100, "Entrega": 100 },
+    "status": "Liberado",
     "budget": 73.9,
     "tasks": [
       {
@@ -460,9 +460,12 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-28",
         "end": "2026-12-29",
         "owner": "Mario Paz / Equipo Alpina",
-        "progress": 50,
-        "progressDate": "2026-12-28",
-        "previousProgress": 0
+        "progress": 100,
+        "progressDate": "2026-12-29",
+        "previousProgress": 0,
+        "progressHistory": [
+          { "date": "2026-12-28", "progress": 50 }
+        ]
       }
     ]
   },
