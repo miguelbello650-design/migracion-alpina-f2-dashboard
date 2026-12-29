@@ -973,7 +973,7 @@
   <div id="reporte-container" style="padding:24px 40px"></div>
 </div>
 
-<script src="reporte-horas.js?v=20261228-robotina-python-2"></script>
+<script src="reporte-horas.js?v=20261229-robotina-pausa"></script>
 <script src="assets/migration-portal-plan.js?v=20261228-feli-88"></script>
 <script src="assets/visual-futurista.js?v=20261228-suave"></script>
 <script>
@@ -1208,6 +1208,7 @@ Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Soporte post'
 const ROBOTINA_RELEASE_HOLD_DAYS = [213, 214, 215, 216, 217, 218, 220]; // 17, 18, 21-24, 28 Dec 2026
 const ROBOTINA_RELEASE_HOLD_LABEL = "Aprobación de Ciberseguridad y Alistamiento para salida a producción";
 const ROBOTINA_CHRISTMAS_IDX = 219; // 25-Dec-26
+const ROBOTINA_PAUSED = true; // En pausa desde la Salida a Produccion (29-Dec-26). Al reanudar: false y fechas nuevas.
 function applyRobotinaLatestOverrides() {
   const handover = GANTT_ROWS_ROBOTINA.find(row => row.task === 'Empalme Nuevo desarrollador');
   if (handover) handover.inProgress = false;
@@ -1240,6 +1241,9 @@ function applyRobotinaLatestOverrides() {
   Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Entrega')), { fixedIdx:212, fixedEndIdx:212, inProgress:false });
   Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.milestone), { fixedIdx:221, fixedEndIdx:221, notesIdx:[...ROBOTINA_RELEASE_HOLD_DAYS] });
   Object.assign(GANTT_ROWS_ROBOTINA.find(row => row.task.startsWith('Soporte post')), { fixedIdx:222, fixedEndIdx:226, skipIndices:[] });
+  // Proyecto en pausa: las barras conservan su ultima posicion, pero no avanzan ni suman horas con el calendario.
+  const release = GANTT_ROWS_ROBOTINA.findIndex(row => row.milestone);
+  GANTT_ROWS_ROBOTINA.forEach((row, i) => { row.pending = ROBOTINA_PAUSED && i >= release; });
   refreshReporteHorasFromCurrentState();
 }
 // The report must use the same post-override Gantt state as the cards and charts.
@@ -1488,7 +1492,7 @@ renderNovaCard();
 function renderRobotinaCard() {
   const result = calcPhaseProgress(GANTT_ROWS_ROBOTINA, GANTT_DATES);
   const nowH = new Date(); nowH.setHours(0,0,0,0);
-  const hours = GANTT_ROWS_ROBOTINA.filter(r => r.task && r.fixedIdx !== undefined).reduce((a, r) => {
+  const hours = GANTT_ROWS_ROBOTINA.filter(r => r.task && !r.pending && r.fixedIdx !== undefined).reduce((a, r) => {
     const start = r.fixedIdx;
     const end = r.fixedEndIdx !== undefined ? r.fixedEndIdx : r.fixedIdx;
     const totalSpan = end - start + 1;
@@ -1542,10 +1546,10 @@ function renderRobotinaCard() {
   const robotinaMile = GANTT_ROWS_ROBOTINA.find(r => r.milestone);
   if (robotinaMile && robotinaMile.fixedEndIdx !== undefined) {
     const d = GANTT_DATES[robotinaMile.fixedEndIdx];
-    document.getElementById('robotina-milestone').textContent = '🚩 Salida a Producción: ' + d.toLocaleDateString('es-CO', { day:'numeric', month:'short', year:'numeric' });
+    document.getElementById('robotina-milestone').textContent = robotinaMile.pending ? '🚩 Salida a Producción: Pendiente · Proyecto en pausa' : '🚩 Salida a Producción: ' + d.toLocaleDateString('es-CO', { day:'numeric', month:'short', year:'numeric' });
   }
   const curRobotina = GANTT_ROWS_ROBOTINA.filter(r => {
-    if (!r.task || r.fixedIdx === undefined) return false;
+    if (!r.task || r.pending || r.fixedIdx === undefined) return false;
     const s = r.fixedIdx, e = r.fixedEndIdx !== undefined ? r.fixedEndIdx : r.fixedIdx;
     if (GANTT_DATES[e] <= nowH && !r.inProgress) return false;
     if (GANTT_DATES[s] > nowH) return false;
@@ -1753,7 +1757,9 @@ function calcPhaseProgress(rows, dates) {
       if (effectiveDays <= 0) return;
       total++;
       let taskPct;
-      if (t.inProgress) {
+      if (t.pending) {
+        taskPct = 0;
+      } else if (t.inProgress) {
         const skipSet = t.skipIndices ? new Set(t.skipIndices) : new Set();
         const todayIdx = dates.findIndex(d => isSameDay(d, now));
         let completed = 0;
@@ -1840,7 +1846,7 @@ function buildGantt(rows, dates, title, grayDays, notes, { showProductionLegend 
     { color: COLOR_PEND, label: 'Pendiente' }
   ];
   if (showProductionLegend) legendItems.push({ color: COLOR_MILESTONE, label: 'Salida a Producción 🚩' });
-  let html = '<div class="gantt-header"><h2>Diagrama Gantt - ' + title + '</h2><div class="stats">' + dates.length + ' días · ' + rows.filter(r=>r.task).length + ' actividades</div></div>';
+  let html = '<div class="gantt-header"><h2>Diagrama Gantt - ' + title + '</h2><div class="stats">' + dates.length + ' días · ' + rows.filter(r=>r.task).length + ' actividades' + (rows.some(r=>r.pending) ? ' · Proyecto en pausa' : '') + '</div></div>';
   html += '<div style="display:flex;gap:16px;margin-bottom:12px;font-size:12px;align-items:center">';
   legendItems.forEach(l => {
     html += '<span style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:' + l.color + '"></span> ' + l.label + '</span>';
@@ -1882,19 +1888,19 @@ function buildGantt(rows, dates, title, grayDays, notes, { showProductionLegend 
     if (!r.task) return;
     const hasDates = r.startIdx !== undefined && r.endIdx !== undefined;
     const tooltipClass = hasDates && r.endIdx >= totalDays - 12 ? ' tooltip-end' : '';
-    const barColor = r.portalStatus ? (r.portalStatus === 'done' ? COLOR_DONE : r.portalStatus === 'inProgress' ? COLOR_PROG : COLOR_PEND) : hasDates ? (r.milestone ? COLOR_MILESTONE : !r.inProgress && dates[r.endIdx] <= cutDate ? COLOR_DONE : dates[r.startIdx] > cutDate ? COLOR_PEND : COLOR_PROG) : COLOR_PROG;
+    const barColor = r.portalStatus ? (r.portalStatus === 'done' ? COLOR_DONE : r.portalStatus === 'inProgress' ? COLOR_PROG : COLOR_PEND) : r.pending ? COLOR_PEND : hasDates ? (r.milestone ? COLOR_MILESTONE : !r.inProgress && dates[r.endIdx] <= cutDate ? COLOR_DONE : dates[r.startIdx] > cutDate ? COLOR_PEND : COLOR_PROG) : COLOR_PROG;
     const respShort = r.portalStatus ? r.resp : r.resp.includes('ALPINA') ? (r.resp.includes('2NV')?'2NV+ALPINA':'Alpina') : '2NV';
     html += '<tr class="task-row">';
     html += '<td class="col-task" style="padding:4px 8px;font-size:11px;color:#334155">' + r.task + '</td>';
     html += '<td style="font-size:10px;padding:4px">' + respShort + '</td>';
-    const cutoffHours = r.excelHours !== undefined ? r.excelHours : (r.plannedHours !== undefined ? r.plannedHours : (r.inProgress || (r.endIdx !== undefined && dates[r.endIdx] > cutDate) ? hoursThroughCutoff(r, dates, cutDate) : (r.startIdx !== undefined && dates[r.startIdx] > cutDate ? 0 : effectiveRowHours(r))));
+    const cutoffHours = r.pending ? 0 : r.excelHours !== undefined ? r.excelHours : (r.plannedHours !== undefined ? r.plannedHours : (r.inProgress || (r.endIdx !== undefined && dates[r.endIdx] > cutDate) ? hoursThroughCutoff(r, dates, cutDate) : (r.startIdx !== undefined && dates[r.startIdx] > cutDate ? 0 : effectiveRowHours(r))));
     html += '<td style="font-size:10px;padding:4px">' + Number(cutoffHours.toFixed(2)) + '</td>';
     html += '<td style="font-size:10px;padding:4px">' + Number(r.days || 0).toFixed(2) + '</td>';
     if (hasDates) {
       const fmtDate = d => d.toLocaleDateString('es-CO', { day:'numeric', month:'short', year:'numeric' });
       const startStr = fmtDate(dates[r.startIdx]);
       const endStr = fmtDate(dates[r.endIdx]);
-      const tooltip = r.task + ' | ' + startStr + ' → ' + endStr + (r.note ? ' ⚠ ' + r.note : '');
+      const tooltip = r.task + ' | ' + (r.pending ? 'Pendiente, proyecto en pausa' : startStr + ' → ' + endStr) + (r.note ? ' ⚠ ' + r.note : '');
       const skipSet = r.skipIndices ? new Set(r.skipIndices) : new Set();
       if (r.hoursByIndex && typeof r.hoursByIndex === 'object') {
         for (let i = r.startIdx; i <= r.endIdx; i++) {
@@ -1958,7 +1964,7 @@ function buildGantt(rows, dates, title, grayDays, notes, { showProductionLegend 
           html += '<td class="' + (isGrayToday?'gray-col today-col':'today-col') + '" style="border:1px solid #d1d9e6;padding:1px 0;background:' + (isGrayToday?'rgba(148,163,184,0.25)':'rgba(239,68,68,0.25)') + '">';
           const todayNoteValue = r.notesIdx && r.notesIdx.includes(todayIdx) ? noteFor(r, todayIdx) : '';
           const todayNote = todayNoteValue ? ' ⚠ ' + todayNoteValue : '';
-          html += '<div class="gantt-bar' + tooltipClass + '" style="background:' + barColor + ';width:100%;position:relative' + (todayNoteValue || r.inProgress ? '' : ';opacity:.4') + '"><span class="tooltip">' + tooltip + todayNote + '</span>' + (todayNoteValue ? '<span style="position:absolute;top:-4px;right:2px;font-size:10px;color:#ef4444;font-weight:700">⚠</span>' : '') + '</div></td>';
+          html += '<div class="gantt-bar' + tooltipClass + '" style="background:' + barColor + ';width:100%;position:relative' + (todayNoteValue || r.inProgress || r.pending ? '' : ';opacity:.4') + '"><span class="tooltip">' + tooltip + todayNote + '</span>' + (todayNoteValue ? '<span style="position:absolute;top:-4px;right:2px;font-size:10px;color:#ef4444;font-weight:700">⚠</span>' : '') + (r.pending && r.milestone ? '<span style="position:absolute;top:-6px;right:2px;font-size:14px">🚩</span>' : '') + '</div></td>';
           const after = r.endIdx - todayIdx;
           if (after > 0) {
             const aNotes = [];
@@ -2331,7 +2337,7 @@ function saveState() {
   localStorage.setItem('gantt_felipython', JSON.stringify(GANTT_ROWS_FELI_PYTHON));
   localStorage.setItem('gantt_lamonitapython', JSON.stringify(GANTT_ROWS_LAMONITA_PYTHON));
   if (IS_SERVER) {
-    const clean = arr => arr.map(r => ({phase:r.phase,task:r.task,resp:r.resp,hours:r.hours,excelHours:r.excelHours,plannedHours:r.plannedHours,hoursByIndex:r.hoursByIndex,days:r.days,fixedIdx:r.fixedIdx,fixedEndIdx:r.fixedEndIdx,skipIndices:r.skipIndices,notesIdx:r.notesIdx,hourAdjustments:r.hourAdjustments,inProgress:r.inProgress,milestone:r.milestone}));
+    const clean = arr => arr.map(r => ({phase:r.phase,task:r.task,resp:r.resp,hours:r.hours,excelHours:r.excelHours,plannedHours:r.plannedHours,hoursByIndex:r.hoursByIndex,days:r.days,fixedIdx:r.fixedIdx,fixedEndIdx:r.fixedEndIdx,skipIndices:r.skipIndices,notesIdx:r.notesIdx,hourAdjustments:r.hourAdjustments,inProgress:r.inProgress,milestone:r.milestone,pending:r.pending}));
     fetch('/api/sync', {
       method:'POST',
       headers:{'Content-Type':'application/json'},
@@ -2576,6 +2582,7 @@ function getBotStatus(rows) {
     const endIdx = r.fixedEndIdx !== undefined ? r.fixedEndIdx : r.fixedIdx;
     const end = GANTT_DATES[endIdx];
     if (!start || !end) return;
+    if (r.pending) { allPast = false; return; }
     // Un proyecto ya iniciado sigue en proceso aunque hoy sea un dia de espera entre tareas.
     if (r.inProgress || start <= now) hasActive = true;
     if (start > now) hasFuture = true;
@@ -2695,7 +2702,7 @@ function renderProyectoCard(p, key, gridStyle) {
   const tasksTotal = allTasks.length;
   const tasksDone = allTasks.filter(r => {
     const endIdx = r.fixedEndIdx !== undefined ? r.fixedEndIdx : r.fixedIdx;
-    return GANTT_DATES[endIdx] <= now && !r.inProgress;
+    return GANTT_DATES[endIdx] <= now && !r.inProgress && !r.pending;
   }).length;
   const inProg = allTasks.filter(r => r.inProgress).length;
   const firstTask = allTasks.length ? allTasks[0] : null;
@@ -2703,18 +2710,20 @@ function renderProyectoCard(p, key, gridStyle) {
   const startDate = firstTask && firstTask.fixedIdx !== undefined ? GANTT_DATES[firstTask.fixedIdx] : null;
   const endDate = lastTask && lastTask.fixedEndIdx !== undefined ? GANTT_DATES[lastTask.fixedEndIdx] : (lastTask && lastTask.fixedIdx !== undefined ? GANTT_DATES[lastTask.fixedIdx] : null);
   const badge = { 'finalizado':'finalizado', 'en-proceso':'en-proceso', 'proximo':'proximo' }[key];
+  const paused = p.rows.some(r => r.pending);
   let h = `<div class="proyecto-card"${gs}>`;
   const detailBtn = ['nova', 'feli', 'googlenova'].includes(p.key) ? `<button class="p-toggle-detail" type="button" onclick="openProyectoAvance('${p.key}')">Ver detalle</button>` : '';
-  h += `<div class="p-header"><div class="p-icon ${p.key}">${p.icon}</div><div class="p-info"><h4>${p.name}</h4><div class="p-responsable">${p.responsable}</div>${detailBtn}</div><span class="p-badge ${badge}">${key==='finalizado'?'Finalizado':key==='en-proceso'?'En Proceso':'Próximo'}</span></div>`;
+  h += `<div class="p-header"><div class="p-icon ${p.key}">${p.icon}</div><div class="p-info"><h4>${p.name}</h4><div class="p-responsable">${p.responsable}</div>${detailBtn}</div><span class="p-badge ${paused ? 'proximo' : badge}">${paused?'En pausa':key==='finalizado'?'Finalizado':key==='en-proceso'?'En Proceso':'Próximo'}</span></div>`;
   const cardDates = getProjectCardDates(p);
   const cardHours = getProjectCardHours(p);
+  const cardDate = value => paused ? 'Pendiente' : formatProjectCardDate(value);
   h += `<div class="p-body">`;
   if (key !== 'proximo') {
     h += `<div class="p-stat"><span class="p-label">Progreso</span><span class="p-value">${res.total}%</span></div><div class="p-bar"><div class="p-fill ${key==='finalizado'?'completed':p.key}" style="width:${res.total}%"></div></div>`;
   h += `<div class="p-stat"><span class="p-label">Horas</span><span class="p-value">${cardHours === null ? '—' : cardHours.toFixed(1) + 'h totales'}</span></div>`;
   h += `<div class="p-stat"><span class="p-label">Inicio</span><span class="p-value">${formatProjectCardDate(cardDates.start)}</span></div>`;
-  h += `<div class="p-stat"><span class="p-label">Salida a Producción</span><span class="p-value">${formatProjectCardDate(cardDates.production)}</span></div>`;
-  h += `<div class="p-stat"><span class="p-label">Fin</span><span class="p-value">${formatProjectCardDate(cardDates.end)}</span></div>`;
+  h += `<div class="p-stat"><span class="p-label">Salida a Producción</span><span class="p-value">${cardDate(cardDates.production)}</span></div>`;
+  h += `<div class="p-stat"><span class="p-label">Fin</span><span class="p-value">${cardDate(cardDates.end)}</span></div>`;
   }
   h += `</div>`;
   h += renderProjectTechnologies(p, key);
@@ -2738,7 +2747,7 @@ function showProyectoDetalle(key) {
 }
 function calcBotHours(rows) {
   const nowH = new Date(); nowH.setHours(0,0,0,0);
-  return rows.filter(r => r.task && r.fixedIdx !== undefined).reduce((a, r) => {
+  return rows.filter(r => r.task && !r.pending && r.fixedIdx !== undefined).reduce((a, r) => {
     const start = r.fixedIdx;
     const end = r.fixedEndIdx !== undefined ? r.fixedEndIdx : r.fixedIdx;
     const totalSpan = end - start + 1;
@@ -2927,7 +2936,7 @@ function calcBotHoursMonth(rows, filter) {
   const nowH = new Date(); nowH.setHours(0,0,0,0);
   const todayIdx = GANTT_DATES.findIndex(d => isSameDay(d, nowH));
   let completed = 0, inProgress = 0;
-  rows.filter(r => r.task && r.fixedIdx !== undefined).forEach(r => {
+  rows.filter(r => r.task && !r.pending && r.fixedIdx !== undefined).forEach(r => {
     const start = r.fixedIdx;
     const end = r.fixedEndIdx !== undefined ? r.fixedEndIdx : r.fixedIdx;
     const totalSpan = end - start + 1;

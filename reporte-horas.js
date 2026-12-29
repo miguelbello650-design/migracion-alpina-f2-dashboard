@@ -104,7 +104,7 @@
     if (firstIdx === -1) return { completed: 0, inProgress: 0 };
     const todayIdx = dates.findIndex(d => sameDay(d, now));
     let completed = 0, inProgress = 0;
-    rows.filter(r => r.task && r.fixedIdx !== undefined).forEach(r => {
+    rows.filter(r => r.task && !r.pending && r.fixedIdx !== undefined).forEach(r => {
       const start = r.fixedIdx;
       const end = r.fixedEndIdx !== undefined ? r.fixedEndIdx : r.fixedIdx;
       const totalSpan = end - start + 1;
@@ -347,12 +347,12 @@
     // resumen mensual, bloques, consumo total y horas restantes.
     const robotinaRows = getBotRows('robotina') || [];
     const robotinaExecuted = robotinaRows
-      .filter(r => r.task && !r.inProgress && r.fixedIdx !== undefined)
+      .filter(r => r.task && !r.pending && !r.inProgress && r.fixedIdx !== undefined)
       .filter(r => dates[r.fixedEndIdx !== undefined ? r.fixedEndIdx : r.fixedIdx] <= now)
       .reduce((sum, row) => sum + effectiveRowHours(row), 0);
     const todayIdx = dates.findIndex(d => sameDay(d, now));
     const robotinaInProgress = robotinaRows
-      .filter(r => r.task && r.inProgress && r.fixedIdx !== undefined)
+      .filter(r => r.task && !r.pending && r.inProgress && r.fixedIdx !== undefined)
       .reduce((sum, row) => sum + rowHoursThroughIndex(row, dates, todayIdx), 0);
     const legacyRobotina = botHours('robotina', 'all');
     const robotinaDelta = robotinaExecuted + robotinaInProgress - (legacyRobotina.completed + legacyRobotina.inProgress);

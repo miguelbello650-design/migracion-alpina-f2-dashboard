@@ -53,7 +53,7 @@ def collect_sections(data, cutoff):
         for row in data.get("ganttRows", {}).get(key, []):
             start = row.get("fixedIdx")
             end = row.get("fixedEndIdx", start)
-            if not row.get("task") or start is None or end is None:
+            if not row.get("task") or row.get("pending") or start is None or end is None:
                 continue
             skipped = set(row.get("skipIndices", []))
             days = [
@@ -99,7 +99,7 @@ def collect_deliveries(data, cutoff):
     for key, (_, label) in BOTS.items():
         for row in data.get("ganttRows", {}).get(key, []):
             idx = row.get("fixedEndIdx", row.get("fixedIdx"))
-            if not row.get("milestone") or not row.get("task") or idx is None or not 0 <= idx < len(dates):
+            if not row.get("milestone") or row.get("pending") or not row.get("task") or idx is None or not 0 <= idx < len(dates):
                 continue
             day = dates[idx]
             if day and monday <= day <= friday:

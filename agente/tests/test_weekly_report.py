@@ -53,3 +53,9 @@ class WeeklyReportTest(TestCase):
             self.assertIn(label, html)
         for label in ["Plan reemplazado", "Sin jornada", "Sin fecha", "Documentación", "Entrega &lt;cliente&gt;"]:
             self.assertNotIn(label, html)
+
+    def test_paused_tasks_are_not_announced(self):
+        self.data["ganttRows"]["robotina"][2]["pending"] = True
+        groups, _ = collect_sections(self.data, self.cutoff)
+        self.assertEqual([task[0] for task in groups["Javier Gonzalez"][0][1]], ["Documentación"])
+        self.assertNotIn("ROBOTINA", [delivery[1] for delivery in collect_deliveries(self.data, self.cutoff)])

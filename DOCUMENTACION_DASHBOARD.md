@@ -887,3 +887,14 @@ Pruebas Python:
 - Cifras del corte: diciembre **286.47 h**, incluidas **222.47 h** de Migración Orión; acumulado **4819.57 h**; contrato 2 con **499.57 h consumidas (38.4%)** y **800.43 h restantes**. `public-state.json` se exportó desde `/api/data`.
 - Las migraciones se actualizan con el portal solo a pedido. Se actualiza la versión del plan para evitar caché anterior.
 - Validación: 15 pruebas de horas y 3 del reporte semanal aprobadas; tarjeta de Feli revisada en escritorio y celular.
+
+## Robotina en pausa, 29 de diciembre de 2026
+
+- **ROBOTINA** (bot histórico) queda en pausa. **Salida a Producción** y **Soporte postproducción y estabilización** pasan a **pendiente** en el Gantt y en la tarjeta. No hay fecha de reanudación. Migración Robotina - Python no cambia.
+- El avance queda en **90%** (Cierre 71%). El 95% que aparecía el 29 se debía a que el cálculo por calendario daba por hecha la salida a producción al llegar su fecha.
+- Horas sin cambio: **1084.58 h**. Mientras siga en pausa, las 40 h de estabilización no se suman al consumo.
+- Las dos barras quedan en gris en su última posición, solo como referencia. La tarjeta y Proyectos muestran Pendiente en lugar de fechas, y Proyectos muestra **En pausa** dentro de En Proceso.
+- El correo semanal omite las tareas en pausa y ya no anuncia esa salida.
+- Uso técnico: `ROBOTINA_PAUSED` en `index.html` marca `pending` en las filas desde el hito. El campo se guarda en la columna `pending` de `gantt_rows` y lo respeta `reporte-horas.js`. Para reanudar: ponerlo en `false` y asignar las fechas nuevas.
+- Cifras del corte: diciembre **291.13 h**, incluidas **227.13 h** de Migración Orión; acumulado **4824.23 h**; contrato 2 con **504.23 h consumidas (38.8%)** y **795.77 h restantes**. El aumento de 4.66 h frente al corte anterior corresponde a la jornada del 29 de Migración Nova, no a Robotina. `public-state.json` se exportó desde `/api/data`.
+- Validación: 16 pruebas de horas y 4 del reporte semanal aprobadas; Gantt y tarjeta revisados en escritorio.

@@ -49,6 +49,7 @@ function init() {
   `);
   try { d.exec('ALTER TABLE gantt_rows ADD COLUMN hourAdjustments TEXT'); } catch (_) {}
   try { d.exec('ALTER TABLE gantt_rows ADD COLUMN hoursByIndex TEXT'); } catch (_) {}
+  try { d.exec('ALTER TABLE gantt_rows ADD COLUMN pending INTEGER DEFAULT 0'); } catch (_) {}
   return d;
 }
 
@@ -273,6 +274,7 @@ function getGanttRows(bot) {
     if (ni.length) obj.notesIdx = ni;
     if (r.milestone) obj.milestone = true;
     if (r.inProgress) obj.inProgress = true;
+    if (r.pending) obj.pending = true;
     return obj;
   });
 }
@@ -297,12 +299,12 @@ function updateGanttRow(bot, sortIdx, data) {
 
 function replaceGanttRows(bot, rows) {
   const d = open();
-  const insert = d.prepare('INSERT INTO gantt_rows (bot,sort_idx,phase,task,resp,hours,hoursByIndex,days,fixedIdx,fixedEndIdx,skipIndices,notesIdx,hourAdjustments,milestone,inProgress) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
+  const insert = d.prepare('INSERT INTO gantt_rows (bot,sort_idx,phase,task,resp,hours,hoursByIndex,days,fixedIdx,fixedEndIdx,skipIndices,notesIdx,hourAdjustments,milestone,inProgress,pending) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
   d.transaction(() => {
     d.prepare('DELETE FROM gantt_rows WHERE bot=?').run(bot);
     rows.forEach((row, index) => {
       if (!row || !row.task) return;
-      insert.run(bot, index, row.phase||'', row.task, row.resp||'', row.hours||0, row.hoursByIndex ? JSON.stringify(row.hoursByIndex) : null, row.days||0, row.fixedIdx, row.fixedEndIdx, JSON.stringify(row.skipIndices||[]), JSON.stringify(row.notesIdx||[]), JSON.stringify(row.hourAdjustments||{}), row.milestone?1:0, row.inProgress?1:0);
+      insert.run(bot, index, row.phase||'', row.task, row.resp||'', row.hours||0, row.hoursByIndex ? JSON.stringify(row.hoursByIndex) : null, row.days||0, row.fixedIdx, row.fixedEndIdx, JSON.stringify(row.skipIndices||[]), JSON.stringify(row.notesIdx||[]), JSON.stringify(row.hourAdjustments||{}), row.milestone?1:0, row.inProgress?1:0, row.pending?1:0);
     });
   })();
 }
@@ -322,6 +324,7 @@ function getAllGanttRows() {
     if (ni.length) obj.notesIdx = ni;
     if (r.milestone) obj.milestone = true;
     if (r.inProgress) obj.inProgress = true;
+    if (r.pending) obj.pending = true;
     if (result[r.bot]) result[r.bot].push(obj);
   });
   return result;

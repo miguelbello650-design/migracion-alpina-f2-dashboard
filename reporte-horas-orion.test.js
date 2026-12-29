@@ -248,3 +248,19 @@ test('Robotina Python keeps the 72.8 h of the plan with overtime apart', () => {
   assert.equal(sum(plan.overtime), 14.5);
   for (const key of ['alpinacore', 'novapython', 'felipython', 'lamonitapython']) assert.equal(migrationPlan[key].extraWorkdays, undefined);
 });
+
+test('Paused Robotina tasks never add hours when their planned dates pass', () => {
+  const ganttDates = [16, 29, 30, 31].map(day => new Date(2026, 11, day)).concat([4, 5, 6, 7].map(day => new Date(2027, 0, day)));
+  const rows = pending => [
+    { task:'Entrega', hours:2, fixedIdx:0, fixedEndIdx:0 },
+    { task:'Salida a Producción', hours:0, fixedIdx:1, fixedEndIdx:1, milestone:true, pending },
+    { task:'Soporte postproducción', hours:40, fixedIdx:2, fixedEndIdx:6, pending }
+  ];
+  const at = (now, pending) => calculateReporteHoras({ ganttDates, now, ganttRows:{ robotina:rows(pending) } });
+  for (const now of [new Date(2026, 11, 29), new Date(2026, 11, 31), new Date(2027, 0, 7)]) {
+    const report = at(now, true);
+    assert.equal(report.bots.robotina.total, 2);
+    assert.equal(report.consumidas, 2);
+  }
+  assert.equal(at(new Date(2027, 0, 7), false).bots.robotina.total, 42);
+});

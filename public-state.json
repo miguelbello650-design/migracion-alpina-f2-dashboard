@@ -1945,7 +1945,8 @@
           218,
           220
         ],
-        "milestone": true
+        "milestone": true,
+        "pending": true
       },
       {
         "phase": "",
@@ -1955,7 +1956,8 @@
         "days": 5,
         "fixedIdx": 222,
         "fixedEndIdx": 226,
-        "hourAdjustments": {}
+        "hourAdjustments": {},
+        "pending": true
       }
     ],
     "googlenova": [
@@ -4572,7 +4574,7 @@
   ],
   "reporteHoras": {
     "contratadas": 4320,
-    "consumidas": 4819.57,
+    "consumidas": 4824.23,
     "restantes": 0,
     "porcentaje": 100,
     "contratos": [
@@ -4586,8 +4588,8 @@
       {
         "numero": 2,
         "horas": 1300,
-        "consumidas": 499.57,
-        "porcentaje": 38.4,
+        "consumidas": 504.23,
+        "porcentaje": 38.8,
         "estado": "Horas hasta diciembre de 2026"
       },
       {
@@ -4602,7 +4604,7 @@
     "soporte": 1027.5,
     "bloques": {
       "Desarrollo": 3436.3,
-      "Migración Orión": 222.47,
+      "Migración Orión": 227.13,
       "Soporte": 1027.5,
       "Actualización PDD": 39,
       "Actividades adicionales": 94.3
@@ -4728,11 +4730,11 @@
       {
         "month": "2026-12",
         "desarrollo": 45,
-        "migracionOrion": 222.47,
+        "migracionOrion": 227.13,
         "soporte": 18.5,
         "actualizacion": 0,
         "actividades": 0.5,
-        "total": 286.47
+        "total": 291.13
       }
     ],
     "bots": {
@@ -4844,13 +4846,13 @@
       },
       "novapython": {
         "completed": 51.74,
-        "inProgress": 8,
-        "total": 59.74,
+        "inProgress": 12.66,
+        "total": 64.4,
         "monthly": {
           "2026-12": {
             "completed": 51.74,
-            "inProgress": 8,
-            "total": 59.74
+            "inProgress": 12.66,
+            "total": 64.4
           }
         }
       },
