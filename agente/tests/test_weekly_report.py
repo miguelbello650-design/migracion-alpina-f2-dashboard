@@ -59,3 +59,12 @@ class WeeklyReportTest(TestCase):
         groups, _ = collect_sections(self.data, self.cutoff)
         self.assertEqual([task[0] for task in groups["Javier Gonzalez"][0][1]], ["Documentación"])
         self.assertNotIn("ROBOTINA", [delivery[1] for delivery in collect_deliveries(self.data, self.cutoff)])
+
+    def test_started_delivery_stays_in_progress_after_its_date_until_completed(self):
+        task = {"task": "Entrega", "start": "2026-12-14", "end": "2026-12-14", "startedOn": "2026-12-14", "progress": 50}
+        self.data["migrationPlan"]["novapython"]["tasks"] = [task]
+        for progress, section, delivery in ((50, "En curso", "En curso"), (100, "Finalizada", "Finalizado")):
+            task["progress"] = progress
+            _, orion = collect_sections(self.data, self.cutoff)
+            self.assertEqual(dict(orion)[ORION["novapython"]][0][3], section)
+            self.assertIn((date(2026, 12, 14), ORION["novapython"], "Entrega", delivery), collect_deliveries(self.data, self.cutoff))

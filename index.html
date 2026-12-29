@@ -685,7 +685,7 @@
   .dashboard-video::after { content:''; position:absolute; inset:0; background:rgba(232,238,246,.58); }
   .topbar, .header, .tabs, .tab-content, .main-footer { position:relative; z-index:1; }
 </style>
-<link rel="stylesheet" href="assets/visual-futurista.css?v=20261228-suave">
+<link rel="stylesheet" href="assets/visual-futurista.css?v=20261229-finalizados">
 </head>
 <body>
 
@@ -900,9 +900,9 @@
   <h3 class="avance-group-title">Finalizados</h3>
   <div class="avance-finalizados" id="avance-finalizados">
     <div class="avance-finalizados-compactos">
-      <div class="avance-final-card"><strong>100%</strong><h3>OPTIMUS</h3><p>Proyecto finalizado · 286 h</p></div>
-      <div class="avance-final-card"><strong>100%</strong><h3>LA MONITA</h3><p>Proyecto finalizado · 373 h</p></div>
       <div class="avance-final-card"><strong>100%</strong><h3>HORAS EXTRA</h3><p>Proyecto finalizado · 304 h</p></div>
+      <div class="avance-final-card"><strong>100%</strong><h3>LA MONITA</h3><p>Proyecto finalizado · 373 h</p></div>
+      <div class="avance-final-card"><strong>100%</strong><h3>OPTIMUS</h3><p>Proyecto finalizado · 286 h</p></div>
     </div>
   </div>
   <div class="alert">
@@ -2408,6 +2408,17 @@ function renderAll() {
   }
 }
 
+// Fecha de cierre AAAA-MM-DD para ordenar finalizados: ultima tarea del portal o fin del proyecto.
+function projectFinishKey(key) {
+  const plan = MIGRATION_PORTAL_PLAN[key];
+  if (plan) return plan.tasks.map(task => task.end).sort().at(-1) || '';
+  const rows = getBotRows(key);
+  const end = getProjectCardDates(rows ? { key, rows } : PROYECTOS.find(p => p.key === key) || { key }).end;
+  return end ? portalDateKey(new Date(end)) : '';
+}
+function byMostRecentFinish(keyA, keyB) {
+  return projectFinishKey(keyB).localeCompare(projectFinishKey(keyA));
+}
 function segmentAvanceCards() {
   const active = document.getElementById('avance-en-curso');
   const finished = document.getElementById('avance-finalizados');
@@ -2418,8 +2429,13 @@ function segmentAvanceCards() {
     if (pct >= 100) finished.insertBefore(card, finished.querySelector(':scope > .avance-finalizados-compactos'));
     else active.appendChild(card);
   });
-  const core = finished.querySelector(':scope > .card.alpinacore');
-  if (core) finished.prepend(core);
+  const cardKey = card => [...card.classList].find(name => name !== 'card' && (MIGRATION_PORTAL_PLAN[name] || getBotRows(name)));
+  const compact = finished.querySelector(':scope > .avance-finalizados-compactos');
+  const ordered = [...finished.querySelectorAll(':scope > .card')].sort((a, b) => byMostRecentFinish(cardKey(a), cardKey(b)));
+  ordered.forEach(card => finished.insertBefore(card, compact));
+  // NOVA ocupa dos columnas; las compactas van a su lado cuando sobran dos de cuatro.
+  const columns = ordered.length + (finished.querySelector(':scope > .card.nova') ? 1 : 0);
+  finished.classList.toggle('compactas-al-lado', columns % 4 === 2);
 }
 
 function prepareCardPercentages() {
@@ -2620,6 +2636,8 @@ function renderProyectos() {
     }
   });
 
+  groups.finalizado.sort((a, b) => byMostRecentFinish(a.key, b.key));
+
   const labels = { finalizado:'✅ Finalizados', 'en-proceso':'🔄 En Proceso', proximo:'📅 Próximos' };
   let html = '';
   Object.keys(labels).forEach(key => {
@@ -2656,10 +2674,13 @@ function getProjectCardDates(p) {
   const firstTask = allTasks[0];
   const lastTask = allTasks[allTasks.length - 1];
   const milestone = (p.rows || []).find(r => r.milestone && r.fixedIdx !== undefined);
+  // Feli salio a produccion y cerro con la entrega del portal; las filas del Excel terminan antes.
+  const portalDelivery = p.key === 'felipython' ? portalPlan.tasks.map(task => task.end).sort().at(-1) : null;
   return {
     start: firstTask ? GANTT_DATES[firstTask.fixedIdx] : null,
-    production: milestone ? GANTT_DATES[milestone.fixedIdx] : null,
-    end: lastTask ? GANTT_DATES[lastTask.fixedEndIdx !== undefined ? lastTask.fixedEndIdx : lastTask.fixedIdx] : null
+    production: portalDelivery || (milestone ? GANTT_DATES[milestone.fixedIdx] : null),
+    end: portalDelivery ? portalDelivery
+      : lastTask ? GANTT_DATES[lastTask.fixedEndIdx !== undefined ? lastTask.fixedEndIdx : lastTask.fixedIdx] : null
   };
 }
 function getProjectCardHours(p) {

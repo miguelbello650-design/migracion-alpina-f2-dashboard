@@ -43,6 +43,12 @@ def gantt_date(value):
         return None
 
 
+def still_open(task, cutoff):
+    # Started tasks stay in progress after their planned end until the portal reports 100 %.
+    started = task.get("startedOn")
+    return bool(started) and date.fromisoformat(started) <= cutoff and task.get("progress", 0) < 100
+
+
 def collect_sections(data, cutoff):
     monday, friday = week_bounds(cutoff)
     dates = [gantt_date(value) for value in data.get("ganttDates", [])]
@@ -86,7 +92,7 @@ def collect_sections(data, cutoff):
             start, end = date.fromisoformat(row["start"]), date.fromisoformat(row["end"])
             days = [day for day in orion_days if start <= day <= end]
             if days:
-                status = "Finalizada" if end < cutoff else "En curso" if start <= cutoff else "Planificada"
+                status = "En curso" if still_open(row, cutoff) else "Finalizada" if end < cutoff else "En curso" if start <= cutoff else "Planificada"
                 tasks.append((row["task"], days[0], days[-1], status, row.get("owner")))
         orion_projects.append((label, tasks))
     return groups, orion_projects
@@ -109,9 +115,10 @@ def collect_deliveries(data, cutoff):
         project = data["migrationPlan"][key]
         if project.get("undatedTasks"):
             continue
-        ends = [date.fromisoformat(task["end"]) for task in project["tasks"] if task.get("end")]
-        if ends and monday <= (day := max(ends)) <= friday:
-            deliveries.append((day, label, "Entrega", "Finalizado" if day < cutoff else "Programado"))
+        dated = [task for task in project["tasks"] if task.get("end")]
+        if dated and monday <= (day := date.fromisoformat(max(task["end"] for task in dated))) <= friday:
+            is_open = any(still_open(task, cutoff) for task in dated if task["end"] == day.isoformat())
+            deliveries.append((day, label, "Entrega", "En curso" if is_open else "Finalizado" if day < cutoff else "Programado"))
     return sorted(deliveries)
 
 

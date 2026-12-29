@@ -204,7 +204,12 @@ body{background:var(--fondo);padding-bottom:0}
 .gantt-table .phase-row td.col-task,.gantt-table tr:not(.task-row) td.col-task{border-left-color:var(--cian)!important}
 .gantt-table td>span{color:#ffb3b3!important}
 .development-project-layout{align-items:stretch}#development-focus-chart{display:flex;flex-direction:column}.development-focus-scroll{margin:auto 0}.development-focus-chart{height:240px}.chart-legend-share{color:var(--gris)}
-@media(min-width:1280px){.avance-finalizados:not(.avance-finalizados-compactos){grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Finalizados: filas parejas y NOVA a dos columnas por su numero de fases */
+.avance-finalizados{align-items:stretch}
+@media(min-width:801px){.avance-finalizados{grid-template-columns:repeat(2,minmax(0,1fr))}.avance-finalizados>.card.nova{grid-column:span 2}.avance-finalizados>.card.nova .card-body{column-count:2;column-gap:36px}.avance-finalizados>.card.nova .fase{break-inside:avoid}}
+@media(min-width:1024px){.avance-finalizados{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1280px){.avance-finalizados{grid-template-columns:repeat(4,minmax(0,1fr))}.avance-finalizados.compactas-al-lado>.avance-finalizados-compactos{grid-column:span 2;grid-template-columns:1fr}.avance-finalizados.compactas-al-lado .avance-final-card{align-content:center}}
+.proyectos-wrapper #proyectos-container{align-self:stretch}
 @media(max-width:768px){.development-focus-chart{height:230px}.reporte-contract-chart>div:nth-of-type(1){padding:14px 0 0;gap:36px!important}.contract-metrics>div:nth-child(3) strong{font-size:54px}}
 @media(max-width:768px){}
 .entregas-caja{margin-top:28px}

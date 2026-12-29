@@ -922,3 +922,13 @@ Pruebas Python:
 - No cambian el avance general (**95%**), las fechas ni las horas: **51.74 h ejecutadas + 12.66 h en curso = 64.40 h**. El contrato 2 sigue en **539.70 h consumidas**.
 - Uso técnico: `startedOn: "2026-12-28"` en la tarea de Entrega de `novapython`. Al reportarse 100% pasa a finalizada. `public-state.json` se exportó desde `/api/data`.
 - Validación: 17 pruebas de horas y 4 del reporte semanal aprobadas; tarjeta y Próximas entregas revisadas en escritorio y celular con fecha del 29 y simulando el 30.
+
+## Orden de finalizados, fechas de Feli y correo semanal, 29 de diciembre de 2026
+
+- **Finalizados** se ordena del cierre más reciente al más antiguo en **% Avance** y en **Proyectos**. Reemplaza la regla anterior de Núcleo común primero. Las tarjetas compactas quedan en orden Horas Extra, La Monita y Optimus.
+- **Distribución en % Avance**: las tarjetas de cada fila tienen la misma altura y **NOVA** ocupa dos columnas por su número de fases, sin espacios vacíos a su lado.
+- **Migración Feli - Python** en Proyectos: **Salida a Producción** y **Fin** pasan al **29 de diciembre**, igual que la entrega del portal. Las fechas de Nova y La Monita en esa pestaña no cambian.
+- **Correo semanal**: una tarea de Orión ya iniciada (`startedOn`) y por debajo del 100% se muestra **En curso** aunque haya pasado su fecha. Aplica a las entregas de Nova y La Monita. No cambian asunto, destinatarios, frecuencia ni rutas.
+- No cambian horas ni avances: contrato 2 con **539.70 h consumidas**. `public-state.json` coincide con `/api/data`.
+- Uso técnico: `projectFinishKey` y `byMostRecentFinish` en `index.html`; `still_open` en `agente/enviar_semanal.py`.
+- Validación: 17 pruebas de horas y 5 del reporte semanal aprobadas; % Avance y Proyectos revisados en escritorio y celular; correo revisado en vistas previas del 29, 30 y 31 de diciembre, sin envío.
