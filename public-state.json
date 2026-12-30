@@ -4221,8 +4221,19 @@
     },
     "robotinapython": {
       "owner": "Equipo Orión",
-      "progress": 50,
+      "progress": 60,
       "progressDate": "2026-12-28",
+      "previousProgress": 50,
+      "progressHistory": [
+        {
+          "date": "2026-12-28",
+          "progress": 22
+        },
+        {
+          "date": "2026-12-29",
+          "progress": 50
+        }
+      ],
       "hoursFromProgress": true,
       "statusFromProgress": true,
       "managementCompletedOn": "2026-12-28",
@@ -4349,15 +4360,14 @@
         {
           "date": "2026-12-25",
           "start": "14:00",
-          "hours": 2.5,
-          "owner": "Mario Paz",
+          "hours": 5,
+          "owner": "Mario Paz / Javier Gonzalez",
           "note": "Reunión de contextualización y muestra de código actual en Rocketbot"
         },
         {
           "date": "2026-12-26",
           "start": "08:00",
           "hours": 6,
-          "inPlan": true,
           "owner": "Mario Paz",
           "note": "Contextualización, revisión de documentación del proceso, revisión de la carpeta de migración y códigos de Python"
         },
@@ -4365,9 +4375,22 @@
           "date": "2026-12-27",
           "start": "08:00",
           "hours": 6,
-          "inPlan": true,
           "owner": "Mario Paz",
           "note": "Revisión de código de Python desde las HU01-HU06, preparación de la máquina con el código, documentación config y todo lo necesario para iniciar las pruebas"
+        },
+        {
+          "date": "2026-12-28",
+          "start": "17:00",
+          "hours": 3,
+          "owner": "Mario Paz",
+          "note": "Revisión de código de Python desde las HU06-HU12, todo lo necesario para iniciar las pruebas"
+        },
+        {
+          "date": "2026-12-29",
+          "start": "17:00",
+          "hours": 2,
+          "owner": "Mario Paz",
+          "note": "Migración y ambientación de todo lo relacionado al bot desde la máquina de Azure a la máquina de AWS"
         }
       ]
     }
@@ -4601,7 +4624,7 @@
   ],
   "reporteHoras": {
     "contratadas": 4320,
-    "consumidas": 4859.7,
+    "consumidas": 4857.2,
     "restantes": 0,
     "porcentaje": 100,
     "contratos": [
@@ -4615,8 +4638,8 @@
       {
         "numero": 2,
         "horas": 1300,
-        "consumidas": 539.7,
-        "porcentaje": 41.5,
+        "consumidas": 537.2,
+        "porcentaje": 41.3,
         "estado": "Horas hasta diciembre de 2026"
       },
       {
@@ -4631,7 +4654,7 @@
     "soporte": 1027.5,
     "bloques": {
       "Desarrollo": 3436.3,
-      "Migración Orión": 262.6,
+      "Migración Orión": 260.1,
       "Soporte": 1027.5,
       "Actualización PDD": 39,
       "Actividades adicionales": 94.3
@@ -4757,11 +4780,11 @@
       {
         "month": "2026-12",
         "desarrollo": 45,
-        "migracionOrion": 262.6,
+        "migracionOrion": 260.1,
         "soporte": 18.5,
         "actualizacion": 0,
         "actividades": 0.5,
-        "total": 326.6
+        "total": 324.1
       }
     ],
     "bots": {
@@ -4908,14 +4931,14 @@
         }
       },
       "robotinapython": {
-        "completed": 49.74,
+        "completed": 47.24,
         "inProgress": 0,
-        "total": 49.74,
+        "total": 47.24,
         "monthly": {
           "2026-12": {
-            "completed": 49.74,
+            "completed": 47.24,
             "inProgress": 0,
-            "total": 49.74
+            "total": 47.24
           }
         }
       }

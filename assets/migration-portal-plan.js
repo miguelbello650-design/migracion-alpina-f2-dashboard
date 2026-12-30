@@ -472,8 +472,14 @@ const MIGRATION_PORTAL_PLAN = {
   },
   "robotinapython": {
     "owner": "Equipo Orión",
-    "progress": 50,
+    "progress": 60,
     "progressDate": "2026-12-28",
+    // 60 % según el portal el 30 de diciembre (Security y Calidad y Paso a producción en curso).
+    "previousProgress": 50,
+    "progressHistory": [
+      { "date": "2026-12-28", "progress": 22 },
+      { "date": "2026-12-29", "progress": 50 }
+    ],
     "hoursFromProgress": true,
     "statusFromProgress": true,
     "managementCompletedOn": "2026-12-28",
@@ -591,11 +597,13 @@ const MIGRATION_PORTAL_PLAN = {
         "progress": 0
       }
     ],
-    // Horas extras del portal: las marcadas inPlan son el mismo trabajo del plan y no suman otra vez al consumo.
+    // Horas extras del portal: solo se muestran en la tabla; ninguna suma al consumo.
     "overtime": [
-      { "date": "2026-12-25", "start": "14:00", "hours": 2.5, "owner": "Mario Paz", "note": "Reunión de contextualización y muestra de código actual en Rocketbot" },
-      { "date": "2026-12-26", "start": "08:00", "hours": 6, "inPlan": true, "owner": "Mario Paz", "note": "Contextualización, revisión de documentación del proceso, revisión de la carpeta de migración y códigos de Python" },
-      { "date": "2026-12-27", "start": "08:00", "hours": 6, "inPlan": true, "owner": "Mario Paz", "note": "Revisión de código de Python desde las HU01-HU06, preparación de la máquina con el código, documentación config y todo lo necesario para iniciar las pruebas" }
+      { "date": "2026-12-25", "start": "14:00", "hours": 5, "owner": "Mario Paz / Javier Gonzalez", "note": "Reunión de contextualización y muestra de código actual en Rocketbot" },
+      { "date": "2026-12-26", "start": "08:00", "hours": 6, "owner": "Mario Paz", "note": "Contextualización, revisión de documentación del proceso, revisión de la carpeta de migración y códigos de Python" },
+      { "date": "2026-12-27", "start": "08:00", "hours": 6, "owner": "Mario Paz", "note": "Revisión de código de Python desde las HU01-HU06, preparación de la máquina con el código, documentación config y todo lo necesario para iniciar las pruebas" },
+      { "date": "2026-12-28", "start": "17:00", "hours": 3, "owner": "Mario Paz", "note": "Revisión de código de Python desde las HU06-HU12, todo lo necesario para iniciar las pruebas" },
+      { "date": "2026-12-29", "start": "17:00", "hours": 2, "owner": "Mario Paz", "note": "Migración y ambientación de todo lo relacionado al bot desde la máquina de Azure a la máquina de AWS" }
     ]
   }
 };

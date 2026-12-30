@@ -966,3 +966,11 @@ Pruebas Python:
 - Se mantienen las reglas de privacidad del título y la descripción. No cambia el funcionamiento de la pestaña.
 - No cambian horas, avances, fechas ni `public-state.json`, que coincide con `/api/data`.
 - Validación: revisión de los títulos nuevos, 17 pruebas de horas y recorrido de la pestaña en escritorio y celular.
+
+## Avance y horas extras de Migración Robotina - Python, 30 de diciembre de 2026
+
+- Avance general: **60 %** (antes 50 %), según el portal de migración; se conserva el historial de 22 % y 50 %.
+- **Regla vigente: ninguna hora extra suma** en la tarjeta, el proyecto, los bloques, los contratos ni los reportes de correo. Solo se cuentan las horas planificadas. Reemplaza la regla del 28 de diciembre, que sumaba las 2,5 h del 25 de diciembre. Se aplica en `reporte-horas.js` y ya no se usa la marca `inPlan`.
+- La tabla de horas extras se conserva como registro, con **22 h**: el 25 de diciembre queda en 5 h en total, con Mario Paz y Javier Gonzalez (antes 2,5 h, solo Mario Paz), y se agregan 3 h del 28 y 2 h del 29 de diciembre.
+- Horas ejecutadas del proyecto: de 49,74 a **47,24**. Migración Orión: de 262,60 a **260,10**. Contrato 2: de 539,70 a **537,20 de 1300 h** (41,3 %). Los demás proyectos no cambian.
+- `public-state.json` se exportó desde `/api/data`. Validación: 17 pruebas de horas, pruebas del reporte semanal, comparación de la API antes y después, y revisión de la tarjeta y del Gantt.
