@@ -941,3 +941,12 @@ Pruebas Python:
 - Uso técnico: `assets/universo/` (`universo.js`, `espacio.js`, `universo.css`, `datos.json`), cargado al abrir la pestaña. Lienzo nativo, sin librerías externas.
 - No cambian horas, avances, fechas, correos programados ni `public-state.json`, que coincide con `/api/data`.
 - Validación: revisión del formato de los datos publicados, 17 pruebas de horas y recorrido de la pestaña en escritorio y celular.
+
+## Título y descripción en el Universo de comunicaciones, 30 de diciembre de 2026
+
+- Al seleccionar un correo en el portal se muestran su **título**, la **fecha**, una **breve descripción** y los proyectos asociados. Reemplaza la regla anterior de publicar solo fecha, proyectos y cantidades.
+- La descripción es una frase armada con una **lista fija de temas** y se asigna por reglas; no copia texto del correo. Si no se reconoce el tema, se indica.
+- Siguen sin publicarse remitentes, destinatarios y cuerpo. En los títulos se ocultan direcciones de correo, teléfonos, claves, enlaces, puertos y nombres de personas; los títulos sobre seguridad aparecen como **[título oculto]**.
+- Corte publicado: **30 de diciembre de 2026, 626 correos**, 606 con tema reconocido.
+- No cambian horas, avances, fechas ni `public-state.json`.
+- Validación: revisión de los títulos publicados, 17 pruebas de horas y recorrido de la pestaña en escritorio y celular.

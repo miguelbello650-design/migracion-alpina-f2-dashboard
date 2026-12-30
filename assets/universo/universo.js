@@ -1,6 +1,7 @@
-// Pestaña "Universo de comunicaciones" del portal: solo lectura. Muestra fechas, proyectos y cantidades; no contiene asuntos, personas ni textos.
+// Pestaña "Universo de comunicaciones" del portal: solo lectura. Muestra fecha, proyectos, título y una descripción elegida de una lista fija.
+// No contiene remitentes, destinatarios ni cuerpos de correo. Todo texto entra con textContent.
 (() => {
-  const base = new URL('.', document.currentScript.src), VERSION = '20261230';
+  const base = new URL('.', document.currentScript.src), VERSION = '20261230-titulos';
   const nav = document.querySelector('.primary-tabs'), ref = document.getElementById('tab-resumen');
   if (!nav || !ref) return;
   const el = (t, p = {}, ...h) => { const e = document.createElement(t); for (const [k, v] of Object.entries(p)) k in e ? (e[k] = v) : e.setAttribute(k, v); e.append(...h.filter(x => x !== null && x !== undefined)); return e; };
@@ -17,8 +18,8 @@
 
   const cargarScript = f => new Promise((ok, mal) => { const s = el('script', { src: new URL(f + '?v=' + VERSION, base).href, onload: ok, onerror: () => mal(new Error('No se pudo cargar')) }); document.head.append(s); });
   function construir(datos) {
-    // Cada registro es [dia, indices de proyectos]. El primero es el proyecto principal.
-    const puntos = datos.correos.map(([d, pr], i) => ({ id: i + 1, fecha: d + 'T17:00:00Z', proyectos: pr.map(k => datos.proyectos[k]), asunto: larga(d + 'T17:00:00Z'), direccion: 'recibido', etiquetas: [], hilo: null }));
+    // Cada registro es [dia, indices de proyectos, indices de temas, titulo]. El primero es el proyecto principal.
+    const puntos = datos.correos.map(([d, pr, te, titulo], i) => ({ id: i + 1, fecha: d + 'T17:00:00Z', proyectos: pr.map(k => datos.proyectos[k]), asunto: titulo, temas: (te || []).map(k => datos.temas[k]), direccion: 'recibido', etiquetas: [], hilo: null }));
     const meses = [...new Set(puntos.map(p => p.fecha.slice(0, 7)))]; let rango = null, mes = null, recorriendo = false;
     const quieto = matchMedia('(prefers-reduced-motion: reduce)'), detalle = el('div', { className: 'uc-panel' }), titulo = el('h3'), anterior = el('button', { type: 'button', textContent: 'Mes anterior' }), siguiente = el('button', { type: 'button', textContent: 'Mes siguiente' });
     // Cantidad de correos por proyecto; un correo asociado con varios cuenta en cada uno.
@@ -30,7 +31,7 @@
     const total = () => resumen('Todos los correos', puntos);
     const titular = () => { titulo.textContent = rango ? `${larga(rango[0] + 'T17:00:00Z')} a ${larga(rango[1] + 'T17:00:00Z')}` : mes ? nombreMes(mes) : 'Todo el período'; const i = mes ? meses.indexOf(mes) : meses.length; anterior.disabled = i <= 0; siguiente.disabled = !mes || i >= meses.length - 1; };
     const irAMes = m => { espacio.elegir(null); espacio.irAMes(m); mes = m; rango = null; titular(); resumen(nombreMes(m), puntos.filter(p => p.fecha.startsWith(m))); };
-    const espacio = window.EspacioCorreos.crear({ movimiento: () => !quieto.matches, describir: p => `${p.asunto} · ${p.proyectos.join(', ')}`,
+    const espacio = window.EspacioCorreos.crear({ movimiento: () => !quieto.matches, describir: p => `${p.asunto} · ${larga(p.fecha)}`,
       alElegir: id => {
         espacio.elegir(id || null); if (id) { mes = rango = null; titular(); verCorreo(id); } else if (!mes && !rango) total();
       },
@@ -38,8 +39,9 @@
       alTramo: t => { if (!t) { mes = rango = null; titular(); return total(); } if (t.mes) { mes = t.mes; rango = null; titular(); return resumen(nombreMes(mes), puntos.filter(p => p.fecha.startsWith(mes))); } mes = null; rango = [local(t.desde), local(t.hasta)]; titular(); resumen('Período marcado', puntos.filter(p => p.fecha.slice(0, 10) >= rango[0] && p.fecha.slice(0, 10) <= rango[1])); },
       alRecorrido: v => { recorriendo = v; recorrer.textContent = v ? 'Detener recorrido' : 'Recorrer en el tiempo'; } });
     const abrir = id => { mes = rango = null; titular(); espacio.elegir(id); verCorreo(id); };
+    const minus = t => t[0].toLowerCase() + t.slice(1), descripcion = p => p.temas.length ? `Este correo trata sobre ${p.temas.map(minus).join(', y también sobre ')}.` : 'No se identificó un tema claro para describir este correo.';
     const verCorreo = id => { const p = puntos[id - 1], mover = (t, k) => el('button', { type: 'button', textContent: t, disabled: !puntos[k - 1], onclick: () => abrir(k) });
-      detalle.replaceChildren(el('div', { className: 'uc-titulo' }, mover('Correo anterior', id - 1), mover('Correo siguiente', id + 1)), el('h3', { textContent: p.asunto }), el('p', { className: 'uc-meta', textContent: p.proyectos.length > 1 ? 'Proyectos asociados' : 'Proyecto asociado' }), el('div', { className: 'uc-chips' }, ...p.proyectos.map(x => el('button', { type: 'button', textContent: x, onclick: () => espacio.irAProyecto(x) })))); detalle.scrollTop = 0; };
+      detalle.replaceChildren(...[el('div', { className: 'uc-titulo' }, mover('Correo anterior', id - 1), mover('Correo siguiente', id + 1)), el('h3', { textContent: p.asunto }), el('p', { className: 'uc-meta', textContent: larga(p.fecha) }), el('p', { className: 'uc-tema', textContent: descripcion(p) }), el('p', { className: 'uc-meta', textContent: p.proyectos.length > 1 ? 'Proyectos asociados' : 'Proyecto asociado' }), el('div', { className: 'uc-chips' }, ...p.proyectos.map(x => el('button', { type: 'button', textContent: x, onclick: () => espacio.irAProyecto(x) })))].filter(Boolean)); detalle.scrollTop = 0; };
     const recorrer = el('button', { type: 'button', className: 'uc-principal', textContent: 'Recorrer en el tiempo', onclick: () => { const v = !recorriendo; if (v) { espacio.elegir(null); mes = rango = null; titular(); total(); } espacio.recorrer(v); recorriendo = v; recorrer.textContent = v ? 'Detener recorrido' : 'Recorrer en el tiempo'; } });
     anterior.onclick = () => irAMes(mes ? meses[meses.indexOf(mes) - 1] : meses[meses.length - 1]); siguiente.onclick = () => irAMes(meses[meses.indexOf(mes) + 1]);
     espacio.lienzo.addEventListener('keydown', e => { const paso = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!paso) return; e.preventDefault(); const a = +(espacio.resumen().elegido || '').match(/^c(\d+)/)?.[1] || puntos.length + 1; if (puntos[a + paso - 1]) abrir(a + paso); });
