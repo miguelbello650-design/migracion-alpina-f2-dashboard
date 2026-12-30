@@ -932,3 +932,12 @@ Pruebas Python:
 - No cambian horas ni avances: contrato 2 con **539.70 h consumidas**. `public-state.json` coincide con `/api/data`.
 - Uso técnico: `projectFinishKey` y `byMostRecentFinish` en `index.html`; `still_open` en `agente/enviar_semanal.py`.
 - Validación: 17 pruebas de horas y 5 del reporte semanal aprobadas; % Avance y Proyectos revisados en escritorio y celular; correo revisado en vistas previas del 29, 30 y 31 de diciembre, sin envío.
+
+## Universo de comunicaciones en el portal, 30 de diciembre de 2026
+
+- Nueva pestaña **Universo de comunicaciones** en el portal, **solo lectura**: línea de tiempo y grafo 3D con los proyectos del dashboard y Soporte.
+- Publica únicamente **día, proyectos asociados y cantidades**. No contiene asuntos, remitentes, destinatarios, direcciones ni textos de correos, y no ofrece acciones de escritura.
+- Corte publicado: **29 de diciembre de 2026, 626 correos**. Un correo asociado con varios proyectos cuenta en cada uno. Los datos cambian solo al volver a publicar `assets/universo/datos.json`.
+- Uso técnico: `assets/universo/` (`universo.js`, `espacio.js`, `universo.css`, `datos.json`), cargado al abrir la pestaña. Lienzo nativo, sin librerías externas.
+- No cambian horas, avances, fechas, correos programados ni `public-state.json`, que coincide con `/api/data`.
+- Validación: revisión del formato de los datos publicados, 17 pruebas de horas y recorrido de la pestaña en escritorio y celular.
