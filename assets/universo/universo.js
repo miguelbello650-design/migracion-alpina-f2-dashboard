@@ -1,7 +1,7 @@
 // Pestaña "Universo de comunicaciones" del portal: solo lectura. Muestra fecha, proyectos, título y una descripción elegida de una lista fija.
 // No contiene remitentes, destinatarios ni cuerpos de correo. Todo texto entra con textContent.
 (() => {
-  const base = new URL('.', document.currentScript.src), VERSION = '20261230-titulos';
+  const base = new URL('.', document.currentScript.src), VERSION = '20261230-justificado';
   const nav = document.querySelector('.primary-tabs'), ref = document.getElementById('tab-resumen');
   if (!nav || !ref) return;
   const el = (t, p = {}, ...h) => { const e = document.createElement(t); for (const [k, v] of Object.entries(p)) k in e ? (e[k] = v) : e.setAttribute(k, v); e.append(...h.filter(x => x !== null && x !== undefined)); return e; };

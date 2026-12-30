@@ -950,3 +950,12 @@ Pruebas Python:
 - Corte publicado: **30 de diciembre de 2026, 626 correos**, 606 con tema reconocido.
 - No cambian horas, avances, fechas ni `public-state.json`.
 - Validación: revisión de los títulos publicados, 17 pruebas de horas y recorrido de la pestaña en escritorio y celular.
+
+## Invitaciones y texto justificado en el Universo de comunicaciones, 30 de diciembre de 2026
+
+- El portal incluye también las **invitaciones y cancelaciones de reunión**, que antes no se leían. Las respuestas automáticas de aceptar o rechazar quedan por fuera.
+- La descripción del correo se muestra **justificada**.
+- Corte publicado: **30 de diciembre de 2026, 922 correos**, 885 con tema reconocido; el más reciente es del 29 de diciembre. Los que no tienen proyecto asignado no se publican.
+- Se mantienen las reglas de privacidad: sin remitentes, destinatarios ni cuerpo, y con nombres, direcciones y títulos de seguridad ocultos.
+- No cambian horas, avances, fechas ni `public-state.json`, que coincide con `/api/data`.
+- Validación: revisión de los títulos nuevos, 17 pruebas de horas y recorrido de la pestaña en escritorio y celular.

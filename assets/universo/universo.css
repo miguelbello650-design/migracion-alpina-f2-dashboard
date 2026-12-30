@@ -19,7 +19,7 @@ form.uc-filtros{grid-template-columns:minmax(0,1fr) auto}.uc-mas-filtros{grid-co
 .uc-item strong{display:block;font-size:14px}.uc-meta{font-size:12px;color:var(--text-muted);overflow-wrap:anywhere}
 .uc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.uc-chip{font-size:11px;padding:2px 8px;border:1px solid var(--linea,var(--border));border-radius:10px;color:var(--text-muted)}
 .uc-msj{border-top:1px solid var(--linea,var(--border));padding:14px 0}.uc-msj:first-of-type{border-top:0}
-.uc-texto{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.55;margin:10px 0}
+.uc-texto{text-align:justify;hyphens:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.55;margin:10px 0}
 .uc-evid{font-size:13px;line-height:1.5;margin:8px 0;padding:10px 12px;background:var(--panel2,#eef2f7);border-radius:6px}
 .uc-evid b{font-size:11px;color:var(--success)}.uc-evid i{font-style:normal;font-size:11px;font-weight:600;color:var(--warning)}
 .uc-evid q{display:block;margin-bottom:6px}
@@ -69,4 +69,4 @@ form.uc-filtros{grid-template-columns:minmax(0,1fr) auto}.uc-mas-filtros{grid-co
 #tab-comunicaciones article.uc-msj>h3{font-size:18px;line-height:1.35;margin-bottom:6px}article.uc-msj>details{margin-top:10px}article.uc-msj summary,details.uc-msj summary{cursor:pointer}.uc-nota:empty{display:none}
 .uc-nota{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.uc-cont{margin:10px 0}.uc-marco{display:block;width:100%;height:60px;border:0;border-radius:6px;background:#fff}
 #tab-comunicaciones .uc-grande{width:min(1000px,94vw);max-width:none;max-height:92vh;margin:auto;padding:20px;border:1px solid var(--linea,var(--border));border-radius:10px;background:#07142c;color:#e8f0ff;overflow-y:auto}.uc-grande::backdrop{background:rgba(2,6,15,.75)}
-.uc-tema{margin:10px 0 14px;font-size:15px;line-height:1.5}.uc-escena>.uc-panel h3{overflow-wrap:anywhere}.uc-fila{display:grid;grid-template-columns:1fr auto;gap:4px 10px;width:100%;margin-top:8px;text-align:left}.uc-fila .uc-tramo{grid-column:1/-1;height:6px;border-radius:3px;background:rgba(148,163,184,.2);overflow:hidden}.uc-fila .uc-tramo i{display:block;height:100%;border-radius:3px}
+.uc-tema{text-align:justify;hyphens:auto;margin:10px 0 14px;font-size:15px;line-height:1.5}.uc-escena>.uc-panel h3{overflow-wrap:anywhere}.uc-fila{display:grid;grid-template-columns:1fr auto;gap:4px 10px;width:100%;margin-top:8px;text-align:left}.uc-fila .uc-tramo{grid-column:1/-1;height:6px;border-radius:3px;background:rgba(148,163,184,.2);overflow:hidden}.uc-fila .uc-tramo i{display:block;height:100%;border-radius:3px}
