@@ -974,3 +974,11 @@ Pruebas Python:
 - La tabla de horas extras se conserva como registro, con **22 h**: el 25 de diciembre queda en 5 h en total, con Mario Paz y Javier Gonzalez (antes 2,5 h, solo Mario Paz), y se agregan 3 h del 28 y 2 h del 29 de diciembre.
 - Horas ejecutadas del proyecto: de 49,74 a **47,24**. Migración Orión: de 262,60 a **260,10**. Contrato 2: de 539,70 a **537,20 de 1300 h** (41,3 %). Los demás proyectos no cambian.
 - `public-state.json` se exportó desde `/api/data`. Validación: 17 pruebas de horas, pruebas del reporte semanal, comparación de la API antes y después, y revisión de la tarjeta y del Gantt.
+
+## Próximos: La Monita Fase 2 y distribución de tarjetas, 30 de diciembre de 2026
+
+- **La Monita Fase 2** (Proyectos, Próximos): se adiciona un segundo punto al detalle, sobre la integración de los desarrollos existentes para automatizar de extremo a extremo los pedidos de clientes en SAP. Se conserva el punto anterior.
+- **Distribución**: **Próximos** ocupa todo el ancho, en dos filas de tres tarjetas en escritorio y una fila de seis en pantallas muy anchas. **En Proceso** y **Próximos** usan también el espacio que queda debajo de la gráfica Horas de Desarrollo por Proyecto, que sigue junto a Finalizados.
+- Uso técnico: reglas `.proyectos-section.proximo` y `.proyectos-wrapper:has(> #proyectos-chart)` en `index.html`. Las tres columnas están pensadas para seis tarjetas; revisar si cambia la cantidad.
+- No cambian horas, avances ni fechas. `public-state.json` coincide con `/api/data`.
+- Validación: 17 pruebas de horas y 5 del reporte semanal aprobadas; Proyectos revisado en escritorio, tableta y celular, al recargar en la pestaña y al llegar desde Resumen.
