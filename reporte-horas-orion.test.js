@@ -261,11 +261,23 @@ test('Robotina Python charges progress and management but never overtime', () =>
 test('Robotina Python keeps the 72.8 h of the plan with overtime apart', () => {
   const plan = migrationPlan.robotinapython;
   const sum = rows => Number(rows.reduce((total, row) => total + row.hours, 0).toFixed(2));
-  assert.equal(sum(plan.tasks), 47.4);
-  assert.equal(sum(plan.undatedTasks), 17.26);
+  assert.equal(sum(plan.tasks), 64.66);
+  assert.equal(plan.undatedTasks, undefined);
   assert.equal(migrationManagementHours(plan), 8.14);
   assert.equal(sum(plan.overtime), 22);
   for (const key of ['alpinacore', 'novapython', 'felipython', 'lamonitapython']) assert.equal(migrationPlan[key].extraWorkdays, undefined);
+});
+
+test('Robotina Python final phases are scheduled in January without adding hours', () => {
+  const plan = migrationPlan.robotinapython;
+  assert.deepEqual(plan.tasks.slice(-2).map(({ phase, start, end, progress }) => [phase, start, end, progress]), [
+    ['Pruebas con el cliente', '2027-01-04', '2027-01-04', 0],
+    ['Entrega', '2027-01-05', '2027-01-06', 0]
+  ]);
+  const ganttDates = [30, 31].map(day => new Date(2026, 11, day)).concat([4, 5, 6].map(day => new Date(2027, 0, day)));
+  for (const now of [new Date(2026, 11, 30), new Date(2027, 0, 4), new Date(2027, 0, 7)]) {
+    assert.equal(calculateReporteHoras({ ganttDates, migrationPlan, now }).migracionProyectos.robotinapython.total, 47.24);
+  }
 });
 
 test('Paused Robotina tasks never add hours when their planned dates pass', () => {

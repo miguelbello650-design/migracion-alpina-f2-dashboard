@@ -578,14 +578,14 @@ const MIGRATION_PORTAL_PLAN = {
         "end": "2026-12-31",
         "owner": "Mario Paz",
         "progress": 0
-      }
-    ],
-    // El plan suma 17,3 h para estas dos tareas y no les asigna fecha.
-    "undatedTasks": [
+      },
+      // Días según las horas de cada fase, a 8 h por día hábil: 4.6 h = 1 día y 12.66 h = 2 días.
       {
         "phase": "Pruebas con el cliente",
         "task": "Pruebas funcionales con el cliente",
         "hours": 4.6,
+        "start": "2027-01-04",
+        "end": "2027-01-04",
         "owner": "Mario Paz / Equipo Alpina",
         "progress": 0
       },
@@ -593,6 +593,8 @@ const MIGRATION_PORTAL_PLAN = {
         "phase": "Entrega",
         "task": "Despliegue, estabilización y entrega",
         "hours": 12.66,
+        "start": "2027-01-05",
+        "end": "2027-01-06",
         "owner": "Mario Paz / Equipo Alpina",
         "progress": 0
       }

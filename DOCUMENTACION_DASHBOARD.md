@@ -982,3 +982,11 @@ Pruebas Python:
 - Uso técnico: reglas `.proyectos-section.proximo` y `.proyectos-wrapper:has(> #proyectos-chart)` en `index.html`. Las tres columnas están pensadas para seis tarjetas; revisar si cambia la cantidad.
 - No cambian horas, avances ni fechas. `public-state.json` coincide con `/api/data`.
 - Validación: 17 pruebas de horas y 5 del reporte semanal aprobadas; Proyectos revisado en escritorio, tableta y celular, al recargar en la pestaña y al llegar desde Resumen.
+
+## Fases finales de Migración Robotina - Python, 30 de diciembre de 2026
+
+- **Pruebas funcionales con el cliente** (4,6 h) queda programada el **4 de enero de 2027** y **Despliegue, estabilización y entrega** (12,66 h) el **5 y 6 de enero de 2027**. La tarjeta muestra la entrega el **6 de enero** (antes 31 de diciembre).
+- Regla: los días salen de las horas registradas en cada fase, a 8 h por día hábil (0,58 y 1,58 días). El 1 de enero es festivo.
+- Ambas fases quedan pendientes. No cambian el avance (**60 %**), las horas del proyecto (**47,24 h**) ni el contrato 2 (**537,20 h**). Las fechas siguientes no suman horas mientras no se reporte avance.
+- Uso técnico: las dos tareas pasan de `undatedTasks` a `tasks` en `assets/migration-portal-plan.js`, con versión nueva en `index.html`. La entrega aparece en el correo semanal de la semana del 4 de enero.
+- `public-state.json` se exportó desde `/api/data`. Validación: 18 pruebas de horas y 5 del reporte semanal aprobadas; comparación de la API antes y después; Gantt revisado en escritorio y celular.

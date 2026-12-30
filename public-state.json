@@ -4338,13 +4338,13 @@
           "end": "2026-12-31",
           "owner": "Mario Paz",
           "progress": 0
-        }
-      ],
-      "undatedTasks": [
+        },
         {
           "phase": "Pruebas con el cliente",
           "task": "Pruebas funcionales con el cliente",
           "hours": 4.6,
+          "start": "2027-01-04",
+          "end": "2027-01-04",
           "owner": "Mario Paz / Equipo Alpina",
           "progress": 0
         },
@@ -4352,6 +4352,8 @@
           "phase": "Entrega",
           "task": "Despliegue, estabilización y entrega",
           "hours": 12.66,
+          "start": "2027-01-05",
+          "end": "2027-01-06",
           "owner": "Mario Paz / Equipo Alpina",
           "progress": 0
         }
