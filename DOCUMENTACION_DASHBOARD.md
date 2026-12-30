@@ -959,3 +959,10 @@ Pruebas Python:
 - Se mantienen las reglas de privacidad: sin remitentes, destinatarios ni cuerpo, y con nombres, direcciones y títulos de seguridad ocultos.
 - No cambian horas, avances, fechas ni `public-state.json`, que coincide con `/api/data`.
 - Validación: revisión de los títulos nuevos, 17 pruebas de horas y recorrido de la pestaña en escritorio y celular.
+
+## Correos asignados en el Universo de comunicaciones, 30 de diciembre de 2026
+
+- Se agregan al portal **117 invitaciones de reunión** que ya tienen proyecto asignado. Corte publicado: **30 de diciembre de 2026, 1039 correos**, 1000 con tema reconocido.
+- Se mantienen las reglas de privacidad del título y la descripción. No cambia el funcionamiento de la pestaña.
+- No cambian horas, avances, fechas ni `public-state.json`, que coincide con `/api/data`.
+- Validación: revisión de los títulos nuevos, 17 pruebas de horas y recorrido de la pestaña en escritorio y celular.
