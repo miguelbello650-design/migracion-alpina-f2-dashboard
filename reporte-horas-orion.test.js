@@ -247,36 +247,38 @@ test('Robotina Python charges progress and management but never overtime', () =>
   assert.deepEqual([24, 25, 26, 27].map(hoursAt), [0, 0, 0, 0]);
   const report = at(28);
   const { completed, inProgress, total } = report.migracionProyectos.robotinapython;
-  assert.deepEqual([completed, inProgress, total], [20.24, 0.16, 20.4]);
+  assert.deepEqual([completed, inProgress, total], [27.74, 0.22, 27.96]);
   const without = at(28, others);
-  assert.equal(report.consumidas, Number((without.consumidas + 20.4).toFixed(2)));
-  assert.equal(report.contratos[1].consumidas, Number((without.contratos[1].consumidas + 20.4).toFixed(2)));
-  assert.equal(report.bloques[ORION_LABEL], Number((without.bloques[ORION_LABEL] + 20.4).toFixed(2)));
+  assert.equal(report.consumidas, Number((without.consumidas + 27.96).toFixed(2)));
+  assert.equal(report.contratos[1].consumidas, Number((without.contratos[1].consumidas + 27.96).toFixed(2)));
+  assert.equal(report.bloques[ORION_LABEL], Number((without.bloques[ORION_LABEL] + 27.96).toFixed(2)));
   assert.equal(report.bloques.Desarrollo, without.bloques.Desarrollo);
   const closed = at(29).migracionProyectos.robotinapython;
-  assert.deepEqual([closed.completed, closed.inProgress, closed.total], [47.24, 0, 47.24]);
+  assert.deepEqual([closed.completed, closed.inProgress, closed.total], [64.9, 0, 64.9]);
   assert.equal(migrationPlan.robotinapython.progress, 60);
 });
 
-test('Robotina Python keeps the 72.8 h of the plan with overtime apart', () => {
+test('Robotina Python keeps the 100 h of the plan with overtime apart', () => {
   const plan = migrationPlan.robotinapython;
   const sum = rows => Number(rows.reduce((total, row) => total + row.hours, 0).toFixed(2));
-  assert.equal(sum(plan.tasks), 64.66);
+  assert.equal(plan.budget, 100);
+  assert.equal(sum(plan.tasks), 88.87);
   assert.equal(plan.undatedTasks, undefined);
-  assert.equal(migrationManagementHours(plan), 8.14);
+  assert.equal(migrationManagementHours(plan), 11.13);
   assert.equal(sum(plan.overtime), 22);
   for (const key of ['alpinacore', 'novapython', 'felipython', 'lamonitapython']) assert.equal(migrationPlan[key].extraWorkdays, undefined);
 });
 
-test('Robotina Python final phases are scheduled in January without adding hours', () => {
+test('Robotina Python delivery is in progress at 50% with its January dates', () => {
   const plan = migrationPlan.robotinapython;
   assert.deepEqual(plan.tasks.slice(-2).map(({ phase, start, end, progress }) => [phase, start, end, progress]), [
     ['Pruebas con el cliente', '2027-01-04', '2027-01-04', 0],
-    ['Entrega', '2027-01-05', '2027-01-06', 0]
+    ['Entrega', '2027-01-05', '2027-01-07', 50]
   ]);
-  const ganttDates = [30, 31].map(day => new Date(2026, 11, day)).concat([4, 5, 6].map(day => new Date(2027, 0, day)));
-  for (const now of [new Date(2026, 11, 30), new Date(2027, 0, 4), new Date(2027, 0, 7)]) {
-    assert.equal(calculateReporteHoras({ ganttDates, migrationPlan, now }).migracionProyectos.robotinapython.total, 47.24);
+  const ganttDates = [30, 31].map(day => new Date(2026, 11, day)).concat([4, 5, 6, 7].map(day => new Date(2027, 0, day)));
+  for (const now of [new Date(2026, 11, 30), new Date(2027, 0, 4), new Date(2027, 0, 8)]) {
+    const { completed, inProgress, total } = calculateReporteHoras({ ganttDates, migrationPlan, now }).migracionProyectos.robotinapython;
+    assert.deepEqual([completed, inProgress, total], [64.9, 8.7, 73.6]);
   }
 });
 

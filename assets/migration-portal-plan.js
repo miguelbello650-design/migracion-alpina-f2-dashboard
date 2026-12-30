@@ -484,7 +484,8 @@ const MIGRATION_PORTAL_PLAN = {
     "statusFromProgress": true,
     "managementCompletedOn": "2026-12-28",
     "status": "En curso",
-    "budget": 72.8,
+    // Plan del portal: 100 h. Antes se registraban 72,8 h (28 al 30 de diciembre).
+    "budget": 100,
     "start": "2026-12-25",
     // Solo este proyecto cuenta estos días como hábiles.
     "extraWorkdays": ["2026-12-25", "2026-12-26", "2026-12-27"],
@@ -492,7 +493,7 @@ const MIGRATION_PORTAL_PLAN = {
       {
         "phase": "Análisis",
         "task": "Análisis y diseño",
-        "hours": 5.2,
+        "hours": 7.12,
         "start": "2026-12-26",
         "end": "2026-12-26",
         "owner": "Mario Paz",
@@ -501,7 +502,7 @@ const MIGRATION_PORTAL_PLAN = {
       {
         "phase": "Construcción",
         "task": "Base de datos, orquestación y excepciones (HU00)",
-        "hours": 6.9,
+        "hours": 9.49,
         "start": "2026-12-26",
         "end": "2026-12-27",
         "owner": "Mario Paz",
@@ -510,7 +511,7 @@ const MIGRATION_PORTAL_PLAN = {
       {
         "phase": "Construcción",
         "task": "Referencias e ingresos de SuccessFactors (HU01, HU02)",
-        "hours": 4,
+        "hours": 5.54,
         "start": "2026-12-27",
         "end": "2026-12-28",
         "owner": "Mario Paz",
@@ -523,7 +524,7 @@ const MIGRATION_PORTAL_PLAN = {
       {
         "phase": "Construcción",
         "task": "Casos en Helix (HU03, HU10)",
-        "hours": 1.7,
+        "hours": 2.38,
         "start": "2026-12-28",
         "end": "2026-12-28",
         "owner": "Mario Paz",
@@ -533,7 +534,7 @@ const MIGRATION_PORTAL_PLAN = {
       {
         "phase": "Construcción",
         "task": "SAP SU01D · jefe inmediato (HU04)",
-        "hours": 2.3,
+        "hours": 3.16,
         "start": "2026-12-28",
         "end": "2026-12-28",
         "owner": "Mario Paz",
@@ -543,7 +544,7 @@ const MIGRATION_PORTAL_PLAN = {
       {
         "phase": "Construcción",
         "task": "Directorio Activo (HU05 a HU07)",
-        "hours": 8.6,
+        "hours": 11.85,
         "start": "2026-12-28",
         "end": "2026-12-29",
         "owner": "Mario Paz",
@@ -553,7 +554,7 @@ const MIGRATION_PORTAL_PLAN = {
       {
         "phase": "Construcción",
         "task": "SAP SU01 · usuarios (HU08)",
-        "hours": 6.9,
+        "hours": 9.49,
         "start": "2026-12-29",
         "end": "2026-12-30",
         "owner": "Mario Paz",
@@ -563,7 +564,7 @@ const MIGRATION_PORTAL_PLAN = {
       {
         "phase": "Construcción",
         "task": "SUSI, credenciales y reportes (HU09, HU11, HU12)",
-        "hours": 3.5,
+        "hours": 4.74,
         "start": "2026-12-30",
         "end": "2026-12-30",
         "owner": "Mario Paz",
@@ -573,7 +574,7 @@ const MIGRATION_PORTAL_PLAN = {
       {
         "phase": "Pruebas unitarias",
         "task": "Pruebas unitarias",
-        "hours": 8.3,
+        "hours": 11.39,
         "start": "2026-12-30",
         "end": "2026-12-31",
         "owner": "Mario Paz",
@@ -583,7 +584,7 @@ const MIGRATION_PORTAL_PLAN = {
       {
         "phase": "Pruebas con el cliente",
         "task": "Pruebas funcionales con el cliente",
-        "hours": 4.6,
+        "hours": 6.32,
         "start": "2027-01-04",
         "end": "2027-01-04",
         "owner": "Mario Paz / Equipo Alpina",
@@ -592,11 +593,14 @@ const MIGRATION_PORTAL_PLAN = {
       {
         "phase": "Entrega",
         "task": "Despliegue, estabilización y entrega",
-        "hours": 12.66,
+        "hours": 17.39,
         "start": "2027-01-05",
-        "end": "2027-01-06",
+        "end": "2027-01-07",
         "owner": "Mario Paz / Equipo Alpina",
-        "progress": 0
+        "startedOn": "2026-12-30",
+        "progress": 50,
+        "progressDate": "2026-12-30",
+        "previousProgress": 0
       }
     ],
     // Horas extras del portal: solo se muestran en la tabla; ninguna suma al consumo.

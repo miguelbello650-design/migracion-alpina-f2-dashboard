@@ -990,3 +990,19 @@ Pruebas Python:
 - Ambas fases quedan pendientes. No cambian el avance (**60 %**), las horas del proyecto (**47,24 h**) ni el contrato 2 (**537,20 h**). Las fechas siguientes no suman horas mientras no se reporte avance.
 - Uso técnico: las dos tareas pasan de `undatedTasks` a `tasks` en `assets/migration-portal-plan.js`, con versión nueva en `index.html`. La entrega aparece en el correo semanal de la semana del 4 de enero.
 - `public-state.json` se exportó desde `/api/data`. Validación: 18 pruebas de horas y 5 del reporte semanal aprobadas; comparación de la API antes y después; Gantt revisado en escritorio y celular.
+
+## Migración Robotina - Python con el plan de 100 h, 30 de diciembre de 2026
+
+- **Presupuesto: 100 h** (antes 72,8 h), igual que el portal de migración. Cada tarea toma las horas del portal: análisis 7,12; construcción 46,65; pruebas unitarias 11,39; pruebas con el cliente 6,32; entrega 17,39; gestión interna 11,13.
+- **Entrega en curso al 50 %** desde el 30, porque el portal marca el paso a producción en curso. El avance general sigue en 60 % y el historial se conserva.
+- Fechas: pruebas con el cliente el 4 de enero; entrega del **5 al 7 de enero de 2027** (antes 5 y 6), a 8 h por día hábil. Se agrega el 7 de enero al calendario.
+- Horas: **64,90 h ejecutadas + 8,70 h en curso = 73,60 h** (antes 47,24 h). Los cortes del 28 y 29 se recalculan con el plan de 100 h.
+- Las horas extras no cambian (22 h, solo registro). El portal muestra 2,5 h el 25 de diciembre; se conservan las 5 h registradas aquí.
+
+## Preparación de la publicación del plan de 100 h, 30 de diciembre de 2026
+
+- Regla aplicada a Robotina - Python: horas planeadas del portal y «paso a producción: en curso» como entrega al 50 %.
+- Cifras del corte: diciembre incluye Migración Orión **286,46 h**; acumulado **4883,56 h**; contrato 2 con **563,56 h consumidas (43,4 %)** y **736,44 h restantes**.
+- `public-state.json` se exportó desde `/api/data` después de reiniciar el 3000. Frente al estado anterior solo cambian el calendario (7 de enero), el plan de migración y el resumen de horas.
+- Validación: 18 pruebas de horas y 5 del reporte semanal aprobadas; tarjeta, Gantt y contratos revisados en el 3000.
+- El cambio local de `server.js` (módulo local opcional) queda por fuera de la publicación.

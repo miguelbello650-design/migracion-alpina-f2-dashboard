@@ -3712,7 +3712,8 @@
     "31-Dec-26",
     "4-Jan-27",
     "5-Jan-27",
-    "6-Jan-27"
+    "6-Jan-27",
+    "7-Jan-27"
   ],
   "migrationPlan": {
     "alpinacore": {
@@ -4238,7 +4239,7 @@
       "statusFromProgress": true,
       "managementCompletedOn": "2026-12-28",
       "status": "En curso",
-      "budget": 72.8,
+      "budget": 100,
       "start": "2026-12-25",
       "extraWorkdays": [
         "2026-12-25",
@@ -4249,7 +4250,7 @@
         {
           "phase": "Análisis",
           "task": "Análisis y diseño",
-          "hours": 5.2,
+          "hours": 7.12,
           "start": "2026-12-26",
           "end": "2026-12-26",
           "owner": "Mario Paz",
@@ -4258,7 +4259,7 @@
         {
           "phase": "Construcción",
           "task": "Base de datos, orquestación y excepciones (HU00)",
-          "hours": 6.9,
+          "hours": 9.49,
           "start": "2026-12-26",
           "end": "2026-12-27",
           "owner": "Mario Paz",
@@ -4267,7 +4268,7 @@
         {
           "phase": "Construcción",
           "task": "Referencias e ingresos de SuccessFactors (HU01, HU02)",
-          "hours": 4,
+          "hours": 5.54,
           "start": "2026-12-27",
           "end": "2026-12-28",
           "owner": "Mario Paz",
@@ -4283,7 +4284,7 @@
         {
           "phase": "Construcción",
           "task": "Casos en Helix (HU03, HU10)",
-          "hours": 1.7,
+          "hours": 2.38,
           "start": "2026-12-28",
           "end": "2026-12-28",
           "owner": "Mario Paz",
@@ -4293,7 +4294,7 @@
         {
           "phase": "Construcción",
           "task": "SAP SU01D · jefe inmediato (HU04)",
-          "hours": 2.3,
+          "hours": 3.16,
           "start": "2026-12-28",
           "end": "2026-12-28",
           "owner": "Mario Paz",
@@ -4303,7 +4304,7 @@
         {
           "phase": "Construcción",
           "task": "Directorio Activo (HU05 a HU07)",
-          "hours": 8.6,
+          "hours": 11.85,
           "start": "2026-12-28",
           "end": "2026-12-29",
           "owner": "Mario Paz",
@@ -4313,7 +4314,7 @@
         {
           "phase": "Construcción",
           "task": "SAP SU01 · usuarios (HU08)",
-          "hours": 6.9,
+          "hours": 9.49,
           "start": "2026-12-29",
           "end": "2026-12-30",
           "owner": "Mario Paz",
@@ -4323,7 +4324,7 @@
         {
           "phase": "Construcción",
           "task": "SUSI, credenciales y reportes (HU09, HU11, HU12)",
-          "hours": 3.5,
+          "hours": 4.74,
           "start": "2026-12-30",
           "end": "2026-12-30",
           "owner": "Mario Paz",
@@ -4333,7 +4334,7 @@
         {
           "phase": "Pruebas unitarias",
           "task": "Pruebas unitarias",
-          "hours": 8.3,
+          "hours": 11.39,
           "start": "2026-12-30",
           "end": "2026-12-31",
           "owner": "Mario Paz",
@@ -4342,7 +4343,7 @@
         {
           "phase": "Pruebas con el cliente",
           "task": "Pruebas funcionales con el cliente",
-          "hours": 4.6,
+          "hours": 6.32,
           "start": "2027-01-04",
           "end": "2027-01-04",
           "owner": "Mario Paz / Equipo Alpina",
@@ -4351,11 +4352,14 @@
         {
           "phase": "Entrega",
           "task": "Despliegue, estabilización y entrega",
-          "hours": 12.66,
+          "hours": 17.39,
           "start": "2027-01-05",
-          "end": "2027-01-06",
+          "end": "2027-01-07",
           "owner": "Mario Paz / Equipo Alpina",
-          "progress": 0
+          "startedOn": "2026-12-30",
+          "progress": 50,
+          "progressDate": "2026-12-30",
+          "previousProgress": 0
         }
       ],
       "overtime": [
@@ -4622,11 +4626,12 @@
     "2026-12-31",
     "2027-01-04",
     "2027-01-05",
-    "2027-01-06"
+    "2027-01-06",
+    "2027-01-07"
   ],
   "reporteHoras": {
     "contratadas": 4320,
-    "consumidas": 4857.2,
+    "consumidas": 4883.56,
     "restantes": 0,
     "porcentaje": 100,
     "contratos": [
@@ -4640,8 +4645,8 @@
       {
         "numero": 2,
         "horas": 1300,
-        "consumidas": 537.2,
-        "porcentaje": 41.3,
+        "consumidas": 563.56,
+        "porcentaje": 43.4,
         "estado": "Horas hasta diciembre de 2026"
       },
       {
@@ -4656,7 +4661,7 @@
     "soporte": 1027.5,
     "bloques": {
       "Desarrollo": 3436.3,
-      "Migración Orión": 260.1,
+      "Migración Orión": 286.46,
       "Soporte": 1027.5,
       "Actualización PDD": 39,
       "Actividades adicionales": 94.3
@@ -4782,11 +4787,11 @@
       {
         "month": "2026-12",
         "desarrollo": 45,
-        "migracionOrion": 260.1,
+        "migracionOrion": 286.46,
         "soporte": 18.5,
         "actualizacion": 0,
         "actividades": 0.5,
-        "total": 324.1
+        "total": 350.46
       }
     ],
     "bots": {
@@ -4933,14 +4938,14 @@
         }
       },
       "robotinapython": {
-        "completed": 47.24,
-        "inProgress": 0,
-        "total": 47.24,
+        "completed": 64.9,
+        "inProgress": 8.7,
+        "total": 73.6,
         "monthly": {
           "2026-12": {
-            "completed": 47.24,
-            "inProgress": 0,
-            "total": 47.24
+            "completed": 64.9,
+            "inProgress": 8.7,
+            "total": 73.6
           }
         }
       }
