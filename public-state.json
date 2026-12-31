@@ -4222,9 +4222,9 @@
     },
     "robotinapython": {
       "owner": "Equipo Orión",
-      "progress": 60,
+      "progress": 65,
       "progressDate": "2026-12-28",
-      "previousProgress": 50,
+      "previousProgress": 60,
       "progressHistory": [
         {
           "date": "2026-12-28",
@@ -4233,6 +4233,10 @@
         {
           "date": "2026-12-29",
           "progress": 50
+        },
+        {
+          "date": "2026-12-30",
+          "progress": 60
         }
       ],
       "hoursFromProgress": true,
@@ -4338,7 +4342,9 @@
           "start": "2026-12-30",
           "end": "2026-12-31",
           "owner": "Mario Paz",
-          "progress": 0
+          "progress": 33,
+          "progressDate": "2026-12-30",
+          "previousProgress": 0
         },
         {
           "phase": "Pruebas con el cliente",
@@ -4631,7 +4637,7 @@
   ],
   "reporteHoras": {
     "contratadas": 4320,
-    "consumidas": 4883.56,
+    "consumidas": 4887.31,
     "restantes": 0,
     "porcentaje": 100,
     "contratos": [
@@ -4645,8 +4651,8 @@
       {
         "numero": 2,
         "horas": 1300,
-        "consumidas": 563.56,
-        "porcentaje": 43.4,
+        "consumidas": 567.31,
+        "porcentaje": 43.6,
         "estado": "Horas hasta diciembre de 2026"
       },
       {
@@ -4661,7 +4667,7 @@
     "soporte": 1027.5,
     "bloques": {
       "Desarrollo": 3436.3,
-      "Migración Orión": 286.46,
+      "Migración Orión": 290.21,
       "Soporte": 1027.5,
       "Actualización PDD": 39,
       "Actividades adicionales": 94.3
@@ -4787,11 +4793,11 @@
       {
         "month": "2026-12",
         "desarrollo": 45,
-        "migracionOrion": 286.46,
+        "migracionOrion": 290.21,
         "soporte": 18.5,
         "actualizacion": 0,
         "actividades": 0.5,
-        "total": 350.46
+        "total": 354.21
       }
     ],
     "bots": {
@@ -4939,13 +4945,13 @@
       },
       "robotinapython": {
         "completed": 64.9,
-        "inProgress": 8.7,
-        "total": 73.6,
+        "inProgress": 12.45,
+        "total": 77.35,
         "monthly": {
           "2026-12": {
             "completed": 64.9,
-            "inProgress": 8.7,
-            "total": 73.6
+            "inProgress": 12.45,
+            "total": 77.35
           }
         }
       }

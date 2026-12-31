@@ -1006,3 +1006,12 @@ Pruebas Python:
 - `public-state.json` se exportó desde `/api/data` después de reiniciar el 3000. Frente al estado anterior solo cambian el calendario (7 de enero), el plan de migración y el resumen de horas.
 - Validación: 18 pruebas de horas y 5 del reporte semanal aprobadas; tarjeta, Gantt y contratos revisados en el 3000.
 - El cambio local de `server.js` (módulo local opcional) queda por fuera de la publicación.
+
+## Avance de Migración Robotina - Python, 31 de diciembre de 2026
+
+- Avance general: **65 %** (antes 60 %), según el portal de migración. Se conserva el historial de 22 %, 50 % y 60 %.
+- **Pruebas unitarias** en curso al **33 %**: el portal registra al 100 % las de HU01 a HU04, 4 de 12, reportadas el 30 de diciembre.
+- No cambian el plan de 100 h, las fechas ni la entrega del 7 de enero de 2027.
+- Horas del proyecto: **64,90 h ejecutadas + 12,45 h en curso = 77,35 h** (antes 73,60 h).
+- Cifras del corte: Migración Orión **290,21 h**; acumulado **4887,31 h**; contrato 2 con **567,31 h consumidas (43,6 %)** y **732,69 h restantes**. `public-state.json` se exportó desde `/api/data`.
+- Validación: contraste con el portal, 18 pruebas de horas y 5 del reporte semanal aprobadas, comparación de la API antes y después, y revisión de la tarjeta en el 3000.
