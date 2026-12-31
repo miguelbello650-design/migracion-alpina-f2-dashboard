@@ -4222,9 +4222,9 @@
     },
     "robotinapython": {
       "owner": "Equipo Orión",
-      "progress": 65,
+      "progress": 69,
       "progressDate": "2026-12-28",
-      "previousProgress": 60,
+      "previousProgress": 68,
       "progressHistory": [
         {
           "date": "2026-12-28",
@@ -4237,6 +4237,14 @@
         {
           "date": "2026-12-30",
           "progress": 60
+        },
+        {
+          "date": "2026-12-31",
+          "progress": 65
+        },
+        {
+          "date": "2026-12-31",
+          "progress": 68
         }
       ],
       "hoursFromProgress": true,
@@ -4342,9 +4350,19 @@
           "start": "2026-12-30",
           "end": "2026-12-31",
           "owner": "Mario Paz",
-          "progress": 33,
-          "progressDate": "2026-12-30",
-          "previousProgress": 0
+          "progress": 63,
+          "progressDate": "2026-12-31",
+          "previousProgress": 0,
+          "progressHistory": [
+            {
+              "date": "2026-12-30",
+              "progress": 33
+            },
+            {
+              "date": "2026-12-31",
+              "progress": 50
+            }
+          ]
         },
         {
           "phase": "Pruebas con el cliente",
@@ -4637,7 +4655,7 @@
   ],
   "reporteHoras": {
     "contratadas": 4320,
-    "consumidas": 4887.31,
+    "consumidas": 4890.73,
     "restantes": 0,
     "porcentaje": 100,
     "contratos": [
@@ -4651,8 +4669,8 @@
       {
         "numero": 2,
         "horas": 1300,
-        "consumidas": 567.31,
-        "porcentaje": 43.6,
+        "consumidas": 570.73,
+        "porcentaje": 43.9,
         "estado": "Horas hasta diciembre de 2026"
       },
       {
@@ -4667,7 +4685,7 @@
     "soporte": 1027.5,
     "bloques": {
       "Desarrollo": 3436.3,
-      "Migración Orión": 290.21,
+      "Migración Orión": 293.63,
       "Soporte": 1027.5,
       "Actualización PDD": 39,
       "Actividades adicionales": 94.3
@@ -4793,11 +4811,11 @@
       {
         "month": "2026-12",
         "desarrollo": 45,
-        "migracionOrion": 290.21,
+        "migracionOrion": 293.63,
         "soporte": 18.5,
         "actualizacion": 0,
         "actividades": 0.5,
-        "total": 354.21
+        "total": 357.63
       }
     ],
     "bots": {
@@ -4945,13 +4963,13 @@
       },
       "robotinapython": {
         "completed": 64.9,
-        "inProgress": 12.45,
-        "total": 77.35,
+        "inProgress": 15.87,
+        "total": 80.77,
         "monthly": {
           "2026-12": {
             "completed": 64.9,
-            "inProgress": 12.45,
-            "total": 77.35
+            "inProgress": 15.87,
+            "total": 80.77
           }
         }
       }

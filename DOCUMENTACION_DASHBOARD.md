@@ -1015,3 +1015,12 @@ Pruebas Python:
 - Horas del proyecto: **64,90 h ejecutadas + 12,45 h en curso = 77,35 h** (antes 73,60 h).
 - Cifras del corte: Migración Orión **290,21 h**; acumulado **4887,31 h**; contrato 2 con **567,31 h consumidas (43,6 %)** y **732,69 h restantes**. `public-state.json` se exportó desde `/api/data`.
 - Validación: contraste con el portal, 18 pruebas de horas y 5 del reporte semanal aprobadas, comparación de la API antes y después, y revisión de la tarjeta en el 3000.
+
+## Migración Robotina - Python al 69 %, 31 de diciembre de 2026
+
+- Avance general: **69 %** (antes 65 %), según el portal de migración. Se conserva el historial de 22 %, 50 %, 60 %, 65 % y 68 %.
+- **Pruebas unitarias** en curso al **63 %** (antes 33 %): el portal registra HU01 a HU07 al 100 % y HU08 al 50 %.
+- No cambian el plan de 100 h, las fechas ni la entrega del 7 de enero de 2027.
+- Horas del proyecto: **64,90 h ejecutadas + 15,87 h en curso = 80,77 h** (antes 77,35 h).
+- Cifras del corte: Migración Orión **293,63 h**; acumulado **4890,73 h**; contrato 2 con **570,73 h consumidas (43,9 %)** y **729,27 h restantes**. `public-state.json` se exportó desde `/api/data`.
+- Validación: contraste con el portal, 18 pruebas de horas y 5 del reporte semanal aprobadas, comparación de la API antes y después, y revisión de la tarjeta en el 3000.

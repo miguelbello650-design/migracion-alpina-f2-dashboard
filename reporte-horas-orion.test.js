@@ -255,7 +255,7 @@ test('Robotina Python charges progress and management but never overtime', () =>
   assert.equal(report.bloques.Desarrollo, without.bloques.Desarrollo);
   const closed = at(29).migracionProyectos.robotinapython;
   assert.deepEqual([closed.completed, closed.inProgress, closed.total], [64.9, 0, 64.9]);
-  assert.equal(migrationPlan.robotinapython.progress, 65);
+  assert.equal(migrationPlan.robotinapython.progress, 69);
 });
 
 test('Robotina Python keeps the 100 h of the plan with overtime apart', () => {
@@ -278,7 +278,8 @@ test('Robotina Python delivery is in progress at 50% with its January dates', ()
   const ganttDates = [30, 31].map(day => new Date(2026, 11, day)).concat([4, 5, 6, 7].map(day => new Date(2027, 0, day)));
   for (const now of [new Date(2026, 11, 30), new Date(2027, 0, 4), new Date(2027, 0, 8)]) {
     const { completed, inProgress, total } = calculateReporteHoras({ ganttDates, migrationPlan, now }).migracionProyectos.robotinapython;
-    assert.deepEqual([completed, inProgress, total], [64.9, 12.45, 77.35]);
+    // Las unitarias pasan de 33 % (30 de diciembre) a 63 % (31 de diciembre).
+    assert.deepEqual([completed, inProgress, total], now.getDate() === 30 ? [64.9, 12.45, 77.35] : [64.9, 15.87, 80.77]);
   }
 });
 

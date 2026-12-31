@@ -472,14 +472,16 @@ const MIGRATION_PORTAL_PLAN = {
   },
   "robotinapython": {
     "owner": "Equipo Orión",
-    "progress": 65,
+    "progress": 69,
     "progressDate": "2026-12-28",
-    // 65 % según el portal al 31 de diciembre: pruebas unitarias de HU01 a HU04 al 100 % (reportadas el 30).
-    "previousProgress": 60,
+    // 69 % según el portal al 31 de diciembre: pruebas unitarias de HU01 a HU07 al 100 % y de HU08 al 50 %.
+    "previousProgress": 68,
     "progressHistory": [
       { "date": "2026-12-28", "progress": 22 },
       { "date": "2026-12-29", "progress": 50 },
-      { "date": "2026-12-30", "progress": 60 }
+      { "date": "2026-12-30", "progress": 60 },
+      { "date": "2026-12-31", "progress": 65 },
+      { "date": "2026-12-31", "progress": 68 }
     ],
     "hoursFromProgress": true,
     "statusFromProgress": true,
@@ -579,9 +581,13 @@ const MIGRATION_PORTAL_PLAN = {
         "start": "2026-12-30",
         "end": "2026-12-31",
         "owner": "Mario Paz",
-        "progress": 33,
-        "progressDate": "2026-12-30",
-        "previousProgress": 0
+        "progress": 63,
+        "progressDate": "2026-12-31",
+        "previousProgress": 0,
+        "progressHistory": [
+          { "date": "2026-12-30", "progress": 33 },
+          { "date": "2026-12-31", "progress": 50 }
+        ]
       },
       // Días según las horas de cada fase, a 8 h por día hábil: 4.6 h = 1 día y 12.66 h = 2 días.
       {
